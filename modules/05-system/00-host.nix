@@ -1,8 +1,13 @@
-# PLAN
-# Control: the single host registration; no @menu.
-# Installs: nothing directly; imports host-imports into one x86_64-linux system.
-# Tools: inputs.nixpkgs.lib.nixosSystem, flake-parts.
-# Wiring: generated/rewritten by scripts/create-new-system.sh.
-# How: declare flake.nixosConfigurations.<host> with
-#   self.modules.nixos.host-imports and the template's default flake URI.
-# Backends: modules/05-system/00-imports.nix for the import list; no backend.
+{ self, inputs, ... }:
+{
+  flake.nixosConfigurations.ojuny = inputs.nixpkgs.lib.nixosSystem {
+    system = "x86_64-linux";
+    modules = [
+      self.modules.nixos.host-imports
+      ({ lib, ... }: {
+        services.simple-nix-update-gui.flakeUri =
+          lib.mkDefault "git+https://github.com/OWNER/REPO?dir=HOST";
+      })
+    ];
+  };
+}

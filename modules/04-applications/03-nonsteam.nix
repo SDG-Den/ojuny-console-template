@@ -1,16 +1,26 @@
-# DRAFT note: provides applications such as vesktop, and configures them to be launchable from within steam.
+/*
+  @menu
+  displayname = "Non-Steam apps";
+  icon = "application-x-executable-symbolic";
+  order = 30;
+  description = "Vesktop, emulation and streaming, launchable from Big Picture";
+  category = "04-Applications";
+*/
 
-# PLAN
-# Control: the Non-Steam apps page (04-Applications, order 30): Vesktop,
-#   emulation and streaming clients, and which of them appear in Big Picture.
-# Installs: the selected packages and one Steam shortcut per app.
-# Tools: mainline vesktop/multimedia module patterns, console steam-shortcut
-#   reconciler, Steam Input for controller-only apps.
-# Wiring: custom. Each app needs a desktop entry plus a shortcuts.vdf row; the
-#   reconciler runs before Steam starts.
-# How: annotated enable switches in a plain set; the backend installs the
-#   packages and writes shortcuts for enabled entries only.
-# Backends: modules/backend/04-applications/03-nonsteam-backend.nix
-#   (console-nonsteam-backend);
-#   inputs.ojuny-console-desktop packages/steam-shortcut. 
+{ self, ... }:
+{
+  flake.modules.nixos.applications-nonsteam = { ... }: {
+    imports = [ self.modules.nixos.console-nonsteam-backend ];
 
+    config = {
+      # @option widget = "switch"; label = "Vesktop"; group = "Applications"; groupOrder = 10; order = 10; description = "Install the Vesktop Discord client and add it to Steam as a non-Steam game.";
+      ojuny.console.nonSteam.vesktop = true;
+
+      # @option widget = "switch"; label = "RetroArch"; group = "Applications"; groupOrder = 10; order = 20; description = "Install RetroArch and add it to Steam as a non-Steam game.";
+      ojuny.console.nonSteam.emulation = false;
+
+      # @option widget = "switch"; label = "Moonlight"; group = "Applications"; groupOrder = 10; order = 30; description = "Install the Moonlight game streaming client and add it to Steam as a non-Steam game.";
+      ojuny.console.nonSteam.streaming = false;
+    };
+  };
+}

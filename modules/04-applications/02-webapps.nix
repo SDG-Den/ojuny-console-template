@@ -1,18 +1,77 @@
-# DRAFT note: allows the user to add web applications, webapps appear as non-steam games inside steam and can be launched fullscreen from steam big picture.
+/*
+  @menu
+  displayname = "Web apps";
+  icon = "web-browser-symbolic";
+  order = 20;
+  description = "Chromium based web applications";
+  category = "04-Applications";
+*/
 
-# PLAN
-# Control: the Web apps page (04-Applications, order 20): Chromium web apps that
-#   appear as non-Steam games in Big Picture.
-# Installs: chromium-webapps, one desktop entry per app and one Steam shortcut
-#   per app.
-# Tools: chromium-webapps home-manager module, the console steam-shortcut
-#   reconciler.
-# Wiring: custom. The stock reconciler adds one fixed shortcut; this page needs
-#   one shortcut per enabled web app, skipped while Steam runs.
-# How: home-manager module maps the annotated ojuny.webapps table to
-#   programs.chromium-webapps.webApps; the backend reconciles shortcuts.vdf.
-# Backends: modules/backend/04-applications/02-webapps-backend.nix
-#   (console-webapps-backend);
-#   inputs.chromium-webapps.homeManagerModules.default;
-#   inputs.ojuny-console-desktop packages/steam-shortcut.
+{ self, inputs, ... }: {
 
+  # Home Manager page: chromium-webapps builds desktop entries per user. The
+  # keyed `ojuny.webapps` attrset is the GUI-friendly indirection; it is turned
+  # into the plain list the module wants.
+  flake.modules.homeManager.applications-webapps =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    {
+      imports = [ inputs.chromium-webapps.homeManagerModules.default ];
+
+      options.ojuny.webapps = lib.mkOption {
+        type = lib.types.attrsOf (
+          lib.types.submodule {
+            options = {
+              enable = lib.mkOption {
+                type = lib.types.bool;
+                default = true;
+                description = "Install this web app.";
+              };
+              name = lib.mkOption {
+                type = lib.types.str;
+                description = "Application name.";
+              };
+              url = lib.mkOption {
+                type = lib.types.str;
+                description = "URL to open.";
+              };
+              icon = lib.mkOption {
+                type = lib.types.nullOr lib.types.path;
+                default = null;
+                description = "Optional icon file.";
+              };
+            };
+          }
+        );
+        default = { };
+        description = "Web apps keyed by id, converted to the chromium-webapps list.";
+      };
+
+      config = {
+        # @option widget = "switch"; label = "Enable web apps"; group = "Web apps"; description = "Install Chromium web applications as desktop entries.";
+        programs.chromium-webapps.enable = true;
+
+        # @option widget = "table-attrset"; label = "Apps"; group = "Web apps"; columns = [ "enable" "name" "url" "icon" ]; columnTypes = [ "bool" "str" "str" "icon" ]; iconDir = "./icons";
+        ojuny.webapps = {
+          /* @table-item label = "YouTube"; */
+          youtube = {
+            enable = true;
+            name = "YouTube";
+            url = "https://www.youtube.com";
+            icon = null;
+          };
+        };
+
+        # Derived list; no @option.
+        programs.chromium-webapps.webApps =
+          lib.mapAttrsToList
+            (_: app: { inherit (app) name url; } // lib.optionalAttrs (app.icon != null) { inherit (app) icon; })
+            (lib.filterAttrs (_: app: app.enable) config.ojuny.webapps);
+      };
+    };
+
+}

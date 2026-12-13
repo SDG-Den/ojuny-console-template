@@ -1,14 +1,29 @@
-# DRAFT note: contains controller configuration
+/*
+  @menu
+  displayname = "Controllers";
+  icon = "input-gaming-symbolic";
+  order = 30;
+  description = "Controller pairing, Steam Input and the Xbox wireless driver";
+  category = "02-Core";
+*/
 
-# PLAN
-# Control: the Controllers page (02-Core, order 30): controller pairing, Steam
-#   Input, xpadneo, dead zones, rumble and per-controller udev rules.
-# Installs: steam-hardware, xpadneo, gamepad kernel modules and udev rules.
-# Tools: hardware.steam-hardware, hardware.xpadneo, ojuny-console-desktop
-#   input.steamHardware/input.extraUdevRules, steam-devices.
-# Wiring: custom. A template backend turns the annotated options into kernel
-#   module options and udev rules; the console session inherits them.
-# How: options and defaults in the front file; the backend wraps install logic in
-#   lib.mkIf with no @option annotations.
-# Backends: modules/backend/02-core/03-controllers-backend.nix
-#   (console-controllers-backend); inputs.ojuny-console-desktop.nixosModules.default.
+{ self, ... }:
+{
+  flake.modules.nixos.console-controllers = { ... }: {
+    imports = [ self.modules.nixos.console-controllers-backend ];
+
+    config = {
+      # @option widget = "switch"; label = "Steam controller support"; group = "Controllers"; groupOrder = 10; order = 10; description = "Install the Steam hardware udev rules and enable controller input in Steam.";
+      ojuny.console.controllers.steamHardware = true;
+
+      # @option widget = "switch"; label = "Xbox wireless driver"; group = "Controllers"; groupOrder = 10; order = 20; description = "Install xpadneo for Xbox One and Xbox Series controllers over Bluetooth. Wired USB and most other controllers work without it.";
+      ojuny.console.controllers.xpadneo = false;
+
+      # @option widget = "slider"; label = "Rumble attenuation"; group = "Controllers"; groupOrder = 10; order = 30; min = 0; max = 100; step = 1; unit = "%"; visibleWhen.path = "ojuny.console.controllers.xpadneo"; visibleWhen.equals = true; description = "Reduce main and trigger rumble together. 0 keeps full rumble and 100 disables it.";
+      ojuny.console.controllers.xpadneoRumble = 0;
+
+      # @option widget = "raw"; label = "Extra udev rules"; group = "Advanced"; groupOrder = 20; order = 10; rows = 8; advanced = true; description = "Additional udev rules for controllers, for example a per-device dead-zone workaround.";
+      ojuny.console.controllers.extraUdevRules = "";
+    };
+  };
+}

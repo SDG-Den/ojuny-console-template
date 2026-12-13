@@ -1,11 +1,26 @@
-# PLAN
-# Control: the generated hardware and bootloader modules; no @menu, never a page.
-# Installs: filesystems, swap, kernel modules, microcode, host platform and the
-#   systemd-boot/rEFInd layout for this machine.
-# Tools: nixos-generate-config, nixos-facter, LUKS detection.
-# Wiring: generated. Do not hand-edit this file; regenerate instead.
-# How: scripts/generate-hw.sh writes flake.modules.nixos.system-hardware and
-#   .system-bootloader here, or falls back to modules/00-hardware.nix when the
-#   module is absent. scripts/regenerate-hardware.py refreshes facter data.
-# Backends: consumed by modules/backend/05-system/11-boot.nix and
-#   13-recovery-backend.nix; no backend of its own.
+{ lib, ... }:
+{
+  flake.modules.nixos.system-hardware =
+    { lib, ... }:
+    {
+      # Placeholder only. scripts/generate-hw.sh rewrites this module with the
+      # detected filesystems and swap.
+      fileSystems."/" = lib.mkDefault {
+        device = "/dev/sda1";
+        fsType = "ext4";
+      };
+
+      fileSystems."/boot" = lib.mkDefault {
+        device = "/dev/sda2";
+        fsType = "vfat";
+        options = [ "umask=0077" ];
+      };
+    };
+
+  flake.modules.nixos.system-bootloader =
+    { lib, ... }:
+    {
+      boot.loader.systemd-boot.enable = lib.mkDefault true;
+      boot.loader.efi.efiSysMountPoint = lib.mkDefault "/boot";
+    };
+}

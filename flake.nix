@@ -94,6 +94,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    ojuny-manual = {
+      url = "github:ojuny-project/ojuny-manual";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nix-cache-discovery = {
       url = "github:ojuny-project/nix-cache-discovery";
       inputs.nixpkgs.follows = "nixpkgs";

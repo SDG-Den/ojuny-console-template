@@ -1,16 +1,29 @@
-# DRAFT notes: contains configuration to make the console compatible with linux-native anticheats like EACv2
+/*
+  @menu
+  displayname = "Anti-cheat";
+  icon = "security-medium-symbolic";
+  order = 40;
+  description = "Runtime settings for Linux-native EAC and BattlEye";
+  category = "03-Steam";
+*/
 
-# PLAN
-# Control: the Anti-cheat page (03-Steam, order 40): Linux-native EAC/BattlEye
-#   compatibility switches and the 32-bit runtime requirements.
-# Installs: Steam's EAC runtime support, 32-bit graphics libraries, the
-#   unprivileged user-namespace setting and steam-hardware.
-# Tools: programs.steam, hardware.graphics.enable32Bit,
-#   security.unprivilegedUsernsClone, pressure-vessel/Steam Linux Runtime.
-# Wiring: custom. No DRM circumvention and no per-game guarantee; the page only
-#   prepares the runtime.
-# How: front switches in a plain set; the backend applies the kernel and runtime
-#   settings behind lib.mkIf.
-# Backends: modules/backend/03-steam/anticheat-backend.nix
-#   (console-anticheat-backend); inputs.ojuny-console-desktop.nixosModules.default.
+{ self, ... }:
+{
+  flake.modules.nixos.console-anticheat = { ... }: {
+    imports = [ self.modules.nixos.console-anticheat-backend ];
 
+    config = {
+      # @option widget = "switch"; label = "Anti-cheat runtime"; group = "Runtime"; groupOrder = 10; order = 10; description = "Apply the kernel and runtime settings used by Linux-native EAC and BattlEye titles. Steam still downloads the anti-cheat runtime per game.";
+      ojuny.console.anticheat.enable = true;
+
+      # @option widget = "switch"; label = "Unprivileged user namespaces"; group = "Runtime"; groupOrder = 10; order = 20; visibleWhen.path = "ojuny.console.anticheat.enable"; visibleWhen.equals = true; description = "Required by pressure-vessel and some anti-cheat runtimes.";
+      ojuny.console.anticheat.userNamespaces = true;
+
+      # @option widget = "switch"; label = "32-bit graphics"; group = "Runtime"; groupOrder = 10; order = 30; visibleWhen.path = "ojuny.console.anticheat.enable"; visibleWhen.equals = true; description = "Install the 32-bit graphics libraries many anti-cheat runtimes and older games need.";
+      ojuny.console.anticheat.thirtyTwoBit = true;
+
+      # @option widget = "switch"; label = "Raise max map count"; group = "Runtime"; groupOrder = 10; order = 40; visibleWhen.path = "ojuny.console.anticheat.enable"; visibleWhen.equals = true; description = "Raise vm.max_map_count for games and runtimes that need many memory mappings.";
+      ojuny.console.anticheat.maxMapCount = true;
+    };
+  };
+}

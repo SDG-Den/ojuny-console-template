@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Ojuny
+Description=Ojuny boot splash
+ModuleName=script
+
+[script]
+ImageDir=@themeDir@
+ScriptFile=@themeDir@/ojuny.script
