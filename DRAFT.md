@@ -23,11 +23,10 @@ ojuny-console-template/
     01-users/                console account and auto-login
     02-core/                 display, audio, input, updates
     03-desktop/              session selection and boot behavior
-    05-applications/         Steam, emulation and streaming
-    06-utility/              controller and remote management
-    07-system/               console hardware, networking, power
+    04-applications/         Steam, emulation and streaming
+    05-utility/              controller and remote management
+    06-system/               console hardware, networking, power
     backend/                 session presets and generated assets
-    patches/                 reviewed patch switch
   scripts/                   setup, generators, lifecycle
   docs/                      console UX, sessions, first boot
   tests/                     evaluation and VM checks
