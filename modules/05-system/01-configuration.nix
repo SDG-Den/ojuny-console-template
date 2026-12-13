@@ -55,6 +55,9 @@
         # @option widget = "switch"; label = "Enable patches"; group = "Patches"; description = "Automatically import patch- modules placed in the repository.";
         ojuny.patches = false;
 
+        # @option widget = "switch"; label = "Update daemon"; group = "Updates"; groupOrder = 55; order = 10; description = "Run the update checker. The console never updates on its own: update the flake repository, then rebuild.";
+        services.simple-nix-update-gui.enable = false;
+
         # @option widget = "text"; label = "Repository path"; group = "Paths"; groupOrder = 50; order = 10; description = "Absolute path, or a path relative to the primary user's home.";
         ojuny.repoPath = "repos/nix-flake";
 

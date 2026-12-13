@@ -188,12 +188,14 @@
     # @option widget = "switch"; label = "Install Nix Cleaner"; group = "Tools"; groupOrder = 90; order = 300;
     programs.nix-cleaner.enable = true;
 
+    # @option widget = "switch"; label = "Desktop settings GUI"; group = "Tools"; groupOrder = 90; order = 400; description = "Install the GTK settings window for the desktop target. The console settings frontend is installed by the Console page.";
+    services.nix-settings-gui.enable = true;
+
     environment.systemPackages = with pkgs; [ nix-output-monitor ];
 
     # Every nix call from the GUIs and from the printed rebuild command carries
     # --extra-experimental-features "nix-command flakes"; nix.conf is never
-    # written. nix-settings-gui and simple-nix-update-gui live on the Updates
-    # page.
+    # written. The update daemon is on the System page.
 
   };
 
