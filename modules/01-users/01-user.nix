@@ -1,14 +1,43 @@
-# DRAFT note: contains users (copy template)
+/*
+  @menu
+  displayname = "Users";
+  icon = "avatar-default-symbolic";
+  order = 10;
+  description = "User Accounts";
+  category = "01-Users";
+*/
 
-# PLAN
-# Control: the Users page (01-Users, order 10): the single console account,
-#   its groups, shell, hashed password and home-manager block.
-# Installs: the account, zsh, home-manager for that user; runs the user editor.
-# Tools: home-manager.nixosModules.home-manager, nix-settings-gui users widget.
-# Wiring: custom. scripts/generate-user.sh rewrites this file for the primary
-#   account; the console session reads the same name.
-# How: flake.modules.nixos.users declares users.users and home-manager.users with
-#   an annotated users widget in a plain config set. The console page sets
-#   ojuny.primaryUser and desktop.ojuny.console.autoLogin.user from this account.
-# Backends: modules/backend/01-users/03-user-editor.nix
-#   (flake.modules.nixos.users-user-editor and homeManager.users-user-editor).
+{ inputs, ... }:
+{
+  flake.modules.nixos.users = { pkgs, ... }: {
+    imports = [ inputs.home-manager.nixosModules.home-manager ];
+
+    config = {
+      /* @option widget = "users"; label = "Accounts"; homeManager = true; description = "Console account and its home-manager settings. scripts/generate-user.sh fills the primary account at install time."; */
+      users.users = {
+        user = {
+          isNormalUser = true;
+          uid = 1000;
+          description = "Primary account";
+          extraGroups = [
+            "networkmanager"
+            "wheel"
+            "video"
+            "input"
+          ];
+          hashedPassword = "!";
+          openssh.authorizedKeys.keys = [ ];
+          shell = pkgs.zsh;
+        };
+      };
+
+      ojuny.primaryUser = "user";
+
+      home-manager.users = {
+        user = {
+          home.stateVersion = "26.11";
+        };
+      };
+    };
+  };
+}
