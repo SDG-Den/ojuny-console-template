@@ -127,6 +127,9 @@
         # @option widget = "text"; label = "Manual release tag"; group = "Binaries"; groupOrder = 60; order = 91; advanced = true; description = "Release tag for the offline manual when its package source is tag.";
         ojuny.manual.tag = "";
 
+        # The installer rewrites the Users module, so zsh enablement lives here.
+        programs.zsh.enable = true;
+
         # @option widget = "text"; label = "Hostname"; group = "Identity";
         networking.hostName = "ojuny";
 
