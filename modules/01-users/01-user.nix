@@ -33,6 +33,8 @@
 
       ojuny.primaryUser = "user";
 
+      programs.zsh.enable = true;
+
       home-manager.users = {
         user = {
           home.stateVersion = "26.11";

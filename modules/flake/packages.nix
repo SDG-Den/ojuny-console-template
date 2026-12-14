@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  perSystem = { config, pkgs, system, ... }: {
+  perSystem = { pkgs, system, ... }: {
     packages = {
       generate-hw = pkgs.writeShellApplication {
         name = "generate-hw";
@@ -48,7 +48,6 @@
       regenerate-hardware = pkgs.writeShellApplication {
         name = "regenerate-hardware";
         runtimeInputs = [
-          pkgs.bash
           pkgs.coreutils
           pkgs.gnugrep
           pkgs.gnused
@@ -58,8 +57,8 @@
           pkgs.util-linux
         ];
         text = ''
-          export OJUNY_GENERATE_HW="${config.packages.generate-hw}/bin/generate-hw"
-          ${builtins.readFile ../../scripts/regenerate-hardware.sh}
+          export PYTHONPATH=${../../scripts}''${PYTHONPATH:+:$PYTHONPATH}
+          exec python3 ${../../scripts}/regenerate-hardware.py "$@"
         '';
       };
 
@@ -75,6 +74,21 @@
           util-linux
         ];
         text = builtins.readFile ../../modules/backend/05-system/bootorder.sh;
+      };
+
+      ojuny-ukify = pkgs.writeShellApplication {
+        name = "ukify";
+        runtimeInputs = [
+          (pkgs.python3.withPackages (ps: [
+            ps.cryptography
+            ps.pefile
+          ]))
+          pkgs.binutils
+        ];
+        text = ''
+          exec python3 ${pkgs.systemd.src}/src/ukify/ukify.py "$@" \
+            --stub ${pkgs.systemd}/lib/systemd/boot/efi/linuxx64.efi.stub
+        '';
       };
 
       nix-settings-gui = inputs.nix-settings-gui.packages.${system}.default;

@@ -16,7 +16,7 @@
     import-tree.url = "github:vic/import-tree";
 
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/0b24159c6be524bdfa9f757e679c3d3f35cae85e";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

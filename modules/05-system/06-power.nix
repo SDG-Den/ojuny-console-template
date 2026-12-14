@@ -61,17 +61,11 @@
 
         # Lid
         # @option widget = "dropdown"; label = "When the lid closes"; group = "Lid"; groupOrder = 32; order = 10; choices = [ "suspend" "ignore" "clamshell" ]; description = "Suspend always, never, or only when no external display is attached. Clamshell sets HandleLidSwitch and HandleLidSwitchExternalPower to suspend and HandleLidSwitchDocked to ignore, so logind keeps running when it reports a dock or an enabled external display. Logind counts an enabled HDMI, DP, DVI or VGA output as docked; a connected but disabled output does not count. With an external display, Mango switchbind sleeps the internal panel on lid close and wakes it on lid open. The script runs only while Mango is logged in, unplugging the external display after the lid is closed does not suspend, and a lid already closed when Mango starts does not trigger the panel script.";
-        ojuny.power.lidPolicy = "suspend";
+        ojuny.power.lidPolicy = "ignore";
 
         # Stay awake
-        # @option widget = "table-list"; label = "Programs that keep the system awake"; group = "Stay awake"; groupOrder = 34; order = 10; columns = [ "appId" "title" ]; columnTypes = [ "str" "str" ]; firstValueEditable = true; description = "App-ID and title regex patterns that keep the system awake while a matching window is focused. Use one column per row: appId matches the Mango class (app_id), title matches the window title. The DMS control-center Stay Awake tile owns the timers (15, 30, 60, 120, 240 and 480 minutes, or Until I turn it off); the controlCenterButton.showIdleInhibitorIcon bar icon shows the state, so no second bar widget exists. This page owns only this list and the two global switches below; disable is Off. An indefinite or unexpired timed inhibit survives a shell restart and a reboot because the generated session state is replaced only when its source changes; an expired timer is cleared on load. Mango rejects an invalid regex when it parses the generated config.";
+        # @option widget = "table-list"; label = "Programs that keep the system awake"; group = "Stay awake"; groupOrder = 34; order = 10; columns = [ "appId" "title" ]; columnTypes = [ "str" "str" ]; firstValueEditable = true; description = "App-ID and title regex patterns that keep the system awake while a matching window is focused. Use one column per row: appId matches the Mango class (app_id), title matches the window title. The DMS control-center Stay Awake tile owns the timers. Mango rejects an invalid regex when it parses the generated config.";
         ojuny.power.idleInhibitPrograms = [ ];
-
-        # @option widget = "switch"; label = "Idle inhibit for invisible clients"; group = "Stay awake"; groupOrder = 34; order = 20; applyCommand = "mmsg dispatch setoption,idle_inhibit_ignore_visible,$(case %%val%% in true) echo 1;; *) echo 0;; esac)";
-        ojuny.mango.flag.idle_inhibit_ignore_visible = false;
-
-        # @option widget = "switch"; label = "Idle inhibit while fullscreen"; group = "Stay awake"; groupOrder = 34; order = 30; applyCommand = "mmsg dispatch setoption,idle_inhibit_when_fullscreen,$(case %%val%% in true) echo 1;; *) echo 0;; esac)";
-        ojuny.mango.flag.idle_inhibit_when_fullscreen = false;
 
         # Idle fade
         # @option widget = "switch"; label = "Fade to lock screen"; group = "Idle"; groupOrder = 35; order = 10; advanced = true; description = "Fade the screen out before locking; input during the fade cancels it."; applyCommand = "dms ipc call settings set fadeToLockEnabled %%val%%";

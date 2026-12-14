@@ -2,8 +2,6 @@
 {
   flake.modules.nixos.host-imports = {
     imports = [
-      inputs.ojuny-desktop.nixosModules.default
-      inputs.ojuny-console-desktop.nixosModules.default
       inputs.ojuny-welcome.nixosModules.default
 
       self.modules.nixos.system-configuration
@@ -51,6 +49,7 @@
 
     home-manager.sharedModules = [
       inputs.ojuny-desktop.homeManagerModules.default
+      self.modules.homeManager.xdg-mime-compat
       self.modules.homeManager.stylix-colors
       self.modules.homeManager.users-user-editor
       self.modules.homeManager.applications-webapps

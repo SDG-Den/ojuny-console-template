@@ -290,9 +290,9 @@
         desktop.ojuny.dux.settings.batteryProfileName =
           powerProfiles.${config.ojuny.dux.batteryProfileName};
 
-        services.logind.settings.Login.HandleLidSwitch = lidAction.HandleLidSwitch;
-        services.logind.settings.Login.HandleLidSwitchExternalPower = lidAction.HandleLidSwitchExternalPower;
-        services.logind.settings.Login.HandleLidSwitchDocked = lidAction.HandleLidSwitchDocked;
+        services.logind.settings.Login.HandleLidSwitch = lib.mkForce lidAction.HandleLidSwitch;
+        services.logind.settings.Login.HandleLidSwitchExternalPower = lib.mkForce lidAction.HandleLidSwitchExternalPower;
+        services.logind.settings.Login.HandleLidSwitchDocked = lib.mkForce lidAction.HandleLidSwitchDocked;
 
         desktop.ojuny.mango.switchbind = lib.mkIf (config.ojuny.power.lidPolicy == "clamshell") {
           default = {
