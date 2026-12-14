@@ -91,17 +91,7 @@
         '';
       };
 
-      nix-settings-gui = inputs.nix-settings-gui.packages.${system}.default;
-      ojuny-welcome = inputs.ojuny-welcome.packages.${system}.default;
-      nix-regedit = inputs.nix-regedit.packages.${system}.default;
-      nix-shell-gui = inputs.nix-shell-gui.packages.${system}.default;
       nix-cache-discovery = inputs.nix-cache-discovery.packages.${system}.default;
-      nix-builder-discovery = inputs.nix-builder-discovery.packages.${system}.default;
-      nix-cleaner = inputs.nix-cleaner.packages.${system}.default;
-      simple-nix-update-gui = inputs.simple-nix-update-gui.packages.${system}.default;
-      simple-nix-update-gui-daemon = inputs.simple-nix-update-gui.packages.${system}.daemon;
-      mango = inputs.ojuny-desktop.inputs.mangowm.packages.${system}.mango;
-      dux = inputs.ojuny-desktop.inputs.dux-shell.packages.${system}.default;
       dms-greeter = inputs.dux-greeter.packages.${system}.dms-greeter;
       ojuny-cli = inputs.ojuny-cli.packages.${system}.ojuny-cli;
       ojuny-patches-cli = inputs.ojuny-cli.packages.${system}.ojuny-patches-cli;

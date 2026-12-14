@@ -8,58 +8,21 @@
   hidden = true;
 */
 
-{ self, inputs, ... }: {
-
+{ self, ... }:
+{
   flake.modules.nixos.system-plymouth =
-    {
-      config,
-      lib,
-      pkgs,
-      ...
-    }:
+    { config, lib, pkgs, ... }:
     let
-      mkRecoloredImage = import "${inputs.ojuny-desktop.outPath}/lib/mk-recolored-image.nix" {
-        inherit lib pkgs;
-      };
-
-      recoloredLogo = mkRecoloredImage {
-        name = "ojuny-plymouth-logo.png";
-        base = "${inputs.ojuny-desktop}/modules/home-manager/wallpapers/ojuny.png";
-        fills = [
-          {
-            color = "4F5B58";
-            slot = "base03";
-          }
-          {
-            color = "E67E80";
-            slot = "base08";
-          }
-          {
-            color = "7FBBB3";
-            slot = "base0D";
-          }
-          {
-            color = "DBBC7F";
-            slot = "base0A";
-          }
-        ];
-        colors = config.lib.stylix.colors;
-      };
-
-      logo =
-        pkgs.runCommand "ojuny-plymouth-logo-bordered.png"
-          {
-            nativeBuildInputs = [ pkgs.imagemagick ];
-          }
-          ''
-            magick ${recoloredLogo} \
-              -background transparent \
-              -bordercolor transparent \
-              -border 22% \
-              "$out"
-          '';
-
       colors = self.colors config.lib.stylix.colors;
+
+      logo = pkgs.runCommand "ojuny-plymouth-logo.png" {
+        nativeBuildInputs = [ pkgs.imagemagick ];
+      } ''
+        magick -size 512x512 xc:none \
+          -fill "${colors.defaultForeground.hex}" \
+          -draw "roundrectangle 96,96 416,416 64,64" \
+          "$out"
+      '';
 
       theme = pkgs.callPackage ./plymouth/_theme.nix {
         background = colors.defaultBackground.hex;
@@ -83,9 +46,6 @@
 
         services.greetd.greeterManagesPlymouth = lib.mkIf config.ojuny.plymouth.enable true;
 
-        # The greeter's compositor cannot acquire the DRM device while
-        # plymouthd holds it. Quit Plymouth with the last frame retained before
-        # greetd starts sway; the retained splash stays visible until sway draws.
         systemd.services.greetd.preStart = lib.mkIf config.ojuny.plymouth.enable ''
           ${lib.getExe' config.boot.plymouth.package "plymouth"} quit --retain-splash || true
         '';

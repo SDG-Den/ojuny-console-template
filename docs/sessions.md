@@ -1,8 +1,8 @@
 # Sessions
 
-## Gaming session
+## Console session
 
-The console input registers one session package through
+The console layer registers one session package through
 `services.displayManager.sessionPackages`:
 
 ```text
@@ -17,27 +17,21 @@ gamescope --steam -f <display flags> -- steam -steamos -pipewire-dmabuf -gamepad
 ```
 
 The display flags come from `desktop.ojuny.console.display.*`, set on the
-Display page.
-
-## Desktop target
-
-`desktop.ojuny.console.desktopSession` names the desktop session id and defaults
-to `ojuny`. The ojuny-desktop input provides that session; the console template
-does not create it.
+Display page. The console session is always enabled in this template.
 
 ## Default session
 
-The console session is the default while `desktop.ojuny.console.enable` is on.
 The template sets `services.displayManager.defaultSession` to the console session
-id, above the ojuny-desktop and ojuny-console-desktop defaults.
+id.
 
-## Auto-login
+## Greeter and auto-login
 
-`desktop.ojuny.console.autoLogin.enable` and `autoLogin.user` set
-`services.displayManager.autoLogin`. The Console page exposes the switch and an
-account field; an empty field uses `ojuny.primaryUser` from the Users page.
+The console layer provides the dux greeter. `desktop.ojuny.console.autoLogin.enable`
+and `autoLogin.user` set `services.displayManager.autoLogin`. The Console page
+exposes the switch and an account field; an empty field uses `ojuny.primaryUser`
+from the Users page.
 
-When auto-login is off, the dux greeter lists both `ojuny-console` and `ojuny`.
+When auto-login is off, the greeter lists the console session.
 
 ## Recovery
 
@@ -45,6 +39,6 @@ When gamescope or Steam exits with status 0, the session ends and the display
 manager returns. A non-zero exit runs
 `desktop.ojuny.console.session.recoveryCommand` when set.
 
-`programs.steam.gamescopeSession` is refused by an assertion. It writes
-`steam.desktop` and claims the `steam` session id, which the console session does
-not use.
+There is no desktop target session. `programs.steam.gamescopeSession` is refused
+by an assertion because it writes `steam.desktop` and claims the `steam` session
+id.

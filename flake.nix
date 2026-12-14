@@ -20,19 +20,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    ojuny-desktop = {
-      url = "github:ojuny-project/ojuny-desktop";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.home-manager.follows = "home-manager";
-      inputs.stylix.follows = "stylix";
-    };
-
     ojuny-console-desktop = {
       url = "github:ojuny-project/ojuny-console-desktop";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
       inputs.home-manager.follows = "home-manager";
-      inputs.nix-settings-gui.follows = "nix-settings-gui";
+      inputs.dux-greeter.follows = "dux-greeter";
     };
 
     ojuny-patches = {
@@ -60,31 +53,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-settings-gui = {
-      url = "github:ojuny-project/nix-settings-gui";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    ojuny-welcome = {
-      url = "github:ojuny-project/ojuny-welcome";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nix-regedit = {
-      url = "github:ojuny-project/nix-regedit";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nix-shell-gui = {
-      url = "github:ojuny-project/nix-shell-gui";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    simple-nix-update-gui = {
-      url = "github:ojuny-project/simple-nix-update-gui";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     chromium-webapps = {
       url = "github:chobbledotcom/nix-chromium-webapps";
     };
@@ -104,18 +72,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-builder-discovery = {
-      url = "github:ojuny-project/nix-builder-discovery";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nom-cache-discovery = {
       url = "github:ojuny-project/nom-cache-discovery";
-    };
-
-    nix-cleaner = {
-      url = "github:ojuny-project/nix-cleaner";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nix-connect = {

@@ -3,22 +3,16 @@
   displayname = "Nix settings";
   icon = "package-x-generic-symbolic";
   order = 110;
-  description = "Nix tooling, the settings GUIs, the LAN cache and remote builders";
+  description = "Nix daemon, the LAN cache, remote management and garbage collection";
   category = "02-Core";
 */
 
-{ self, inputs, ... }: {
-
-  flake.modules.nixos.system-nixsettings = { config, pkgs, ... }: {
-
+{ inputs, ... }:
+{
+  flake.modules.nixos.system-nixsettings = { config, ... }: {
     imports = [
-      inputs.nix-shell-gui.nixosModules.default
-      inputs.nix-regedit.nixosModules.default
       inputs.nix-cache-discovery.nixosModules.default
-      inputs.nix-builder-discovery.nixosModules.default
-      inputs.nix-cleaner.nixosModules.default
       inputs.nix-connect.nixosModules.default
-      inputs.nix-settings-gui.nixosModules.default
       inputs.nix-web-gui.nixosModules.default
     ];
 
@@ -54,30 +48,6 @@
     # @option widget = "list"; label = "LAN cache ranges"; group = "LAN cache"; groupOrder = 35; order = 40; itemLabel = "range"; addLabel = "Add range"; visibleWhen.path = "services.nix-cache-discovery.discovery.auto"; visibleWhen.equals = false; description = "Fixed ranges used when automatic detection is off.";
     services.nix-cache-discovery.discovery.ranges = [ "192.168.0.0/16" ];
 
-    # @option widget = "switch"; label = "LAN remote builders"; group = "Remote builders"; groupOrder = 36; order = 10; description = "Discover and pair with other devices for remote builds. The first build opens an approval on both machines.";
-    services.nix-builder-discovery.enable = false;
-
-    # @option widget = "dropdown"; label = "Act as a builder for others"; group = "Remote builders"; groupOrder = 36; order = 20; choices = [ "ask" "allow" "deny" ]; visibleWhen.path = "services.nix-builder-discovery.enable"; visibleWhen.equals = true; description = "ask opens a prompt on this device, allow trusts new devices automatically, deny makes this device client only.";
-    services.nix-builder-discovery.defaults.incoming = "ask";
-
-    # @option widget = "dropdown"; label = "Use other devices as builders"; group = "Remote builders"; groupOrder = 36; order = 30; choices = [ "ask" "allow" "deny" ]; visibleWhen.path = "services.nix-builder-discovery.enable"; visibleWhen.equals = true; description = "ask opens a prompt, allow trusts new builders automatically, deny makes this device builder only.";
-    services.nix-builder-discovery.defaults.outgoing = "ask";
-
-    # @option widget = "switch"; label = "Detect LAN automatically"; group = "Remote builders"; groupOrder = 36; order = 40; visibleWhen.path = "services.nix-builder-discovery.enable"; visibleWhen.equals = true; description = "Use the subnet this device is connected to. Fixed ranges below are ignored while enabled.";
-    services.nix-builder-discovery.discovery.auto = true;
-
-    # @option widget = "list"; label = "Builder discovery ranges"; group = "Remote builders"; groupOrder = 36; order = 50; itemLabel = "range"; addLabel = "Add range"; visibleWhen.path = "services.nix-builder-discovery.discovery.auto"; visibleWhen.equals = false; description = "Fixed ranges used when automatic detection is off.";
-    services.nix-builder-discovery.discovery.ranges = [ "192.168.0.0/16" ];
-
-    # @option widget = "switch"; label = "Wait for a busy builder"; group = "Remote builders"; groupOrder = 36; order = 60; advanced = true; visibleWhen.path = "services.nix-builder-discovery.enable"; visibleWhen.equals = true; description = "Wait for a remote slot instead of building locally when every eligible builder is busy.";
-    services.nix-builder-discovery.waitForBuilders = false;
-
-    # @option widget = "spin"; label = "Concurrent remote job count"; group = "Remote builders"; groupOrder = 36; order = 70; advanced = true; min = 1; max = 16; visibleWhen.path = "services.nix-builder-discovery.enable"; visibleWhen.equals = true; description = "Jobs this device accepts when acting as a builder.";
-    services.nix-builder-discovery.maxConnections = 1;
-
-    # @option widget = "text"; label = "Builder cache URL"; group = "Remote builders"; groupOrder = 36; order = 80; advanced = true; visibleWhen.path = "services.nix-builder-discovery.enable"; visibleWhen.equals = true; description = "Optional LAN cache URL for inputs and outputs. Empty uses direct transfer.";
-    services.nix-builder-discovery.cacheURL = "";
-
     # @option widget = "switch"; label = "Device management"; group = "Device management"; groupOrder = 37; order = 10; description = "Discover and manage NixOS devices on the LAN. Disabled by default.";
     services.nix-connect.enable = false;
 
@@ -108,7 +78,7 @@
     # @option widget = "spin"; label = "Discovery interval"; group = "Device management"; groupOrder = 37; order = 70; min = 10; max = 3600; unit = "s"; visibleWhen.path = "services.nix-connect.enable"; visibleWhen.equals = true; description = "Seconds between discovery scans.";
     services.nix-connect.discovery.interval = 600;
 
-    # @option widget = "switch"; label = "Web settings GUI"; group = "Management"; groupOrder = 38; order = 10; description = "Serve nix-web-gui, a web settings GUI over the nix-settings-gui engine.";
+    # @option widget = "switch"; label = "Web settings GUI"; group = "Management"; groupOrder = 38; order = 10; description = "Serve nix-web-gui, the browser settings GUI. This is the console settings surface.";
     services.nix-web-gui.enable = false;
 
     # @option widget = "text"; label = "Listen address"; group = "Management"; groupOrder = 38; order = 20; visibleWhen.path = "services.nix-web-gui.enable"; visibleWhen.equals = true; description = "Address the HTTP listener binds to. Keep loopback unless a TLS reverse proxy is in front.";
@@ -178,25 +148,5 @@
 
     # @option widget = "multiline"; label = "Extra nix.conf options"; group = "Advanced"; groupOrder = 95; order = 10; rows = 5; advanced = true; description = "Raw lines appended to /etc/nix/nix.conf.";
     nix.extraOptions = "";
-
-    # @option widget = "switch"; label = "Install Nix Shell GUI"; group = "Tools"; groupOrder = 90; order = 100;
-    services.nix-shell-gui.enable = true;
-
-    # @option widget = "switch"; label = "Install Nix Regedit"; group = "Tools"; groupOrder = 90; order = 200;
-    services.nix-regedit.enable = true;
-
-    # @option widget = "switch"; label = "Install Nix Cleaner"; group = "Tools"; groupOrder = 90; order = 300;
-    programs.nix-cleaner.enable = true;
-
-    # @option widget = "switch"; label = "Desktop settings GUI"; group = "Tools"; groupOrder = 90; order = 400; description = "Install the GTK settings window for the desktop target. The console settings frontend is installed by the Console page.";
-    services.nix-settings-gui.enable = true;
-
-    environment.systemPackages = with pkgs; [ nix-output-monitor ];
-
-    # Every nix call from the GUIs and from the printed rebuild command carries
-    # --extra-experimental-features "nix-command flakes"; nix.conf is never
-    # written. The update daemon is on the System page.
-
   };
-
 }

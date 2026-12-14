@@ -1,9 +1,9 @@
 # ojuny-console-template
 
 The living-room console edition of the Ojuny template. It boots into a gamescope
-Steam Big Picture session by default, logs in automatically, and keeps a full
-desktop target for management and non-Steam use. It targets a TV, a controller
-and one local account.
+Steam Big Picture session, logs in automatically, and uses the ojuny-console
+desktop layer for the session, greeter and Millennium theme. It has no desktop
+session. It targets a TV, a controller and one local account.
 
 ## Requirements
 
@@ -22,24 +22,9 @@ Fork the repository, then run the setup app from the flake:
 $ nix run .#setup
 ```
 
-The script asks for the git URL of your fork and lists the branches in it, so a
-branch you created in the fork can be picked from the list. Accept the default
-to use the repository default branch, type one of the listed names, or type any
-other branch name. It then asks for a clone location, checks the branch name and
-clones that branch when you gave one. Afterwards it runs `generate-hw`,
-`generate-user` and `create-new-system`, which find the `system-hardware`,
-`users` and host modules by name. It writes
-`~/.config/nix-settings-gui/config.json` and offers a rebuild.
-
-If the fork cannot be reached the branch list is empty; the prompt still accepts
-a branch name. To skip the branch prompt, pass `--branch`/`-b` or set
-`OJUNY_BRANCH`:
-
-```console
-$ nix run .#setup -- --branch NAME
-$ nix run .#setup -- -b NAME
-$ OJUNY_BRANCH=NAME nix run .#setup
-```
+The script asks for the git URL of your fork and a clone location, then runs
+`generate-hw`, `generate-user` and `create-new-system`, which find the
+`system-hardware`, `users` and host modules by name. It offers a rebuild.
 
 To check a fork before installing it:
 
@@ -48,29 +33,24 @@ $ nix run .#check
 $ nix run .#check -- --system
 ```
 
-## Sessions
+## Session
 
-- The default session is `ojuny-console`, a gamescope wrapper around
-  `steam -steamos -pipewire-dmabuf -gamepadui`.
-- The desktop target is the `ojuny` session from the ojuny-desktop input.
+- The console session is always enabled. It is `ojuny-console`, a gamescope
+  wrapper around `steam -steamos -pipewire-dmabuf -gamepadui`.
 - Auto-login logs the primary account into the console session.
-- Disabling auto-login leaves the dux greeter with both sessions selectable.
+- Disabling auto-login leaves the dux greeter.
 - A non-zero exit from gamescope or Steam runs the configured recovery command,
   or returns to the greeter when it is empty.
 
-The Console page controls the default session, the desktop session id,
-auto-login, the recovery command, the console settings frontend and the
-Millennium theme.
+The Console page controls auto-login, the recovery command and the Millennium
+theme. It does not offer a console-session off switch.
 
 ## Configure
 
-Every settings page is a `@menu` module under `modules/`. The nix-settings-gui
-window edits the desktop target; the console settings frontend edits the same
-files from Big Picture. The Console page installs that frontend and a non-Steam
-shortcut.
-
-The Nix settings page can enable `nix-web-gui` for remote management. It is off
-by default, binds to loopback and authenticates through PAM and `allowedGroups`.
+Every settings page is a `@menu` module under `modules/`. `nix-web-gui` is the
+settings surface: enable it on the Nix settings page and open it from a browser
+on the LAN or through a local web app. It is off by default and binds to
+loopback with PAM authentication and `allowedGroups`.
 
 ## Controllers and Steam
 
@@ -87,17 +67,17 @@ by default, binds to loopback and authenticates through PAM and `allowedGroups`.
 - Steam is required for the primary experience. No DRM circumvention.
 - HDR and VRR depend on the GPU, kernel, Mesa and the display.
 - Game compatibility varies by title; Proton results are not guaranteed.
-- Text fields in the settings frontend need a keyboard. Steam+X opens the
-  on-screen keyboard.
+- Text fields in a browser settings page need a keyboard from the controller or
+  another device.
 - Millennium theming depends on Steam internals. Keep the theme switch off as a
   recovery path if a Steam update breaks it.
-- No multi-user console mode by default.
+- No desktop session and no multi-user console mode.
 - The flake is not hardware-tested. No version is tagged; pin a commit.
 
 ## Documentation
 
-- `docs/console.md`: the console user journey and how to switch to the desktop.
-- `docs/sessions.md`: session ids, launch path, auto-login and recovery.
+- `docs/console.md`: the console user journey and settings access.
+- `docs/sessions.md`: session id, launch path, greeter and recovery.
 - `docs/anti-cheat.md`: EAC/BattlEye runtime preparation and the EACv2
   CachyOS-signed kernel boot mode.
 - `docs/management.md`: remote management with nix-web-gui and nix-connect.

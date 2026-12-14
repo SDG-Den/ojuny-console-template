@@ -2,7 +2,7 @@
 {
   flake.modules.nixos.host-imports = {
     imports = [
-      inputs.ojuny-welcome.nixosModules.default
+      inputs.ojuny-console-desktop.nixosModules.default
 
       self.modules.nixos.system-configuration
       self.modules.nixos.system-hardware
@@ -28,8 +28,6 @@
       self.modules.nixos.users-user-editor
 
       self.modules.nixos.desktop-display
-      self.modules.nixos.desktop-input
-      self.modules.nixos.desktop-input-method
       self.modules.nixos.desktop-style-theme
       self.modules.nixos.desktop-style-typography
       self.modules.nixos.applications-git
@@ -45,11 +43,7 @@
       self.modules.nixos.applications-nonsteam
     ];
 
-    services.ojuny-welcome.enable = true;
-
     home-manager.sharedModules = [
-      inputs.ojuny-desktop.homeManagerModules.default
-      self.modules.homeManager.xdg-mime-compat
       self.modules.homeManager.stylix-colors
       self.modules.homeManager.users-user-editor
       self.modules.homeManager.applications-webapps

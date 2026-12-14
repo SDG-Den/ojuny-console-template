@@ -1,4 +1,4 @@
-{ ... }:
+{ inputs, ... }:
 {
   perSystem = { pkgs, ... }: {
     checks.template =
@@ -29,6 +29,19 @@
           cd work
           sh scripts/gen-module-tree.sh
           diff -u ${../..}/docs/module-tree.md docs/module-tree.md
+          touch $out
+        '';
+
+    checks.patch-shape =
+      let
+        source = pkgs.lib.cleanSource ../..;
+      in
+      pkgs.runCommand "check-patch-shape"
+        {
+          nativeBuildInputs = [ pkgs.python3 ];
+        }
+        ''
+          python3 ${source}/tests/check-patch-shape.py --root ${source} --registry ${inputs.ojuny-patches}
           touch $out
         '';
   };

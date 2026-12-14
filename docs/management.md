@@ -4,8 +4,9 @@ The Nix settings page owns the management services. All are off by default.
 
 ## nix-web-gui
 
-`services.nix-web-gui.enable` installs the browser settings GUI. It shares the
-nix-settings-gui engine and scans the same `@menu` / `@option` annotations.
+`services.nix-web-gui.enable` installs the browser settings GUI. It scans the
+template's `@menu` / `@option` annotations and writes the configuration files
+through its settings backend.
 
 Defaults:
 

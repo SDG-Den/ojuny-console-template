@@ -1,5 +1,6 @@
-{ self, inputs, ... }: {
+{ self, inputs, ... }:
 
+{
   flake.modules.nixos.system-configuration-backend =
     {
       config,
@@ -135,23 +136,6 @@
         description = "Release tag for ojuny-cli and ojuny-patches-cli when its package source is tag.";
       };
 
-      options.ojuny.binaries.cleaner = lib.mkOption {
-        type = lib.types.enum [
-          "auto"
-          "source"
-          "latest"
-          "tag"
-        ];
-        default = "auto";
-        description = "Package source for nix-cleaner.";
-      };
-
-      options.ojuny.binaries.cleanerTag = lib.mkOption {
-        type = lib.types.str;
-        default = "";
-        description = "Release tag for nix-cleaner when its package source is tag.";
-      };
-
       options.ojuny.binaries.cacheDiscovery = lib.mkOption {
         type = lib.types.enum [
           "auto"
@@ -167,108 +151,6 @@
         type = lib.types.str;
         default = "";
         description = "Release tag for nix-cache-discovery when its package source is tag.";
-      };
-
-      options.ojuny.binaries.builderDiscovery = lib.mkOption {
-        type = lib.types.enum [
-          "auto"
-          "source"
-          "latest"
-          "tag"
-        ];
-        default = "source";
-        description = "Package source for nix-builder-discovery.";
-      };
-
-      options.ojuny.binaries.builderDiscoveryTag = lib.mkOption {
-        type = lib.types.str;
-        default = "";
-        description = "Release tag for nix-builder-discovery when its package source is tag.";
-      };
-
-      options.ojuny.binaries.regedit = lib.mkOption {
-        type = lib.types.enum [
-          "auto"
-          "source"
-          "latest"
-          "tag"
-        ];
-        default = "auto";
-        description = "Package source for nix-regedit.";
-      };
-
-      options.ojuny.binaries.regeditTag = lib.mkOption {
-        type = lib.types.str;
-        default = "";
-        description = "Release tag for nix-regedit when its package source is tag.";
-      };
-
-      options.ojuny.binaries.settingsGui = lib.mkOption {
-        type = lib.types.enum [
-          "auto"
-          "source"
-          "latest"
-          "tag"
-        ];
-        default = "auto";
-        description = "Package source for nix-settings-gui.";
-      };
-
-      options.ojuny.binaries.settingsGuiTag = lib.mkOption {
-        type = lib.types.str;
-        default = "";
-        description = "Release tag for nix-settings-gui when its package source is tag.";
-      };
-
-      options.ojuny.binaries.welcome = lib.mkOption {
-        type = lib.types.enum [
-          "auto"
-          "source"
-          "latest"
-          "tag"
-        ];
-        default = "auto";
-        description = "Package source for ojuny-welcome.";
-      };
-
-      options.ojuny.binaries.welcomeTag = lib.mkOption {
-        type = lib.types.str;
-        default = "";
-        description = "Release tag for ojuny-welcome when its package source is tag.";
-      };
-
-      options.ojuny.binaries.shellGui = lib.mkOption {
-        type = lib.types.enum [
-          "auto"
-          "source"
-          "latest"
-          "tag"
-        ];
-        default = "auto";
-        description = "Package source for nix-shell-gui.";
-      };
-
-      options.ojuny.binaries.shellGuiTag = lib.mkOption {
-        type = lib.types.str;
-        default = "";
-        description = "Release tag for nix-shell-gui when its package source is tag.";
-      };
-
-      options.ojuny.binaries.simpleUpdateGui = lib.mkOption {
-        type = lib.types.enum [
-          "auto"
-          "source"
-          "latest"
-          "tag"
-        ];
-        default = "auto";
-        description = "Package source for simple-nix-update-gui and its daemon.";
-      };
-
-      options.ojuny.binaries.simpleUpdateGuiTag = lib.mkOption {
-        type = lib.types.str;
-        default = "";
-        description = "Release tag for simple-nix-update-gui and its daemon when its package source is tag.";
       };
 
       options.ojuny.manual.source = lib.mkOption {
@@ -340,49 +222,12 @@
                 pkgs.linuxPackages
             );
 
-        programs.nix-cleaner.package =
-          pick "cleaner" inputs.nix-cleaner.packages.${system}.default "nix-cleaner"
-            "nix-cleaner";
-
         services.nix-cache-discovery.package =
           pick "cacheDiscovery" inputs.nix-cache-discovery.packages.${system}.default "nix-cache-discovery"
             "nix-cache-discovery";
 
-        services.nix-builder-discovery.package =
-          pick "builderDiscovery" inputs.nix-builder-discovery.packages.${system}.default "nix-builder-discovery"
-            "nix-builder-discovery";
-
-        services.nix-builder-discovery.controlUsers =
-          lib.optional (primaryUser != null) primaryUser.name;
-
         services.nix-connect.initialAccount =
           if primaryUserName != "" then primaryUserName else "user";
-
-        services.nix-regedit.package =
-          pick "regedit" inputs.nix-regedit.packages.${system}.default "nix-regedit"
-            "nix-regedit";
-
-        services.nix-settings-gui.package =
-          pick "settingsGui" inputs.nix-settings-gui.packages.${system}.default "nix-settings-gui"
-            "nix-settings-gui";
-
-        services.ojuny-welcome.package =
-          pick "welcome" inputs.ojuny-welcome.packages.${system}.default "ojuny-welcome"
-            "ojuny-welcome";
-
-        services.nix-shell-gui.package =
-          pick "shellGui" inputs.nix-shell-gui.packages.${system}.default "nix-shell-gui"
-            "nix-shell-gui";
-
-        services.simple-nix-update-gui.package =
-          pick "simpleUpdateGui" inputs.simple-nix-update-gui.packages.${system}.default
-            "simple-nix-update-gui"
-            "simple-nix-update-gui";
-
-        services.simple-nix-update-gui.daemonPackage =
-          pick "simpleUpdateGui" inputs.simple-nix-update-gui.packages.${system}.daemon
-            "simple-nix-update-gui"
-            "simple-nix-update-gui-daemon";
 
         environment.systemPackages = [
           (pick "cli" inputs.ojuny-cli.packages.${system}.ojuny-cli "ojuny-cli" "ojuny-cli")

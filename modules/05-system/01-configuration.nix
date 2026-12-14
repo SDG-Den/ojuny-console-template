@@ -7,7 +7,7 @@
   category = "05-System";
 */
 
-{ self, inputs, ... }: {
+{ self, ... }: {
 
   flake.modules.nixos.system-configuration =
     { lib, config, ... }:
@@ -15,7 +15,6 @@
       imports = [
         self.modules.nixos.patches
         self.modules.nixos.system-configuration-backend
-        inputs.simple-nix-update-gui.nixosModules.default
       ];
 
       config = {
@@ -55,9 +54,6 @@
         # @option widget = "switch"; label = "Enable patches"; group = "Patches"; description = "Automatically import patch- modules placed in the repository.";
         ojuny.patches = false;
 
-        # @option widget = "switch"; label = "Update daemon"; group = "Updates"; groupOrder = 55; order = 10; description = "Run the update checker. The console never updates on its own: update the flake repository, then rebuild.";
-        services.simple-nix-update-gui.enable = false;
-
         # @option widget = "text"; label = "Repository path"; group = "Paths"; groupOrder = 50; order = 10; description = "Absolute path, or a path relative to the primary user's home.";
         ojuny.repoPath = "repos/nix-flake";
 
@@ -73,53 +69,11 @@
         # @option widget = "text"; label = "Command line release tag"; group = "Binaries"; groupOrder = 60; order = 21; advanced = true; description = "Release tag for ojuny-cli and ojuny-patches-cli when their package source is tag.";
         ojuny.binaries.cliTag = "";
 
-        # @option widget = "dropdown"; label = "Nix cleaner"; group = "Binaries"; groupOrder = 60; order = 30; advanced = true; choices = [ "auto" "source" "latest" "tag" ]; description = "Override the package source for nix-cleaner.";
-        ojuny.binaries.cleaner = "auto";
-
-        # @option widget = "text"; label = "Nix cleaner release tag"; group = "Binaries"; groupOrder = 60; order = 31; advanced = true; description = "Release tag for nix-cleaner when its package source is tag.";
-        ojuny.binaries.cleanerTag = "";
-
         # @option widget = "dropdown"; label = "Cache discovery"; group = "Binaries"; groupOrder = 60; order = 40; advanced = true; choices = [ "auto" "source" "latest" "tag" ]; description = "Override the package source for nix-cache-discovery.";
         ojuny.binaries.cacheDiscovery = "auto";
 
         # @option widget = "text"; label = "Cache discovery release tag"; group = "Binaries"; groupOrder = 60; order = 41; advanced = true; description = "Release tag for nix-cache-discovery when its package source is tag.";
         ojuny.binaries.cacheDiscoveryTag = "";
-
-        # @option widget = "dropdown"; label = "Builder discovery"; group = "Binaries"; groupOrder = 60; order = 42; advanced = true; choices = [ "auto" "source" "latest" "tag" ]; description = "Override the package source for nix-builder-discovery. Keep source until the first release.";
-        ojuny.binaries.builderDiscovery = "source";
-
-        # @option widget = "text"; label = "Builder discovery release tag"; group = "Binaries"; groupOrder = 60; order = 43; advanced = true; description = "Release tag for nix-builder-discovery when its package source is tag.";
-        ojuny.binaries.builderDiscoveryTag = "";
-
-        # @option widget = "dropdown"; label = "Registry editor"; group = "Binaries"; groupOrder = 60; order = 50; advanced = true; choices = [ "auto" "source" "latest" "tag" ]; description = "Override the package source for nix-regedit.";
-        ojuny.binaries.regedit = "auto";
-
-        # @option widget = "text"; label = "Registry editor release tag"; group = "Binaries"; groupOrder = 60; order = 51; advanced = true; description = "Release tag for nix-regedit when its package source is tag.";
-        ojuny.binaries.regeditTag = "";
-
-        # @option widget = "dropdown"; label = "Settings GUI"; group = "Binaries"; groupOrder = 60; order = 60; advanced = true; choices = [ "auto" "source" "latest" "tag" ]; description = "Override the package source for nix-settings-gui.";
-        ojuny.binaries.settingsGui = "auto";
-
-        # @option widget = "text"; label = "Settings GUI release tag"; group = "Binaries"; groupOrder = 60; order = 61; advanced = true; description = "Release tag for nix-settings-gui when its package source is tag.";
-        ojuny.binaries.settingsGuiTag = "";
-
-        # @option widget = "dropdown"; label = "Welcome"; group = "Binaries"; groupOrder = 60; order = 62; advanced = true; choices = [ "auto" "source" "latest" "tag" ]; description = "Override the package source for ojuny-welcome.";
-        ojuny.binaries.welcome = "auto";
-
-        # @option widget = "text"; label = "Welcome release tag"; group = "Binaries"; groupOrder = 60; order = 63; advanced = true; description = "Release tag for ojuny-welcome when its package source is tag.";
-        ojuny.binaries.welcomeTag = "";
-
-        # @option widget = "dropdown"; label = "Shell GUI"; group = "Binaries"; groupOrder = 60; order = 70; advanced = true; choices = [ "auto" "source" "latest" "tag" ]; description = "Override the package source for nix-shell-gui.";
-        ojuny.binaries.shellGui = "auto";
-
-        # @option widget = "text"; label = "Shell GUI release tag"; group = "Binaries"; groupOrder = 60; order = 71; advanced = true; description = "Release tag for nix-shell-gui when its package source is tag.";
-        ojuny.binaries.shellGuiTag = "";
-
-        # @option widget = "dropdown"; label = "Update GUI"; group = "Binaries"; groupOrder = 60; order = 80; advanced = true; choices = [ "auto" "source" "latest" "tag" ]; description = "Override the package source for simple-nix-update-gui and its daemon.";
-        ojuny.binaries.simpleUpdateGui = "auto";
-
-        # @option widget = "text"; label = "Update GUI release tag"; group = "Binaries"; groupOrder = 60; order = 81; advanced = true; description = "Release tag for simple-nix-update-gui and its daemon when their package source is tag.";
-        ojuny.binaries.simpleUpdateGuiTag = "";
 
         # @option widget = "dropdown"; label = "Manual"; group = "Binaries"; groupOrder = 60; order = 90; choices = [ "source" "latest" "tag" ]; description = "Source builds the manual from the current repository. Latest installs the newest release recorded in binary-url.json. Tag installs a named release from that file. Defaults to source.";
         ojuny.manual.source = "source";

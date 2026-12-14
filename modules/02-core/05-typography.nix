@@ -55,19 +55,6 @@
           emoji = false;
         };
 
-        # Shell typography
-        # @option widget = "slider"; label = "Font scale"; group = "Shell typography"; groupOrder = 25; order = 40; min = 0.8; max = 1.4; step = 0.05; description = "Multiplier applied to shell text sizes."; applyCommand = "dms ipc call settings set fontScale %%val%%";
-        desktop.ojuny.dux.settings.fontScale = 1.0;
-
-        # @option widget = "dropdown"; label = "Font weight"; group = "Shell typography"; groupOrder = 25; order = 50; choices = [ "100" "200" "300" "400" "500" "600" "700" "800" "900" ]; description = "Numeric font weight used for shell text."; applyCommand = "dms ipc call settings set fontWeight %%val%%";
-        desktop.ojuny.dux.settings.fontWeight = 400;
-
-        # @option widget = "dropdown"; label = "Text renderer"; group = "Shell typography"; groupOrder = 25; order = 60; advanced = true; choices = [ "0" "1" "2" ]; description = "0 = Qt, 1 = Native, 2 = Curve."; applyCommand = "dms ipc call settings set textRenderType %%val%%";
-        desktop.ojuny.dux.settings.textRenderType = 0;
-
-        # @option widget = "dropdown"; label = "Text render quality"; group = "Shell typography"; groupOrder = 25; order = 70; advanced = true; choices = [ "0" "1" "2" "3" "4" ]; description = "0 = Default, 1 = Low, 2 = Normal, 3 = High, 4 = Very high."; applyCommand = "dms ipc call settings set textRenderQuality %%val%%";
-        desktop.ojuny.dux.settings.textRenderQuality = 0;
-
         # @option widget = "switch"; label = "Icon theme"; group = "Icons and cursor"; groupOrder = 30; order = 10; hidden = true;
         stylix.icons.enable = true;
 
