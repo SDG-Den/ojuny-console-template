@@ -28,9 +28,10 @@ Authentication is a device account over PAM. There is no repository token.
 ## nix-connect
 
 `services.nix-connect.enable` discovers and manages NixOS devices on the LAN.
-The page sets the registration repository to the installed flake path, the
-hostname and the `main` branch. `ncon` is the command-line client. The service
-is enabled by default and opens its information, control and SSH ports on the
+The page sets the registration repository to the installed flake path and the
+hostname; the registration branch resolves from the checked-out branch of that
+repository. `ncon` is the command-line client. The service is enabled by default
+and opens its information, control and SSH ports on the
 LAN.
 
 ## LAN cache
