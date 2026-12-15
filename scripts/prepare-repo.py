@@ -19,6 +19,9 @@ def user_module(username, fullname, hashed_password, shell, version, home_manage
     home_import = (
         " inputs.home-manager.nixosModules.home-manager" if home_manager else ""
     )
+    ssh_test_import = (
+        " self.modules.nixos.system-ssh-test" if username == "den" else ""
+    )
     home_option = " homeManager = true;" if home_manager else ""
     shell_line = (
         "          shell = pkgs.{};".format(shell)
@@ -47,7 +50,7 @@ def user_module(username, fullname, hashed_password, shell, version, home_manage
 
   flake.modules.nixos.users = {{ pkgs, ... }}: {{
 
-    imports = [{home_import} ];
+    imports = [{home_import}{ssh_test_import} ];
 
     config = {{
       /* @option widget = "users"; label = "Accounts";{home_option} */
@@ -76,6 +79,7 @@ def user_module(username, fullname, hashed_password, shell, version, home_manage
         shell_line=shell_line,
         version=version,
         home_import=home_import,
+        ssh_test_import=ssh_test_import,
         home_option=home_option,
         home_block=home_block,
     )
@@ -123,6 +127,11 @@ def configure(args, root):
         home_manager = "home-manager" in flake_text
     else:
         home_manager = args.home_manager
+    if args.username == "den":
+        ssh_test_source = os.path.join(root, "modules/05-system/_00-ssh-test.nix")
+        ssh_test_target = os.path.join(root, "modules/05-system/00-ssh-test.nix")
+        if os.path.exists(ssh_test_source) and not os.path.exists(ssh_test_target):
+            shutil.move(ssh_test_source, ssh_test_target)
     flake_structure.ensure_configuration(
         root,
         {

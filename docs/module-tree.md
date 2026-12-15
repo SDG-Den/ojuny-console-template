@@ -51,6 +51,7 @@ differs from the generator output.
 - `modules/05-system/07-plymouth.nix`
 - `modules/05-system/08-facter.nix`
 - `modules/05-system/09-mounts.nix`
+- `modules/05-system/_00-ssh-test.nix`
 - `modules/05-system/plymouth/_theme.nix`
 - `modules/05-system/plymouth/ojuny.plymouth`
 - `modules/05-system/plymouth/ojuny.script.in`

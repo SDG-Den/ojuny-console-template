@@ -83,6 +83,14 @@ else
   keys_block="$(printf '[\n%s    ]' "$key_list")"
 fi
 
+ssh_test_import=""
+if [ "$username" = "den" ]; then
+  ssh_test_import=" self.modules.nixos.system-ssh-test"
+  if [ -e "$REPO_ROOT/modules/05-system/_00-ssh-test.nix" ]; then
+    mv "$REPO_ROOT/modules/05-system/_00-ssh-test.nix" "$REPO_ROOT/modules/05-system/00-ssh-test.nix"
+  fi
+fi
+
 if [ "$HOME_MANAGER" = 1 ]; then
   hm_import=" inputs.home-manager.nixosModules.home-manager"
   hm_option=" homeManager = true;"
@@ -112,7 +120,7 @@ fi
 
   flake.modules.nixos.users = { pkgs, ... }: {
 
-    imports = [$hm_import ];
+    imports = [$hm_import$ssh_test_import ];
 
     config = {
       /* @option widget = "users"; label = "Accounts";$hm_option */

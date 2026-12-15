@@ -31,7 +31,7 @@
         stylix.polarity = "dark";
 
         # @option widget = "theme"; label = "Color palette"; group = "Theme"; description = "A base16 scheme."; groupOrder = 10; order = 40;
-        ojuny.style.palette = "everforest-dark-hard";
+        ojuny.style.palette = "nova";
       };
     };
 

@@ -12,7 +12,7 @@
       options.ojuny.style = {
         palette = lib.mkOption {
           type = lib.types.str;
-          default = "everforest-dark-hard";
+          default = "nova";
           description = "base16 scheme name from the tinted-theming schemes pinned by Stylix, without the .yaml suffix.";
         };
       };
