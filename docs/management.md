@@ -1,6 +1,7 @@
 # Remote management
 
-The Nix settings page owns the management services. All are off by default.
+The Nix settings page owns the management services. `nix-connect` and
+`nix-web-gui` are enabled by default.
 
 ## nix-web-gui
 
@@ -10,36 +11,40 @@ through its settings backend.
 
 Defaults:
 
-- `listenAddress = "127.0.0.1"` and `port = 8787`.
-- `openFirewall = false`.
-- `allowRemote = false`.
+- `listenAddress = "0.0.0.0"` and `port = 8787`.
+- `openFirewall = true`.
+- `allowRemote = true`.
 - `allowedGroups = [ "wheel" ]`.
 
 Binding a non-loopback address requires `allowRemote = true` and a non-empty
-`allowedGroups`. Open the port only when the listener is reachable; for anything
-beyond a trusted LAN, put a TLS reverse proxy in front and enable `secureCookie`.
+`allowedGroups`. Both are set by default so the console settings surface is
+reachable from another device on the LAN at `http://<console-address>:8787/`.
+Set the listen address to `127.0.0.1` or close the firewall port to restrict it
+to the console. For anything beyond a trusted LAN, put a TLS reverse proxy in
+front and enable `secureCookie`.
 
 Authentication is a device account over PAM. There is no repository token.
 
 ## nix-connect
 
-`services.nix-connect.enable` discovers and manages NixOS devices on the LAN. The
-page sets the registration repository to the installed flake path, the hostname
-and the `main` branch. `ncon` is the command-line client.
+`services.nix-connect.enable` discovers and manages NixOS devices on the LAN.
+The page sets the registration repository to the installed flake path, the
+hostname and the `main` branch. `ncon` is the command-line client. The service
+is enabled by default and opens its information, control and SSH ports on the
+LAN.
 
-## LAN cache and builders
+## LAN cache
 
 - `services.nix-cache-discovery` shares store paths with other devices on the
   LAN and can act as the only substituter.
-- `services.nix-builder-discovery` discovers and pairs remote builders.
-- `services.nix-cleaner` runs on demand from the desktop tools.
 
 ## Security limits
 
 - The web GUI is a root service account frontend; a signed-in user can edit the
   flake and rebuild.
-- Keep it on loopback unless a TLS proxy and a restricted group list are in
-  place.
+- `allowedGroups` restricts sign-in to the listed groups. Set the listen address
+  to loopback or close the firewall port when LAN access is not wanted, and put
+  a TLS proxy in front outside a trusted LAN.
 - The console account can rebuild through the settings apply command only when
   an apply command is configured. The template does not add a passwordless
   rebuild helper.

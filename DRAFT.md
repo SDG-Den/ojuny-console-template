@@ -1,14 +1,14 @@
 # DRAFT - ojuny-console-template
 
-Status: draft scope. Nothing is built. This file describes what the repository
-is supposed to contain, not what it contains today.
+Status: scope summary. The repository is the source of truth for the
+implemented behavior.
 
 ## Purpose
 
 The living-room console edition of the Ojuny template. It behaves like a
-console first and a desktop second: the machine boots into Steam Big Picture
-Mode by default, can log in automatically, and still exposes a full desktop
-target for management and non-Steam use.
+console: the machine boots into Steam Big Picture Mode, can log in
+automatically, and has no desktop target. `nix-web-gui` is the settings surface
+and `nix-connect` handles LAN device discovery and management.
 
 It targets a TV, a controller and a single local account. It is not a general
 desktop template with Steam added.
@@ -21,12 +21,12 @@ ojuny-console-template/
   flake.lock
   modules/
     01-users/                console account and auto-login
-    02-core/                 display, audio, input, updates
-    03-desktop/              session selection and boot behavior
-    04-applications/         Steam, emulation and streaming
-    05-utility/              controller and remote management
-    06-system/               console hardware, networking, power
-    backend/                 session presets and generated assets
+    02-core/                 display, audio, input, theme and management
+    03-steam/                console session, compatibility and capture
+    04-applications/         web apps and non-Steam apps
+    05-system/               console hardware, networking, power and boot
+    backend/                 session, theme and hardware backends
+    patches/                 automatic patch modules
   scripts/                   setup, generators, lifecycle
   docs/                      console UX, sessions, first boot
   tests/                     evaluation and VM checks
@@ -34,40 +34,37 @@ ojuny-console-template/
 
 ### Defaults
 
-- The default session is the console gaming session, running Steam Big Picture
-  Mode full-screen.
+- The console session is the only session, running Steam Big Picture Mode
+  full-screen. On a VM detected by facter, it runs Steam Big Picture under sway.
 - The account logs in automatically to that session.
-- The desktop session is a selectable target, not the default.
-- A settings page controls the default session, auto-login and the switch
-  between gaming and desktop.
+- The Console page controls auto-login, the recovery command and the Millennium
+  theme.
 - Steam is installed and signed in on first use. No Steam account is stored in
   the repository.
 - The console UI is controller-first and readable from a couch.
-- `nix-web-gui` is offered as an optional management service so the machine can
-  be configured from a phone or another computer.
-- `nix-settings-gui` remains the local desktop settings surface.
+- `nix-web-gui` and `nix-connect` are enabled by default. `nix-web-gui` binds to
+  all interfaces on port 8787 with its firewall port open and PAM
+  authentication restricted to `allowedGroups`.
+- `nix-settings-gui` is not part of the console template.
 
 ### Settings pages
 
-- Console: default session, auto-login, power behavior, boot splash.
-- Display: resolution, refresh rate, HDR, VRR, overscan and TV-safe margins.
-- Audio: output device, HDMI or DisplayPort, channel layout and volume.
-- Controllers: pairing, layout, dead zones and per-controller profiles.
-- Games: Steam, Proton, emulation and streaming clients.
-- Desktop: desktop session choice and desktop-specific settings.
-- Network: Wi-Fi, Ethernet, firewall and remote management.
-- System: hardware report, updates and recovery.
-- Management: enable `nix-web-gui`, bind address, access token and firewall
-  opening.
+- Console: auto-login, recovery command and Millennium theme.
+- Display: resolution, refresh rate, HDR and VRR.
+- Audio: output device, channel layout and volume.
+- Controllers: pairing, layout and per-controller profiles.
+- Steam: compatibility tools and capture.
+- Nix settings: device management, `nix-web-gui`, LAN cache and Nix daemon.
+- System: hardware report, networking, power, graphics and recovery.
+- Theme: palette, polarity and wallpaper.
 
 ### Sessions
 
-- A gaming session running Steam Big Picture under a gamescope-style compositor.
-- A desktop session provided by the selected Ojuny desktop layer.
-- A greeter path for choosing the session when auto-login is off.
+- A gaming session running Steam Big Picture under gamescope, with a sway
+  fallback on virtual machines detected by facter.
+- A greeter path for logging in when auto-login is off.
 - A first-boot path that creates the console account and starts Steam.
-- A recovery path that boots the desktop or a terminal when the gaming session
-  fails.
+- A recovery command run when the gaming session exits non-zero.
 
 ### Compatibility
 
@@ -91,9 +88,10 @@ ojuny-console-template/
 - The flake evaluates and the console session builds.
 - A VM boots to the gaming session with auto-login enabled.
 - The desktop target starts when selected.
-- `nix-web-gui` starts and is reachable only as configured.
+- `nix-web-gui` is enabled by default and reachable on port 8787.
 - The installer installs this template through the generic path.
 - Disabling auto-login produces a working greeter.
+- A VM detected by facter runs the console session under sway.
 
 ## Limits and non-goals
 
@@ -104,7 +102,8 @@ ojuny-console-template/
 - No handheld-specific hardware support in the first scope.
 - No multi-user console mode by default.
 - No replacement for SteamOS update channels or Valve certification.
-- No always-on remote management listener. `nix-web-gui` is opt-in.
+- `nix-web-gui` and `nix-connect` are enabled by default; restrict them on the
+  Nix settings page or in the firewall when not wanted.
 
 ## Open questions
 
@@ -113,7 +112,6 @@ ojuny-console-template/
   console-specific shell?
 - Is gamescope the required compositor, or can the session run nested?
 - Does the template support more than one local console account?
-- What access model should `nix-web-gui` use when it is enabled?
 - Should the console template ship emulation and streaming clients, or keep
   them as patches?
 

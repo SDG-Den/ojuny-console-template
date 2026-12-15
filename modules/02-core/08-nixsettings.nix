@@ -48,8 +48,8 @@
     # @option widget = "list"; label = "LAN cache ranges"; group = "LAN cache"; groupOrder = 35; order = 40; itemLabel = "range"; addLabel = "Add range"; visibleWhen.path = "services.nix-cache-discovery.discovery.auto"; visibleWhen.equals = false; description = "Fixed ranges used when automatic detection is off.";
     services.nix-cache-discovery.discovery.ranges = [ "192.168.0.0/16" ];
 
-    # @option widget = "switch"; label = "Device management"; group = "Device management"; groupOrder = 37; order = 10; description = "Discover and manage NixOS devices on the LAN. Disabled by default.";
-    services.nix-connect.enable = false;
+    # @option widget = "switch"; label = "Device management"; group = "Device management"; groupOrder = 37; order = 10; description = "Discover and manage NixOS devices on the LAN.";
+    services.nix-connect.enable = true;
 
     services.nix-connect.registration = {
       repository = "path:${config.environment.variables.OJUNY_REPO_PATH}";
@@ -79,19 +79,19 @@
     services.nix-connect.discovery.interval = 600;
 
     # @option widget = "switch"; label = "Web settings GUI"; group = "Management"; groupOrder = 38; order = 10; description = "Serve nix-web-gui, the browser settings GUI. This is the console settings surface.";
-    services.nix-web-gui.enable = false;
+    services.nix-web-gui.enable = true;
 
-    # @option widget = "text"; label = "Listen address"; group = "Management"; groupOrder = 38; order = 20; visibleWhen.path = "services.nix-web-gui.enable"; visibleWhen.equals = true; description = "Address the HTTP listener binds to. Keep loopback unless a TLS reverse proxy is in front.";
-    services.nix-web-gui.listenAddress = "127.0.0.1";
+    # @option widget = "text"; label = "Listen address"; group = "Management"; groupOrder = 38; order = 20; visibleWhen.path = "services.nix-web-gui.enable"; visibleWhen.equals = true; description = "Address the HTTP listener binds to. All interfaces makes the console settings surface reachable from the LAN.";
+    services.nix-web-gui.listenAddress = "0.0.0.0";
 
     # @option widget = "spin"; label = "Port"; group = "Management"; groupOrder = 38; order = 30; min = 1; max = 65535; visibleWhen.path = "services.nix-web-gui.enable"; visibleWhen.equals = true; description = "HTTP listener port.";
     services.nix-web-gui.port = 8787;
 
     # @option widget = "switch"; label = "Open firewall"; group = "Management"; groupOrder = 38; order = 40; visibleWhen.path = "services.nix-web-gui.enable"; visibleWhen.equals = true; description = "Open the listener port in the firewall.";
-    services.nix-web-gui.openFirewall = false;
+    services.nix-web-gui.openFirewall = true;
 
     # @option widget = "switch"; label = "Allow remote access"; group = "Management"; groupOrder = 38; order = 50; visibleWhen.path = "services.nix-web-gui.enable"; visibleWhen.equals = true; description = "Allow binding a non-loopback address. Requires a non-empty allowed groups list.";
-    services.nix-web-gui.allowRemote = false;
+    services.nix-web-gui.allowRemote = true;
 
     # @option widget = "list"; label = "Allowed groups"; group = "Management"; groupOrder = 38; order = 60; visibleWhen.path = "services.nix-web-gui.enable"; visibleWhen.equals = true; description = "Device groups allowed to sign in. An empty list allows every device account.";
     services.nix-web-gui.allowedGroups = [ "wheel" ];

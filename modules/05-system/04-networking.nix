@@ -10,7 +10,7 @@
 { self, inputs, ... }: {
 
   flake.modules.nixos.system-networking =
-    { ... }:
+    { config, lib, ... }:
     {
       imports = [ self.modules.nixos.system-networking-backend ];
 
@@ -18,6 +18,10 @@
 
         # @option widget = "switch"; label = "NetworkManager"; group = "Network";
         networking.networkmanager.enable = true;
+
+        # NetworkManager owns DHCP when enabled; do not run a second DHCP client on the same interface.
+        networking.dhcpcd.enable = lib.mkDefault (!config.networking.networkmanager.enable);
+        networking.useDHCP = lib.mkDefault (!config.networking.networkmanager.enable);
 
         # @option widget = "switch"; label = "WireGuard profile folder"; group = "VPN"; groupOrder = 5; order = 10; description = "Watch a folder for WireGuard .conf files and import them into NetworkManager. Imported profiles appear in the DMS VPN panel.";
         ojuny.vpn.wireguard.enable = true;

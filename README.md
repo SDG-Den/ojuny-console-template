@@ -36,7 +36,8 @@ $ nix run .#check -- --system
 ## Session
 
 - The console session is always enabled. It is `ojuny-console`, a gamescope
-  wrapper around `steam -steamos -pipewire-dmabuf -gamepadui`.
+  wrapper around `steam -steamos -pipewire-dmabuf -gamepadui`. On a virtual
+  machine detected by facter, it runs Steam Big Picture under sway instead.
 - Auto-login logs the primary account into the console session.
 - Disabling auto-login leaves the dux greeter.
 - A non-zero exit from gamescope or Steam runs the configured recovery command,
@@ -48,9 +49,10 @@ theme. It does not offer a console-session off switch.
 ## Configure
 
 Every settings page is a `@menu` module under `modules/`. `nix-web-gui` is the
-settings surface: enable it on the Nix settings page and open it from a browser
-on the LAN or through a local web app. It is off by default and binds to
-loopback with PAM authentication and `allowedGroups`.
+settings surface and is enabled by default on port 8787 on all interfaces with
+the firewall port open. Open it from a browser on the LAN or through a local web
+app; it uses PAM authentication and `allowedGroups`. `nix-connect` is also
+enabled by default for LAN device discovery and management.
 
 ## Controllers and Steam
 

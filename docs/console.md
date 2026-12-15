@@ -29,11 +29,14 @@ and optionally DXVK-Sarek for older Vulkan GPUs.
 
 ## Change settings
 
-Enable `nix-web-gui` on the Nix settings page and open it from a browser on the
-phone or another computer on the LAN, or add it as a web app on the Web apps
-page. It edits the same `@menu` / `@option` annotations as the rest of the
-template. It is off by default and listens on loopback until remote access is
-configured.
+The Nix settings page owns the console settings surface. `nix-web-gui` is
+enabled by default on port 8787, bound to all interfaces and open in the
+firewall, so open `http://<console-address>:8787/` from a browser on the phone
+or another computer on the LAN, or add it as a web app on the Web apps page.
+Sign in with a wheel account over PAM. It edits the same `@menu` / `@option`
+annotations as the rest of the template. Set the listen address to `127.0.0.1`
+or close the firewall port to restrict it to the console. `nix-connect` is also
+enabled by default for LAN device discovery and management.
 
 ## Auto-login, password and disk encryption
 

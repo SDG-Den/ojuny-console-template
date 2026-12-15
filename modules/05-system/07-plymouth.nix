@@ -13,16 +13,45 @@
   flake.modules.nixos.system-plymouth =
     { config, lib, pkgs, ... }:
     let
-      colors = self.colors config.lib.stylix.colors;
+      mkRecoloredImage = import ../../lib/mk-recolored-image.nix {
+        inherit lib pkgs;
+      };
 
-      logo = pkgs.runCommand "ojuny-plymouth-logo.png" {
+      recoloredLogo = mkRecoloredImage {
+        name = "ojuny-plymouth-logo.png";
+        base = ./plymouth/ojuny-logo.png;
+        fills = [
+          {
+            color = "4F5B58";
+            slot = "base03";
+          }
+          {
+            color = "E67E80";
+            slot = "base08";
+          }
+          {
+            color = "7FBBB3";
+            slot = "base0D";
+          }
+          {
+            color = "DBBC7F";
+            slot = "base0A";
+          }
+        ];
+        colors = config.lib.stylix.colors;
+      };
+
+      logo = pkgs.runCommand "ojuny-plymouth-logo-bordered.png" {
         nativeBuildInputs = [ pkgs.imagemagick ];
       } ''
-        magick -size 512x512 xc:none \
-          -fill "${colors.defaultForeground.hex}" \
-          -draw "roundrectangle 96,96 416,416 64,64" \
+        magick ${recoloredLogo} \
+          -background transparent \
+          -bordercolor transparent \
+          -border 22% \
           "$out"
       '';
+
+      colors = self.colors config.lib.stylix.colors;
 
       theme = pkgs.callPackage ./plymouth/_theme.nix {
         background = colors.defaultBackground.hex;

@@ -35,12 +35,23 @@
           detection.gpu.source
         else
           "profile";
+      virtualized =
+        let
+          value = detection.virtualisation or "none";
+        in
+        value != "" && value != "none" && value != "unknown";
     in
     {
       options.ojuny.hardware.profile = lib.mkOption {
         type = lib.types.str;
         default = "auto";
         description = "nixos-hardware profile written to 00-hardware-quirks.nix, or auto to select from facter.json.";
+      };
+
+      options.ojuny.hardware.virtualized = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        description = "Whether the facter report identifies a virtual machine.";
       };
 
       options.ojuny.hardware.gpu = {
@@ -85,6 +96,7 @@
         ojuny.hardware.detectedModel = lib.mkDefault "";
         ojuny.hardware.detectedProfile = lib.mkDefault "";
         ojuny.hardware.detectedState = lib.mkDefault "";
+        ojuny.hardware.virtualized = lib.mkDefault virtualized;
 
         ojuny.hardware.gpu.detected = layout;
         ojuny.hardware.gpu.managed = managed;

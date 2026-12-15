@@ -3,7 +3,7 @@
   displayname = "Theme";
   icon = "applications-graphics-symbolic";
   order = 50;
-  description = "Palette and polarity";
+  description = "Palette, polarity and wallpaper";
   category = "02-Core";
 */
 
@@ -32,6 +32,9 @@
 
         # @option widget = "theme"; label = "Color palette"; group = "Theme"; description = "A base16 scheme."; groupOrder = 10; order = 40;
         ojuny.style.palette = "nova";
+
+        # @option widget = "wallpaper"; wallpaperDir = "./wallpapers"; label = "Wallpaper"; group = "Wallpaper"; nullable = false; groupOrder = 15; order = 10; description = "Bundled preset recolored from the active palette, or a custom image used as-is.";
+        ojuny.style.wallpaperPreset = "default";
       };
     };
 
