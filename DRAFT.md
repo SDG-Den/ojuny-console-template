@@ -37,8 +37,7 @@ ojuny-console-template/
 - The console session is the only session, running Steam Big Picture Mode
   full-screen.
 - The account logs in automatically to that session.
-- The Console page controls auto-login, the recovery command and the Millennium
-  theme, which is enabled by default.
+- The Console page controls auto-login and the recovery command.
 - Steam is installed and signed in on first use. No Steam account is stored in
   the repository.
 - The console UI is controller-first and readable from a couch.

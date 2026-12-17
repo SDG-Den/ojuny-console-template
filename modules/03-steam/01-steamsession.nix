@@ -3,7 +3,7 @@
   displayname = "Console";
   icon = "applications-games-symbolic";
   order = 10;
-  description = "Auto-login, recovery and the Millennium theme. The console session is always enabled.";
+  description = "Auto-login and recovery. The console session is always enabled.";
   category = "03-Steam";
 */
 
@@ -33,9 +33,6 @@
 
         # @option widget = "text"; label = "Auto-login account"; group = "Login"; groupOrder = 30; order = 20; visibleWhen.path = "desktop.ojuny.console.autoLogin.enable"; visibleWhen.equals = true; description = "Empty uses the primary account from the Users page.";
         ojuny.console.autoLoginUser = "";
-
-        # @option widget = "switch"; label = "Millennium theme"; group = "Theme"; groupOrder = 50; order = 10; description = "Use the Millennium Steam wrapper and the generated Big Picture theme. Disable if a Steam update breaks the theme.";
-        desktop.ojuny.console.millennium.enable = true;
       };
     };
 }

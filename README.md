@@ -42,9 +42,8 @@ $ nix run .#check -- --system
 - A non-zero exit from gamescope or Steam runs the configured recovery command,
   or returns to the greeter when it is empty.
 
-The Console page controls auto-login, the recovery command and the Millennium
-theme. The Millennium theme is enabled by default. The page does not offer a
-console-session off switch.
+The Console page controls auto-login and the recovery command. It does not
+offer a console-session off switch.
 
 ## Configure
 
