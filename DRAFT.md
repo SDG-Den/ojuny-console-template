@@ -35,10 +35,10 @@ ojuny-console-template/
 ### Defaults
 
 - The console session is the only session, running Steam Big Picture Mode
-  full-screen. On a VM detected by facter, it runs Steam Big Picture under sway.
+  full-screen.
 - The account logs in automatically to that session.
 - The Console page controls auto-login, the recovery command and the Millennium
-  theme.
+  theme, which is enabled by default.
 - Steam is installed and signed in on first use. No Steam account is stored in
   the repository.
 - The console UI is controller-first and readable from a couch.
@@ -60,8 +60,7 @@ ojuny-console-template/
 
 ### Sessions
 
-- A gaming session running Steam Big Picture under gamescope, with a sway
-  fallback on virtual machines detected by facter.
+- A gaming session running Steam Big Picture under gamescope.
 - A greeter path for logging in when auto-login is off.
 - A first-boot path that creates the console account and starts Steam.
 - A recovery command run when the gaming session exits non-zero.
@@ -91,7 +90,6 @@ ojuny-console-template/
 - `nix-web-gui` is enabled by default and reachable on port 8787.
 - The installer installs this template through the generic path.
 - Disabling auto-login produces a working greeter.
-- A VM detected by facter runs the console session under sway.
 
 ## Limits and non-goals
 

@@ -35,7 +35,7 @@
         ojuny.console.autoLoginUser = "";
 
         # @option widget = "switch"; label = "Millennium theme"; group = "Theme"; groupOrder = 50; order = 10; description = "Use the Millennium Steam wrapper and the generated Big Picture theme. Disable if a Steam update breaks the theme.";
-        desktop.ojuny.console.millennium.enable = false;
+        desktop.ojuny.console.millennium.enable = true;
       };
     };
 }

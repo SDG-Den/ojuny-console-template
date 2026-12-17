@@ -19,12 +19,6 @@ gamescope --steam -f <display flags> -- steam -steamos -pipewire-dmabuf -gamepad
 The display flags come from `desktop.ojuny.console.display.*`, set on the
 Display page. The console session is always enabled in this template.
 
-When `facter.json` reports a virtual machine (`virtualisation` other than
-`none`), `ojuny.hardware.virtualized` is true and the template replaces the
-gamescope package with a sway wrapper. The session then starts sway and runs
-Steam Big Picture directly, then exits sway when Steam exits. This avoids the
-gamescope Vulkan device check failing on software-only VM graphics.
-
 ## Default session
 
 The template sets `services.displayManager.defaultSession` to the console session

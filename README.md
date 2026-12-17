@@ -36,15 +36,15 @@ $ nix run .#check -- --system
 ## Session
 
 - The console session is always enabled. It is `ojuny-console`, a gamescope
-  wrapper around `steam -steamos -pipewire-dmabuf -gamepadui`. On a virtual
-  machine detected by facter, it runs Steam Big Picture under sway instead.
+  wrapper around `steam -steamos -pipewire-dmabuf -gamepadui`.
 - Auto-login logs the primary account into the console session.
 - Disabling auto-login leaves the dux greeter.
 - A non-zero exit from gamescope or Steam runs the configured recovery command,
   or returns to the greeter when it is empty.
 
 The Console page controls auto-login, the recovery command and the Millennium
-theme. It does not offer a console-session off switch.
+theme. The Millennium theme is enabled by default. The page does not offer a
+console-session off switch.
 
 ## Configure
 

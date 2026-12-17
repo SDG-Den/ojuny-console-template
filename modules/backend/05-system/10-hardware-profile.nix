@@ -382,7 +382,6 @@ let
     report:
     let
       smbios = report.smbios.system or { };
-      virtualisation = report.virtualisation or "none";
       manufacturer = smbios.manufacturer or "";
       product = smbios.product or "";
       version = smbios.version or "";
@@ -403,14 +402,14 @@ let
     in
     if match == null then
       {
-        inherit model vendor virtualisation;
+        inherit model vendor;
         baseProfile = "unmatched";
         profile = "unmatched";
         state = "unmatched";
       }
     else
       {
-        inherit model vendor virtualisation;
+        inherit model vendor;
         baseProfile = match.profile;
         inherit (match) profile state;
       };
@@ -449,7 +448,6 @@ let
       {
         model = "unknown";
         vendor = "unknown";
-        virtualisation = "none";
         baseProfile = "unmatched";
         profile = "unmatched";
         state = "unmatched";

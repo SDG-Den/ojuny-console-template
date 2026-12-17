@@ -14,7 +14,8 @@
       wrapper =
         id: app:
         pkgs.writeShellScript "ojuny-webapp-${id}" ''
-          exec ${pkgs.chromium}/bin/chromium --app=${lib.escapeShellArg app.url}
+          unset WAYLAND_DISPLAY
+          exec ${pkgs.chromium}/bin/chromium --ozone-platform=x11 --app=${lib.escapeShellArg app.url}
         '';
     in
     {

@@ -6,6 +6,13 @@
       cfg = config.ojuny.console.nonSteam;
       shortcut = inputs.ojuny-console-desktop.packages.${pkgs.stdenv.hostPlatform.system}.ojuny-console-shortcut;
 
+      wrapper =
+        app:
+        pkgs.writeShellScript "ojuny-console-app-${app.id}" ''
+          unset WAYLAND_DISPLAY
+          exec ${lib.escapeShellArg app.exe} "$@"
+        '';
+
       apps =
         lib.optional cfg.vesktop {
           id = "vesktop";
@@ -60,7 +67,7 @@
               serviceConfig = {
                 Type = "oneshot";
                 RemainAfterExit = true;
-                ExecStart = "${shortcut}/bin/ojuny-console-shortcut --name ${lib.escapeShellArg app.name} --exe ${lib.escapeShellArg app.exe}";
+                ExecStart = "${shortcut}/bin/ojuny-console-shortcut --name ${lib.escapeShellArg app.name} --exe ${lib.escapeShellArg (wrapper app)}";
               };
             };
           }) apps
