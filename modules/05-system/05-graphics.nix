@@ -27,7 +27,7 @@
 
       config = {
 
-        # @option widget = "dropdown"; label = "GPU vendor"; group = "Graphics"; groupOrder = 10; order = 10; description = "auto reads the GPU layout and bus IDs from the facter report. The other choices are manual overrides. Use none for a VM or a machine without a usable GPU: it enables software rendering, allows the wlroots software renderer and switches Qt to the basic render loop."; choices = [ "auto" "intel" "amd" "nvidia" "hybrid-intel-nvidia" "hybrid-amd-nvidia" "hybrid-intel-amd" "none" ]; visibleWhen.path = "ojuny.hardware.gpu.managed"; visibleWhen.equals = false;
+        # @option widget = "dropdown"; label = "GPU vendor"; group = "Graphics"; groupOrder = 10; order = 10; description = "auto reads the GPU layout and bus IDs from the facter report. The other choices are manual overrides. Generic uses Mesa and modesetting on unknown hardware without facter detection or software rendering. Use none for a VM or a machine without a usable GPU: it enables software rendering, allows the wlroots software renderer and switches Qt to the basic render loop."; choices = [ "auto" "intel" "amd" "nvidia" "hybrid-intel-nvidia" "hybrid-amd-nvidia" "hybrid-intel-amd" "generic" "none" ]; visibleWhen.path = "ojuny.hardware.gpu.managed"; visibleWhen.equals = false;
         ojuny.gpu = "auto";
 
         # @option widget = "text"; label = "Intel bus ID"; group = "Hybrid"; order = 10; visibleWhen.path = "ojuny.gpu"; visibleWhen.equals = [ "hybrid-intel-nvidia" "hybrid-intel-amd" ];
