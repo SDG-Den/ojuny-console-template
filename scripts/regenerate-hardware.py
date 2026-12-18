@@ -496,6 +496,32 @@ def is_nvidia(card):
     return "nvidia" in name or hex_id == "10de"
 
 
+def nvidia_device_value(card):
+    device = card.get("device") or {}
+    value = str(device.get("hex", "")).lower()
+    return int(value, 16) if value else None
+
+
+def is_nvidia_fermi(card):
+    value = nvidia_device_value(card)
+    return value is not None and (
+        0x06C0 <= value <= 0x06FF
+        or 0x0DC0 <= value <= 0x0DFF
+        or 0x0E00 <= value <= 0x0EFF
+        or 0x0F00 <= value <= 0x0F0F
+    )
+
+
+def is_nvidia_kepler(card):
+    value = nvidia_device_value(card)
+    return value is not None and (
+        0x0FC0 <= value <= 0x0FFF
+        or 0x1000 <= value <= 0x103F
+        or 0x1180 <= value <= 0x11FF
+        or 0x1280 <= value <= 0x12BF
+    )
+
+
 def detect_gpu(report):
     hardware = report.get("hardware", {})
     present = "graphics_card" in hardware
@@ -539,10 +565,20 @@ def detect_gpu(report):
     elif len(nvidia) > 1:
         discrete = to_bus_id(nvidia[1].get("sysfs_bus_id")) or discrete
 
+    if not has_nvidia:
+        nvidia_branch = "production"
+    elif any(is_nvidia_fermi(card) for card in nvidia):
+        nvidia_branch = "legacy_390"
+    elif any(is_nvidia_kepler(card) for card in nvidia):
+        nvidia_branch = "legacy_470"
+    else:
+        nvidia_branch = "production"
+
     return {
         "layout": layout,
         "source": "facter" if present else "unknown",
         "legacyIntel": any(is_legacy_intel(card) for card in intel),
+        "nvidiaBranch": nvidia_branch,
         "busIds": {
             "intel": bus_or_default(intel, "PCI:0:2:0"),
             "amd": bus_or_default(amd, "PCI:5:0:0"),
@@ -562,6 +598,7 @@ def resolve_gpu_profile(base_profile, gpu):
             "busIds": gpu["busIds"],
             "source": gpu["source"],
             "legacyIntel": gpu["legacyIntel"],
+            "nvidiaBranch": gpu["nvidiaBranch"],
         }
 
     variants = meta["variants"]
@@ -580,6 +617,7 @@ def resolve_gpu_profile(base_profile, gpu):
         "busIds": gpu["busIds"],
         "source": gpu["source"],
         "legacyIntel": gpu["legacyIntel"],
+        "nvidiaBranch": gpu["nvidiaBranch"],
     }
 
 
@@ -628,6 +666,7 @@ def detect_profile(report):
         "busIds": resolved["busIds"],
         "source": resolved["source"],
         "legacyIntel": resolved["legacyIntel"],
+        "nvidiaBranch": resolved["nvidiaBranch"],
     }
     return base
 

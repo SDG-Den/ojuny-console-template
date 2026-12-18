@@ -73,6 +73,15 @@
           default = false;
           description = "Whether the detected Intel graphics needs the legacy i965 and software GL path.";
         };
+        nvidiaBranch = lib.mkOption {
+          type = lib.types.enum [
+            "production"
+            "legacy_390"
+            "legacy_470"
+          ];
+          default = "production";
+          description = "Detected NVIDIA driver branch from the facter PCI device ID.";
+        };
         busIds = {
           intel = lib.mkOption { type = lib.types.str; default = "PCI:0:2:0"; };
           amd = lib.mkOption { type = lib.types.str; default = "PCI:5:0:0"; };
@@ -90,6 +99,7 @@
         ojuny.hardware.gpu.managed = managed;
         ojuny.hardware.gpu.source = source;
         ojuny.hardware.gpu.legacyIntel = detection.gpu.legacyIntel;
+        ojuny.hardware.gpu.nvidiaBranch = detection.gpu.nvidiaBranch;
 
         ojuny.hardware.gpu.busIds = detection.gpu.busIds;
 

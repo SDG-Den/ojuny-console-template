@@ -42,10 +42,10 @@
         # @option widget = "text"; label = "Discrete GPU bus ID"; group = "Hybrid"; order = 40; visibleWhen.path = "ojuny.gpu"; visibleWhen.equals = [ "intel" "amd" ]; description = "Used by the Mesa offload wrapper for Intel+Intel and AMD+AMD.";
         ojuny.gpuBusIds.discrete = "PCI:5:0:0";
 
-        # @option widget = "dropdown"; label = "NVIDIA driver branch"; group = "NVIDIA"; groupOrder = 40; order = 10; choices = [ "production" "latest" "legacy_580" "nouveau" ]; visibleWhen.path = "ojuny.gpu"; visibleWhen.equals = [ "nvidia" "hybrid-intel-nvidia" "hybrid-amd-nvidia" ]; description = "Production is the stable 595 branch. Latest is 615 and may break. Legacy 580 covers Maxwell, Pascal and Volta. Nouveau uses Mesa and NVK.";
-        ojuny.gpuNvidia.branch = "production";
+        # @option widget = "dropdown"; label = "NVIDIA driver branch"; group = "NVIDIA"; groupOrder = 40; order = 10; choices = [ "auto" "production" "latest" "legacy_580" "legacy_470" "legacy_390" "nouveau" ]; visibleWhen.path = "ojuny.gpu"; visibleWhen.equals = [ "nvidia" "hybrid-intel-nvidia" "hybrid-amd-nvidia" ]; description = "Auto selects a legacy branch for Fermi and Kepler cards from the PCI device ID. Production is stable 595. Latest is 615 and may break. Legacy 580 covers Maxwell, Pascal and Volta, legacy 470 covers Kepler, legacy 390 covers Fermi. Nouveau uses Mesa and NVK.";
+        ojuny.gpuNvidia.branch = "auto";
 
-        # @option widget = "switch"; label = "NVIDIA open kernel modules"; group = "NVIDIA"; groupOrder = 40; order = 20; visibleWhen.path = "ojuny.gpu"; visibleWhen.equals = [ "nvidia" "hybrid-intel-nvidia" "hybrid-amd-nvidia" ]; description = "Use the open kernel modules for Turing and newer. Ignored for legacy 580 and Nouveau.";
+        # @option widget = "switch"; label = "NVIDIA open kernel modules"; group = "NVIDIA"; groupOrder = 40; order = 20; visibleWhen.path = "ojuny.gpu"; visibleWhen.equals = [ "nvidia" "hybrid-intel-nvidia" "hybrid-amd-nvidia" ]; description = "Use the open kernel modules for Turing and newer. Ignored for legacy branches and Nouveau.";
         ojuny.gpuNvidia.open = false;
 
         # @option widget = "switch"; label = "Legacy Intel configuration"; group = "Intel"; groupOrder = 20; order = 10; visibleWhen.path = "ojuny.gpu"; visibleWhen.equals = [ "intel" "hybrid-intel-nvidia" "hybrid-intel-amd" ]; description = "Use the i965 VA-API stack and software GL. Enabled automatically on pre-Broadwell Intel. Turn on to force it on other models.";
