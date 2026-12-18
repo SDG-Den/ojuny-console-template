@@ -357,6 +357,7 @@
           !managed
           && (nvidiaProprietary || (config.ojuny.gpuCompute == "nvidia-datacenter" && !nvidiaSelected))
         ) (if nvidiaProprietary then nvidiaPackage else config.boot.kernelPackages.nvidiaPackages.dc);
+        hardware.nvidia.nvidiaSettings = lib.mkIf (!managed && nvidiaProprietary) false;
         hardware.nvidia.open = lib.mkIf (!managed && nvidiaProprietary) (
           config.ojuny.gpuNvidia.open && lib.elem nvidiaBranch [ "production" "latest" ]
         );
