@@ -297,6 +297,35 @@ let
     || cardVendor card == "ati";
   isNvidia = card: lib.hasInfix "nvidia" (cardVendor card) || cardHex card == "10de";
 
+  nvidiaDeviceValue =
+    card:
+    let
+      hex = lib.toLower ((card.device or { }).hex or "");
+    in
+    if hex == "" then null else lib.fromHexString hex;
+
+  inPciRange = min: max: value: value != null && value >= min && value <= max;
+
+  isNvidiaFermi =
+    card:
+    let
+      value = nvidiaDeviceValue card;
+    in
+    inPciRange 1728 1791 value
+    || inPciRange 3520 3583 value
+    || inPciRange 3584 3839 value
+    || inPciRange 3840 3855 value;
+
+  isNvidiaKepler =
+    card:
+    let
+      value = nvidiaDeviceValue card;
+    in
+    inPciRange 4032 4095 value
+    || inPciRange 4096 4159 value
+    || inPciRange 4480 4607 value
+    || inPciRange 4736 4799 value;
+
   first = list: if list == [ ] then null else lib.head list;
 
   busOf =
@@ -326,6 +355,15 @@ let
       hasAmd = amd != [ ];
       hasNvidia = nvidia != [ ];
       legacyIntel = hasIntel && lib.any isLegacyIntel intel;
+      nvidiaBranch =
+        if !hasNvidia then
+          "production"
+        else if lib.any isNvidiaFermi nvidia then
+          "legacy_390"
+        else if lib.any isNvidiaKepler nvidia then
+          "legacy_470"
+        else
+          "production";
       layout =
         if !hasIntel && !hasAmd && !hasNvidia then
           "unknown"
@@ -359,7 +397,7 @@ let
       };
     in
     {
-      inherit layout busIds legacyIntel;
+      inherit layout busIds legacyIntel nvidiaBranch;
       source = if builtins.hasAttr "graphics_card" hardware then "facter" else "unknown";
     };
 
@@ -375,7 +413,7 @@ let
       profile = if chosen != null && chosen ? profile then chosen.profile else baseProfile;
       managed = if meta == null then false else (meta.owns or false);
       layout = if chosen != null then chosen.layout else gpu.layout;
-      inherit (gpu) busIds source legacyIntel;
+      inherit (gpu) busIds source legacyIntel nvidiaBranch;
     };
 
   rawDetect =
@@ -425,7 +463,7 @@ let
     // {
       profile = resolved.profile;
       gpu = {
-        inherit (resolved) layout managed busIds source legacyIntel;
+        inherit (resolved) layout managed busIds source legacyIntel nvidiaBranch;
       };
     };
 
@@ -456,6 +494,7 @@ let
           managed = false;
           source = "unknown";
           legacyIntel = false;
+          nvidiaBranch = "production";
           busIds = {
             intel = "PCI:0:2:0";
             amd = "PCI:5:0:0";
