@@ -20,6 +20,7 @@
 
     # @option widget = "switch"; label = "Allow unfree packages"; group = "Packages"; groupOrder = 10; order = 100; description = "Needed by Steam, NVIDIA drivers and other proprietary software.";
     nixpkgs.config.allowUnfree = true;
+    nixpkgs.config.nvidia.acceptLicense = true;
 
     # @option widget = "list"; label = "Trusted users"; group = "Access"; groupOrder = 20; order = 100; description = "Users allowed to use the Nix daemon and add substituters.";
     nix.settings.trusted-users = [ "@wheel" ];
