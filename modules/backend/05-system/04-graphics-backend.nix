@@ -9,18 +9,21 @@
     }:
     let
       gpuTarget = config.ojuny.gpu;
-      managed = config.ojuny.hardware.gpu.managed;
+      generic = gpuTarget == "generic";
+      managed = !generic && config.ojuny.hardware.gpu.managed;
       legacyIntel = config.ojuny.gpuIntel.legacy || config.ojuny.hardware.gpu.legacyIntel;
       resolvedGpu = if gpuTarget == "auto" then config.ojuny.hardware.gpu.detected else gpuTarget;
-      gpu = if resolvedGpu == "auto" || resolvedGpu == "unknown" then "none" else resolvedGpu;
+      gpu =
+        if generic then
+          "generic"
+        else if resolvedGpu == "auto" || resolvedGpu == "unknown" then
+          "none"
+        else
+          resolvedGpu;
       effectiveBusIds =
         if gpuTarget == "auto" then config.ojuny.hardware.gpu.busIds else config.ojuny.gpuBusIds;
       nvidiaSelected = lib.elem gpu [
         "nvidia"
-        "hybrid-intel-nvidia"
-        "hybrid-amd-nvidia"
-      ];
-      nvidiaHybrid = lib.elem gpu [
         "hybrid-intel-nvidia"
         "hybrid-amd-nvidia"
       ];
@@ -29,6 +32,10 @@
           config.ojuny.hardware.gpu.nvidiaBranch
         else
           config.ojuny.gpuNvidia.branch;
+      nvidiaHybrid = lib.elem gpu [
+        "hybrid-intel-nvidia"
+        "hybrid-amd-nvidia"
+      ];
       intelSelected = lib.elem gpu [
         "intel"
         "hybrid-intel-nvidia"
@@ -170,10 +177,11 @@
           "hybrid-intel-nvidia"
           "hybrid-amd-nvidia"
           "hybrid-intel-amd"
+          "generic"
           "none"
         ];
         default = "auto";
-        description = "Graphics vendor and hybrid layout, or auto to read the facter report. Drives the kernel video drivers, vendor packages and VA-API backend.";
+        description = "Graphics vendor and hybrid layout, or auto to read the facter report. Generic uses Mesa and modesetting on unknown hardware without facter detection or software rendering. Drives the kernel video drivers, vendor packages and VA-API backend.";
       };
 
       options.ojuny.gpuManualEditable = lib.mkOption {
@@ -283,9 +291,13 @@
 
       config = {
 
-        ojuny.hardware.gpu.detected = lib.mkDefault "unknown";
-        ojuny.hardware.gpu.managed = lib.mkDefault false;
-        ojuny.hardware.gpu.source = lib.mkDefault "unknown";
+        ojuny.hardware.gpu.detected = lib.mkIf generic (lib.mkForce "unknown");
+        ojuny.hardware.gpu.managed = lib.mkIf generic (lib.mkForce false);
+        ojuny.hardware.gpu.source = lib.mkIf generic (lib.mkForce "unknown");
+        ojuny.hardware.gpu.legacyIntel = lib.mkIf generic (lib.mkForce false);
+
+        hardware.facter.reportPath = lib.mkIf generic (lib.mkForce null);
+        hardware.graphics.enable = lib.mkIf (!managed && generic) (lib.mkDefault true);
 
         ojuny.hardware.gpu.busIds = lib.mkDefault {
           intel = "PCI:0:2:0";
@@ -298,22 +310,35 @@
 
         hardware.graphics.enable32Bit = lib.mkIf (!managed) (lib.mkDefault config.ojuny.gpu32Bit);
 
-        hardware.cpu.intel.updateMicrocode = true;
-        hardware.cpu.amd.updateMicrocode = true;
+        hardware.cpu.intel.updateMicrocode =
+          if pkgs.stdenv.hostPlatform.isx86 then true else lib.mkForce false;
+        hardware.cpu.amd.updateMicrocode =
+          if pkgs.stdenv.hostPlatform.isx86 then true else lib.mkForce false;
 
         # Intel media packages are derived from the Intel legacy switch.
-        hardware.graphics.extraPackages = lib.mkIf (!managed && intelSelected) (
-          lib.mkDefault (
-            if legacyIntel then
-              [ pkgs.intel-vaapi-driver ]
-            else
-              [
-                pkgs.intel-media-driver
-                pkgs.vpl-gpu-rt
-                pkgs.intel-compute-runtime
-              ]
+        hardware.graphics.extraPackages = lib.mkMerge [
+          (
+            lib.mkIf (!managed && intelSelected) (
+              lib.mkDefault (
+                if legacyIntel then
+                  [ pkgs.intel-vaapi-driver ]
+                else
+                  [
+                    pkgs.intel-media-driver
+                    pkgs.vpl-gpu-rt
+                    pkgs.intel-compute-runtime
+                  ]
+              )
+            )
           )
-        );
+          (
+            lib.mkIf (!managed && generic) (lib.mkAfter [
+              pkgs.mesa
+              pkgs.libva
+              pkgs.vulkan-loader
+            ])
+          )
+        ];
 
         # Intel GuC is derived from the selected Intel path and the legacy switch.
         boot.kernelParams = lib.mkIf (
