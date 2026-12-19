@@ -102,6 +102,12 @@
       "https://nix-cache.duxlabs.dev"
     ];
 
+    # @option widget = "list"; label = "Trusted substituters"; group = "Substituters"; groupOrder = 40; description = "Substituters untrusted users may add. They are only used when a client requests them."; order = 125;
+    nix.settings.trusted-substituters = [
+      "https://cache.nixos.org/"
+      "https://nix-cache.duxlabs.dev"
+    ];
+
     # @option widget = "list"; label = "Fallback substituters"; group = "Substituters"; groupOrder = 40; description = "Upstream caches the LAN cache consults after the local store and LAN peers."; order = 100; visibleWhen.path = "services.nix-cache-discovery.exclusive"; visibleWhen.equals = true;
     services.nix-cache-discovery.fallbackSubstituters = [
       "https://cache.nixos.org"
