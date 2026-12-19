@@ -267,6 +267,12 @@
         description = "Enable amdgpu support for GCN 1.0 and 2.0 cards through the SI and CIK kernel parameters.";
       };
 
+      options.ojuny.gpuAmd.initrd = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = "Enable the amdgpu kernel module in initrd for AMD graphics.";
+      };
+
       options.ojuny.gpuOffload.enable = lib.mkOption {
         type = lib.types.bool;
         default = true;
@@ -299,6 +305,9 @@
 
         hardware.facter.reportPath = lib.mkIf generic (lib.mkForce null);
         hardware.graphics.enable = lib.mkIf (!managed && generic) (lib.mkDefault true);
+        hardware.amdgpu.initrd.enable = lib.mkIf (
+          !managed && amdSelected && config.ojuny.gpuAmd.initrd && !config.ojuny.gpuAmd.legacy
+        ) true;
 
         ojuny.hardware.gpu.busIds = lib.mkDefault {
           intel = "PCI:0:2:0";

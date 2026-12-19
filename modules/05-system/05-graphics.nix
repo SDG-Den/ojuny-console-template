@@ -10,18 +10,7 @@
 { self, inputs, ... }: {
 
   flake.modules.nixos.system-graphics =
-    { config, lib, ... }:
-    let
-      gpuTarget = config.ojuny.gpu;
-      managed = config.ojuny.hardware.gpu.managed;
-      resolvedGpu = if gpuTarget == "auto" then config.ojuny.hardware.gpu.detected else gpuTarget;
-      gpu = if resolvedGpu == "auto" || resolvedGpu == "unknown" then "none" else resolvedGpu;
-      amdSelected = lib.elem gpu [
-        "amd"
-        "hybrid-amd-nvidia"
-        "hybrid-intel-amd"
-      ];
-    in
+    { ... }:
     {
       imports = [ self.modules.nixos.system-graphics-backend ];
 
@@ -67,13 +56,13 @@
         ojuny.gpuCompute = "none";
 
         # @option widget = "switch"; label = "Graphics acceleration"; group = "Graphics"; groupOrder = 10; order = 20;
-        hardware.graphics.enable = lib.mkDefault true;
+        hardware.graphics.enable = true;
 
         # @option widget = "switch"; label = "32-bit graphics"; group = "Graphics"; groupOrder = 10; order = 30; description = "Install 32-bit graphics libraries for 32-bit games and Wine. A hardware profile that owns the GPU settings supplies its own value.";
         ojuny.gpu32Bit = false;
 
         # @option widget = "switch"; label = "Redistributable firmware"; group = "Graphics"; groupOrder = 10; order = 40; description = "Firmware blobs for Wi-Fi, GPUs and other devices.";
-        hardware.enableRedistributableFirmware = lib.mkDefault true;
+        hardware.enableRedistributableFirmware = true;
 
         # @option widget = "switch"; label = "Disable Visual Effects"; group = "Performance"; groupOrder = 90; order = 10; description = "Force off blur, shadows, transparency and elevation in mango and DMS. Overrides the individual effect switches. Border rounding and gaps stay."; applyCommand = "ojuny-display-tweaks effects %%val%%";
         ojuny.disableVisualEffects = false;
@@ -83,9 +72,7 @@
 
         # AMD
         # @option widget = "switch"; label = "AMDGPU in initrd"; group = "AMD"; groupOrder = 30; order = 30; visibleWhen.path = "ojuny.gpu"; visibleWhen.equals = [ "amd" "hybrid-amd-nvidia" "hybrid-intel-amd" ];
-        hardware.amdgpu.initrd.enable = lib.mkIf (
-          !managed && amdSelected && !config.ojuny.gpuAmd.legacy
-        ) true;
+        ojuny.gpuAmd.initrd = true;
 
       };
 
