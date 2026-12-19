@@ -97,10 +97,16 @@
     services.nix-web-gui.allowedGroups = [ "wheel" ];
 
     # @option widget = "list"; label = "Substituters"; group = "Substituters"; groupOrder = 40; description = "Binary caches to pull prebuilt paths from. Hidden while the LAN cache is the only substituter."; order = 100; visibleWhen.path = "services.nix-cache-discovery.exclusive"; visibleWhen.equals = false;
-    nix.settings.substituters = [ "https://cache.nixos.org/" ];
+    nix.settings.substituters = [
+      "https://cache.nixos.org/"
+      "https://nix-cache.duxlabs.dev"
+    ];
 
     # @option widget = "list"; label = "Fallback substituters"; group = "Substituters"; groupOrder = 40; description = "Upstream caches the LAN cache consults after the local store and LAN peers."; order = 100; visibleWhen.path = "services.nix-cache-discovery.exclusive"; visibleWhen.equals = true;
-    services.nix-cache-discovery.fallbackSubstituters = [ "https://cache.nixos.org" ];
+    services.nix-cache-discovery.fallbackSubstituters = [
+      "https://cache.nixos.org"
+      "https://nix-cache.duxlabs.dev"
+    ];
 
     # @option widget = "switch"; label = "Verify fallback signatures"; group = "Substituters"; groupOrder = 40; order = 150; advanced = true; visibleWhen.path = "services.nix-cache-discovery.exclusive"; visibleWhen.equals = true; description = "Verify narinfo signatures from the fallback substituters before proxying them.";
     services.nix-cache-discovery.verifyFallbackSignatures = true;
@@ -108,6 +114,7 @@
     # @option widget = "list"; label = "Trusted public keys"; group = "Substituters"; groupOrder = 40; description = "Signing keys for the substituters above, and for the upstream caches the LAN cache proxies."; order = 200;
     nix.settings.trusted-public-keys = [
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+      "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0="
     ];
 
     # @option widget = "dropdown"; label = "Max build jobs"; group = "Build"; groupOrder = 50; choices = [ "auto" "1" "2" "4" "8" "16" "32" ]; description = "Number of parallel build processes, or auto to use every CPU core."; order = 100;
