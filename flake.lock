@@ -1326,11 +1326,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797811156,
-        "narHash": "sha256-5hVWhGsfkN+sDtVZuNi+fJG9X21T+vTS/l4UeRTZBZ8=",
+        "lastModified": 1797871494,
+        "narHash": "sha256-u1pQfrdM0GbfPVvpe/gZ/iYhDU2yNyqJLlnKBRTTDLg=",
         "owner": "ojuny-project",
         "repo": "ojuny-console-desktop",
-        "rev": "43d8c1dcaac2598bcfbf5b9c7f40b19ad8b657db",
+        "rev": "6f72db30e1348fe84ced97ecd56366b8a07f7130",
         "type": "github"
       },
       "original": {
