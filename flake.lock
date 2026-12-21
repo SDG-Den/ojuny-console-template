@@ -1367,11 +1367,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797722960,
-        "narHash": "sha256-Q2Or9H74G4GAPQUEkU8+BBe5dIG/L73EonDxmQvSgfk=",
+        "lastModified": 1797869300,
+        "narHash": "sha256-Yp5djQK790GK/VfN0G6dYLg83D4NF34fR5ojzOvExSY=",
         "owner": "ojuny-project",
         "repo": "ojuny-patches",
-        "rev": "9cf634410cd3251efc35481f7b7a911eb3ec4c52",
+        "rev": "132ca6a72c21754a6eae64c99a2da9f394f5ba35",
         "type": "github"
       },
       "original": {
