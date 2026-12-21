@@ -85,7 +85,7 @@
         programs.zsh.enable = true;
 
         # @option widget = "text"; label = "Hostname"; group = "Identity";
-        networking.hostName = "ojuny";
+        networking.hostName = "choomba-console";
 
         # @option widget = "switch"; label = "Automatic time zone"; group = "Time and locale"; groupOrder = 20; order = 5; description = "Use automatic-timezoned and geoclue2 to set the time zone from location.";
         ojuny.time.auto = false;

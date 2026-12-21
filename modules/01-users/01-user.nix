@@ -1,36 +1,30 @@
-/*
-  @menu
-  displayname = "Users";
-  icon = "avatar-default-symbolic";
-  order = 10;
-  description = "User Accounts";
-  category = "01-Users";
+/* @menu
+   displayname = "Users";
+   icon = "avatar-default-symbolic";
+   order = 10;
+   description = "User Accounts";
+   category = "01-Users";
 */
 
-{ inputs, ... }:
-{
+{ self, inputs, ... }: {
+
   flake.modules.nixos.users = { pkgs, ... }: {
+
     imports = [ inputs.home-manager.nixosModules.home-manager ];
 
     config = {
-      /* @option widget = "users"; label = "Accounts"; homeManager = true; description = "Console account and its home-manager settings. scripts/generate-user.sh fills the primary account at install time."; */
+      /* @option widget = "users"; label = "Accounts"; homeManager = true; */
       users.users = {
         user = {
           isNormalUser = true;
           uid = 1000;
-          description = "Primary account";
-          extraGroups = [
-            "networkmanager"
-            "wheel"
-            "video"
-            "input"
-          ];
-          hashedPassword = "!";
+          description = "user";
+          extraGroups = [ "networkmanager" "wheel" "video" "input" ];
+          hashedPassword = "$y$j9T$SUAUqIE8GB0PgCDpdvWoG1$pDei3p1yQDzTvebooEabB6vFmtPoD3VpH6AZ/h0sAq.";
           openssh.authorizedKeys.keys = [ ];
-          shell = pkgs.zsh;
+
         };
       };
-
       ojuny.primaryUser = "user";
 
       home-manager.users = {
@@ -39,5 +33,7 @@
         };
       };
     };
+
   };
+
 }
