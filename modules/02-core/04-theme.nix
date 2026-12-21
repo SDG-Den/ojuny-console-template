@@ -31,7 +31,7 @@
         stylix.polarity = "dark";
 
         # @option widget = "theme"; label = "Color palette"; group = "Theme"; description = "A base16 scheme."; groupOrder = 10; order = 40;
-        ojuny.style.palette = "nova";
+        ojuny.style.palette = "blueish";
 
         # @option widget = "wallpaper"; wallpaperDir = "./wallpapers"; label = "Wallpaper"; group = "Wallpaper"; nullable = false; groupOrder = 15; order = 10; description = "Bundled preset recolored from the active palette, or a custom image used as-is.";
         ojuny.style.wallpaperPreset = "default";

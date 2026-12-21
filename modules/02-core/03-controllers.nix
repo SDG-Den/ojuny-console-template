@@ -17,7 +17,7 @@
       ojuny.console.controllers.steamHardware = true;
 
       # @option widget = "switch"; label = "Xbox wireless driver"; group = "Controllers"; groupOrder = 10; order = 20; description = "Install xpadneo for Xbox One and Xbox Series controllers over Bluetooth. Wired USB and most other controllers work without it.";
-      ojuny.console.controllers.xpadneo = false;
+      ojuny.console.controllers.xpadneo = true;
 
       # @option widget = "slider"; label = "Rumble attenuation"; group = "Controllers"; groupOrder = 10; order = 30; min = 0; max = 100; step = 1; unit = "%"; visibleWhen.path = "ojuny.console.controllers.xpadneo"; visibleWhen.equals = true; description = "Reduce main and trigger rumble together. 0 keeps full rumble and 100 disables it.";
       ojuny.console.controllers.xpadneoRumble = 0;

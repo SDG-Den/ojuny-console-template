@@ -39,7 +39,11 @@
         networking.networkmanager.wifi.powersave = true;
 
         # @option widget = "list"; label = "DNS servers"; group = "DNS"; description = "Static resolvers; leave empty to use DHCP.";
-        networking.nameservers = [ ];
+        networking.nameservers = [
+          192.168
+          .2
+          .253
+        ];
 
         # @option widget = "text"; label = "Domain"; group = "DNS"; description = "Local DNS search domain.";
         networking.domain = "";

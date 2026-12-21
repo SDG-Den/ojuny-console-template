@@ -19,7 +19,7 @@
 
       config = {
         # @option widget = "dropdown"; label = "Kernel"; group = "Kernel"; groupOrder = 5; order = 10; choices = [ "lts" "latest" "zen" "cachyos-latest" "cachyos-lts" "facter" "Derived Minimal (Experimental)" ]; description = "LTS is the nixpkgs default LTS kernel and the default. Latest follows nixpkgs unstable. Zen is the nixpkgs Zen kernel. CachyOS latest and LTS use the nix-cachyos-kernel input. Facter uses the kernel supplied by the detected nixos-hardware profile, or LTS when the profile supplies none. The other choices override a profile kernel. Derived Minimal (Experimental) builds a custom kernel from a pinned 7.3 base using the detected hardware and the enabled features; it is built locally, is not cached, and can omit hardware support.";
-        ojuny.kernel = "lts";
+        ojuny.kernel = "cachyos-latest";
 
         # @option widget = "switch"; label = "Wi-Fi support"; group = "Derived Minimal"; groupOrder = 6; order = 10; visibleWhen.path = "ojuny.kernel"; visibleWhen.equals = "Derived Minimal (Experimental)"; description = "Include the Wi-Fi stack and drivers even when no wireless adapter is detected. Use this for a USB Wi-Fi dongle. A detected adapter includes it automatically.";
         ojuny.derivedKernel.wifi = false;

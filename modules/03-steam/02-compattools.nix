@@ -20,13 +20,13 @@
       ojuny.console.compat.dxvkSarek = false;
 
       # @option widget = "switch"; label = "Steam Input on Wayland"; group = "Input"; groupOrder = 20; order = 10; description = "Load the extest library into Steam so Steam Input translates X11 input events to uinput events on Wayland.";
-      ojuny.console.compat.extest = false;
+      ojuny.console.compat.extest = true;
 
       # @option widget = "switch"; label = "GameMode"; group = "Performance"; groupOrder = 30; order = 10; description = "Let games request a temporary performance profile for the CPU governor, niceness and IO priority.";
       ojuny.console.compat.gamemode = true;
 
       # @option widget = "switch"; label = "Remote Play firewall"; group = "Network"; groupOrder = 40; order = 10; description = "Open the Steam Remote Play ports on the local network.";
-      desktop.ojuny.console.steam.remotePlay = false;
+      desktop.ojuny.console.steam.remotePlay = true;
 
       # @option widget = "switch"; label = "LAN game transfers"; group = "Network"; groupOrder = 40; order = 20; description = "Allow Steam to copy game downloads between PCs on the local network.";
       programs.steam.localNetworkGameTransfers.openFirewall = true;
