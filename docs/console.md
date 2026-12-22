@@ -14,7 +14,9 @@ Big Picture Mode full screen.
 
 The Controllers page installs the Steam hardware rules and can install xpadneo
 for Xbox One and Xbox Series controllers over Bluetooth. Wired USB and most other
-controllers work without xpadneo.
+controllers work without xpadneo. Bluetooth powers the adapter on at boot by
+default; an Xbox controller paired over Bluetooth needs xpadneo and a working
+Bluetooth adapter.
 
 ## Sign in to Steam
 

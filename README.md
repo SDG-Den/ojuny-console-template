@@ -55,13 +55,19 @@ enabled by default for LAN device discovery and management.
 
 ## Controllers and Steam
 
-- The Controllers page owns `hardware.steam-hardware`, xpadneo and extra udev
-  rules.
-- The Compatibility page owns Proton GE, DXVK-Sarek, extest and GameMode.
+- The Controllers page owns `hardware.steam-hardware`, xpadneo, Steam Input on
+  Wayland and extra udev rules.
+- The Display page owns the gamescope resolution, refresh rate, HDR, VRR,
+  scaler, filter, framerate limit, orientation and fullscreen behavior.
+- The Input page owns the gamescope touch mode, XKB keyboard layout and mouse
+  sensitivity.
+- The Compatibility page owns Proton GE, DXVK-Sarek and GameMode.
 - The Capture page runs a gpu-screen-recorder replay buffer. Bind
   `ojuny-console-save-replay` to a controller button in Steam Input.
 - The Non-Steam apps page installs Vesktop, RetroArch and Moonlight and adds
   them to Big Picture.
+- Web apps and non-Steam applications run fullscreen inside the gamescope
+  session; Chromium web apps also start with `--start-fullscreen`.
 
 ## Limits
 

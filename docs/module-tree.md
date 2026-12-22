@@ -62,9 +62,6 @@ differs from the generator output.
 - `modules/backend/00-hardware-quirks.nix`
 - `modules/backend/01-users/03-user-editor.nix`
 - `modules/backend/02-core/00-colors.nix`
-- `modules/backend/02-core/01-display-backend.nix`
-- `modules/backend/02-core/02-input-backend.nix`
-- `modules/backend/02-core/02-input-method-backend.nix`
 - `modules/backend/02-core/03-controllers-backend.nix`
 - `modules/backend/02-core/05-theme-backend.nix`
 - `modules/backend/02-core/05-typography-backend.nix`
@@ -82,7 +79,6 @@ differs from the generator output.
 - `modules/backend/05-system/01-configuration-backend.nix`
 - `modules/backend/05-system/02-networking-backend.nix`
 - `modules/backend/05-system/04-graphics-backend.nix`
-- `modules/backend/05-system/05-power-backend.nix`
 - `modules/backend/05-system/09-facter-backend.nix`
 - `modules/backend/05-system/10-hardware-profile.nix`
 - `modules/backend/05-system/11-boot.nix`

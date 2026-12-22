@@ -3,7 +3,7 @@
   displayname = "Compatibility";
   icon = "applications-wine-symbolic";
   order = 20;
-  description = "Proton, DXVK-Sarek, Steam Input and GameMode";
+  description = "Proton, DXVK-Sarek and GameMode";
   category = "03-Steam";
 */
 

@@ -16,8 +16,11 @@ runs `ojuny-console-session`, which starts:
 gamescope --steam -f <display flags> -- steam -steamos -pipewire-dmabuf -gamepadui
 ```
 
-The display flags come from `desktop.ojuny.console.display.*`, set on the
-Display page. The console session is always enabled in this template.
+The display flags come from `desktop.ojuny.console.display.*`, set on the Display
+page, and the input flags from `desktop.ojuny.console.input.*`, set on the Input
+page. `display.forceWindowsFullscreen` defaults to true, and Chromium web apps
+also start with `--start-fullscreen`. The console session is always enabled in
+this template.
 
 ## Default session
 

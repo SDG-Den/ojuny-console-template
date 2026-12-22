@@ -15,7 +15,7 @@
         id: app:
         pkgs.writeShellScript "ojuny-webapp-${id}" ''
           unset WAYLAND_DISPLAY
-          exec ${pkgs.chromium}/bin/chromium --ozone-platform=x11 --app=${lib.escapeShellArg app.url}
+          exec ${pkgs.chromium}/bin/chromium --ozone-platform=x11 --start-fullscreen --app=${lib.escapeShellArg app.url}
         '';
     in
     {
