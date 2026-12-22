@@ -21,6 +21,7 @@ differs from the generator output.
 - `modules/02-core/07-autostart.nix`
 - `modules/02-core/08-nixsettings.nix`
 - `modules/02-core/09-audio.nix`
+- `modules/02-core/10-upscaling.nix`
 - `modules/02-core/logos/.gitkeep`
 - `modules/02-core/wallpapers/.gitkeep`
 

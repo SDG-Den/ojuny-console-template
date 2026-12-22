@@ -58,7 +58,9 @@ enabled by default for LAN device discovery and management.
 - The Controllers page owns `hardware.steam-hardware`, xpadneo, Steam Input on
   Wayland and extra udev rules.
 - The Display page owns the gamescope resolution, refresh rate, HDR, VRR,
-  scaler, filter, framerate limit, orientation and fullscreen behavior.
+  framerate limit, orientation and fullscreen behavior.
+- The Upscaling page owns the gamescope scaler, filter, FSR, NIS, SGSR and
+  sharpness.
 - The Input page owns the gamescope touch mode, XKB keyboard layout and mouse
   sensitivity.
 - The Compatibility page owns Proton GE, Proton-CachyOS, DXVK-Sarek and GameMode.

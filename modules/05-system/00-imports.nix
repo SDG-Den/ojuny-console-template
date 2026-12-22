@@ -28,6 +28,7 @@
       self.modules.nixos.users-user-editor
 
       self.modules.nixos.desktop-display
+      self.modules.nixos.desktop-upscaling
       self.modules.nixos.desktop-input
       self.modules.nixos.desktop-style-theme
       self.modules.nixos.desktop-style-typography
