@@ -96,6 +96,10 @@
     # @option widget = "list"; label = "Allowed groups"; group = "Management"; groupOrder = 38; order = 60; visibleWhen.path = "services.nix-web-gui.enable"; visibleWhen.equals = true; description = "Device groups allowed to sign in. An empty list allows every device account.";
     services.nix-web-gui.allowedGroups = [ "wheel" ];
 
+    environment.etc."nix-settings-gui/integration.json".text = builtins.toJSON {
+      rebuild_command = "sudo ojuny rebuild";
+    };
+
     # @option widget = "list"; label = "Substituters"; group = "Substituters"; groupOrder = 40; description = "Binary caches to pull prebuilt paths from. Hidden while the LAN cache is the only substituter."; order = 100; visibleWhen.path = "services.nix-cache-discovery.exclusive"; visibleWhen.equals = false;
     nix.settings.substituters = [
       "https://cache.nixos.org/"
