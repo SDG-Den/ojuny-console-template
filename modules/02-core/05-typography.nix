@@ -67,13 +67,13 @@
         # @option widget = "package"; label = "Icon theme package"; group = "Icons and cursor"; hidden = true; groupOrder = 30; order = 40;
         stylix.icons.package = pkgs.papirus-icon-theme;
 
-        # @option widget = "cursor-theme"; label = "Cursor theme"; packageOption = "stylix.cursor.package"; group = "Icons and cursor"; groupOrder = 30; order = 50; applyCommand = "gsettings set org.gnome.desktop.interface cursor-theme %%val%%; mmsg dispatch setoption,cursor_theme,%%val%%";
+        # @option widget = "cursor-theme"; label = "Cursor theme"; packageOption = "stylix.cursor.package"; group = "Icons and cursor"; groupOrder = 30; order = 50; applyCommand = "gsettings set org.gnome.desktop.interface cursor-theme %%val%%";
         stylix.cursor.name = "Bibata-Modern-Classic";
 
         # @option widget = "package"; label = "Cursor package"; group = "Icons and cursor"; hidden = true; groupOrder = 30; order = 60;
         stylix.cursor.package = pkgs.bibata-cursors;
 
-        # @option widget = "spin"; label = "Cursor size"; group = "Icons and cursor"; min = 16; max = 64; groupOrder = 30; order = 70; applyCommand = "gsettings set org.gnome.desktop.interface cursor-size %%val%%; mmsg dispatch setoption,cursor_size,%%val%%";
+        # @option widget = "spin"; label = "Cursor size"; group = "Icons and cursor"; min = 16; max = 64; groupOrder = 30; order = 70; applyCommand = "gsettings set org.gnome.desktop.interface cursor-size %%val%%";
         stylix.cursor.size = 24;
       };
     };

@@ -191,18 +191,6 @@
         description = "Whether the manual GPU controls are editable. False when the target is auto or a hardware profile owns the GPU settings.";
       };
 
-      options.ojuny.disableVisualEffects = lib.mkOption {
-        type = lib.types.bool;
-        default = false;
-        description = "Force off blur, shadows, transparency and elevation in mango and DMS.";
-      };
-
-      options.ojuny.disableAnimations = lib.mkOption {
-        type = lib.types.bool;
-        default = false;
-        description = "Force off mango animations and DMS animation durations.";
-      };
-
       options.ojuny.gpu32Bit = lib.mkOption {
         type = lib.types.bool;
         default = false;

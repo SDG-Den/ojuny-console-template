@@ -22,6 +22,9 @@
       # @option widget = "slider"; label = "Rumble attenuation"; group = "Controllers"; groupOrder = 10; order = 30; min = 0; max = 100; step = 1; unit = "%"; visibleWhen.path = "ojuny.console.controllers.xpadneo"; visibleWhen.equals = true; description = "Reduce main and trigger rumble together. 0 keeps full rumble and 100 disables it.";
       ojuny.console.controllers.xpadneoRumble = 0;
 
+      # @option widget = "switch"; label = "Steam Input on Wayland"; group = "Steam Input"; groupOrder = 15; order = 10; description = "Load the extest library into Steam so Steam Input translates X11 input events to uinput events on Wayland. Enable this when controller input does not reach normal applications.";
+      desktop.ojuny.console.input.extest = false;
+
       # @option widget = "raw"; label = "Extra udev rules"; group = "Advanced"; groupOrder = 20; order = 10; rows = 8; advanced = true; description = "Additional udev rules for controllers, for example a per-device dead-zone workaround.";
       ojuny.console.controllers.extraUdevRules = "";
     };

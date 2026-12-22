@@ -3,7 +3,7 @@
   displayname = "Compatibility";
   icon = "applications-wine-symbolic";
   order = 20;
-  description = "Proton, DXVK-Sarek, Steam Input and GameMode";
+  description = "Proton, DXVK-Sarek and GameMode";
   category = "03-Steam";
 */
 
@@ -18,9 +18,6 @@
 
       # @option widget = "switch"; label = "DXVK-Sarek (legacy GPUs)"; group = "Compatibility tools"; groupOrder = 10; order = 20; description = "Add DW-Proton, which bundles DXVK-Sarek for Vulkan 1.1 and 1.2 GPUs. Select it per game.";
       ojuny.console.compat.dxvkSarek = false;
-
-      # @option widget = "switch"; label = "Steam Input on Wayland"; group = "Input"; groupOrder = 20; order = 10; description = "Load the extest library into Steam so Steam Input translates X11 input events to uinput events on Wayland.";
-      ojuny.console.compat.extest = false;
 
       # @option widget = "switch"; label = "GameMode"; group = "Performance"; groupOrder = 30; order = 10; description = "Let games request a temporary performance profile for the CPU governor, niceness and IO priority.";
       ojuny.console.compat.gamemode = true;

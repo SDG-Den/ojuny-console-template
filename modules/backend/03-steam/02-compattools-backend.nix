@@ -19,12 +19,6 @@
           description = "Add DW-Proton with DXVK-Sarek for older Vulkan 1.1 and 1.2 GPUs.";
         };
 
-        extest = lib.mkOption {
-          type = lib.types.bool;
-          default = false;
-          description = "Load extest for Steam Input on Wayland.";
-        };
-
         gamemode = lib.mkOption {
           type = lib.types.bool;
           default = true;
@@ -37,7 +31,6 @@
           lib.optionals cfg.protonGE [ pkgs.proton-ge-bin ]
           ++ lib.optionals cfg.dxvkSarek [ pkgs.dwproton-bin ];
 
-        programs.steam.extest.enable = cfg.extest;
         programs.gamemode.enable = cfg.gamemode;
         programs.steam.localNetworkGameTransfers.openFirewall = true;
       };
