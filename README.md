@@ -61,7 +61,7 @@ enabled by default for LAN device discovery and management.
   scaler, filter, framerate limit, orientation and fullscreen behavior.
 - The Input page owns the gamescope touch mode, XKB keyboard layout and mouse
   sensitivity.
-- The Compatibility page owns Proton GE, DXVK-Sarek and GameMode.
+- The Compatibility page owns Proton GE, Proton-CachyOS, DXVK-Sarek and GameMode.
 - The Capture page runs a gpu-screen-recorder replay buffer. Bind
   `ojuny-console-save-replay` to a controller button in Steam Input.
 - The Non-Steam apps page installs Vesktop, RetroArch and Moonlight and adds
