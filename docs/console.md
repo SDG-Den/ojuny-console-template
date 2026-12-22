@@ -26,8 +26,8 @@ account. Sign in once; Steam keeps its own credentials in the user's home.
 ## Play
 
 Launch a game from the Big Picture library. Compatibility tools are selected per
-game under Properties > Compatibility. The Compatibility page installs Proton GE
-and optionally DXVK-Sarek for older Vulkan GPUs.
+game under Properties > Compatibility. The Compatibility page installs Proton GE,
+Proton-CachyOS and optionally DXVK-Sarek for older Vulkan GPUs.
 
 ## Change settings
 

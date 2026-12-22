@@ -16,6 +16,9 @@
       # @option widget = "switch"; label = "Proton GE"; group = "Compatibility tools"; groupOrder = 10; order = 10; description = "Add the community Proton GE build to Steam Play. Select it per game under Properties > Compatibility.";
       ojuny.console.compat.protonGE = true;
 
+      # @option widget = "switch"; label = "Proton-CachyOS"; group = "Compatibility tools"; groupOrder = 10; order = 15; description = "Add the Proton-CachyOS prebuilt build to Steam Play. Select it per game under Properties > Compatibility.";
+      ojuny.console.compat.protonCachy = false;
+
       # @option widget = "switch"; label = "DXVK-Sarek (legacy GPUs)"; group = "Compatibility tools"; groupOrder = 10; order = 20; description = "Add DW-Proton, which bundles DXVK-Sarek for Vulkan 1.1 and 1.2 GPUs. Select it per game.";
       ojuny.console.compat.dxvkSarek = false;
 
