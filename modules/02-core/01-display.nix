@@ -43,12 +43,6 @@
         # @option widget = "spin"; label = "Refresh rate"; group = "Resolution"; groupOrder = 20; order = 30; min = 0; max = 1000; unit = "Hz"; description = "Add -r to gamescope. Zero uses the display mode.";
         desktop.ojuny.console.display.refresh = 0;
 
-        # @option widget = "dropdown"; label = "Scaler"; group = "Rendering"; groupOrder = 30; order = 10; choices = [ "auto" "integer" "fit" "fill" "stretch" ]; description = "Gamescope upscaler type passed as -S. auto keeps the gamescope default.";
-        desktop.ojuny.console.display.scaler = "auto";
-
-        # @option widget = "dropdown"; label = "Filter"; group = "Rendering"; groupOrder = 30; order = 20; choices = [ "linear" "nearest" "fsr" "nis" "pixel" "sgsr" ]; description = "Gamescope upscaler filter passed as -F. linear keeps the gamescope default.";
-        desktop.ojuny.console.display.filter = "linear";
-
         # @option widget = "spin"; label = "Framerate limit"; group = "Rendering"; groupOrder = 30; order = 30; min = 0; max = 1000; unit = "fps"; description = "Add --framerate-limit to gamescope. Zero disables the limit.";
         desktop.ojuny.console.display.framerateLimit = 0;
 
