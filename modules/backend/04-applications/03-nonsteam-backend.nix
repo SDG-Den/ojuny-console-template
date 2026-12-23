@@ -5,7 +5,10 @@
     let
       cfg = config.ojuny.console.nonSteam;
       shortcut = inputs.ojuny-console-desktop.packages.${pkgs.stdenv.hostPlatform.system}.ojuny-console-shortcut;
-      gamepadDesktop = import ../../../packages/gamepad-desktop.nix { inherit pkgs; };
+      gamepadDesktop = import ../../../packages/gamepad-desktop.nix {
+        inherit pkgs;
+        steam = config.programs.steam.package;
+      };
 
       wrapper =
         app:
