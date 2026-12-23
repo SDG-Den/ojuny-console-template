@@ -13,6 +13,7 @@ OWN_NAME = "Ojuny Console Gamepad Desktop"
 DEADZONE = 6000
 POINTER_SPEED = 1100.0
 SCROLL_RATE = 12.0
+TRIGGER_THRESHOLD = 128
 
 BUTTON_MAP = {
     ecodes.BTN_SOUTH: (ecodes.EV_KEY, ecodes.KEY_ENTER),
@@ -20,8 +21,11 @@ BUTTON_MAP = {
     ecodes.BTN_WEST: (ecodes.EV_KEY, ecodes.KEY_TAB),
     ecodes.BTN_TL: (ecodes.EV_KEY, ecodes.KEY_PAGEUP),
     ecodes.BTN_TR: (ecodes.EV_KEY, ecodes.KEY_PAGEDOWN),
-    ecodes.BTN_TL2: (ecodes.EV_KEY, ecodes.BTN_LEFT),
-    ecodes.BTN_TR2: (ecodes.EV_KEY, ecodes.BTN_RIGHT),
+}
+
+TRIGGER_MAP = {
+    ecodes.ABS_Z: (ecodes.EV_KEY, ecodes.BTN_LEFT),
+    ecodes.ABS_RZ: (ecodes.EV_KEY, ecodes.BTN_RIGHT),
 }
 
 CHORDS = {
@@ -147,7 +151,15 @@ class Runner:
 
     def handle_event(self, event: evdev.InputEvent) -> None:
         if event.type == ecodes.EV_ABS:
-            if event.code in self.axes:
+            if event.code in TRIGGER_MAP:
+                target = TRIGGER_MAP[event.code]
+                update_key(
+                    self.ui,
+                    self.pressed,
+                    target,
+                    1 if event.value >= TRIGGER_THRESHOLD else 0,
+                )
+            elif event.code in self.axes:
                 self.axes[event.code] = event.value
             elif event.code == ecodes.ABS_HAT0X:
                 self.hat[0] = event.value
