@@ -5,29 +5,42 @@
     let
       cfg = config.ojuny.console.nonSteam;
       shortcut = inputs.ojuny-console-desktop.packages.${pkgs.stdenv.hostPlatform.system}.ojuny-console-shortcut;
+      gamepadDesktop = import ../../../packages/gamepad-desktop.nix { inherit pkgs; };
 
       wrapper =
         app:
-        pkgs.writeShellScript "ojuny-console-app-${app.id}" ''
-          unset WAYLAND_DISPLAY
-          exec ${lib.escapeShellArg app.exe} "$@"
-        '';
+        if app.desktopControls then
+          pkgs.writeShellScript "ojuny-console-app-${app.id}" ''
+            unset WAYLAND_DISPLAY
+            ${gamepadDesktop}/bin/ojuny-console-gamepad-desktop &
+            gamepad_pid=$!
+            trap 'kill "$gamepad_pid" 2>/dev/null || true' EXIT
+            ${lib.escapeShellArg app.exe} "$@"
+          ''
+        else
+          pkgs.writeShellScript "ojuny-console-app-${app.id}" ''
+            unset WAYLAND_DISPLAY
+            exec ${lib.escapeShellArg app.exe} "$@"
+          '';
 
       apps =
         lib.optional cfg.vesktop {
           id = "vesktop";
           name = "Vesktop";
           exe = "${pkgs.vesktop}/bin/vesktop";
+          desktopControls = true;
         }
         ++ lib.optional cfg.emulation {
           id = "retroarch";
           name = "RetroArch";
           exe = "${pkgs.retroarch}/bin/retroarch";
+          desktopControls = false;
         }
         ++ lib.optional cfg.streaming {
           id = "moonlight";
           name = "Moonlight";
           exe = "${pkgs.moonlight-qt}/bin/moonlight";
+          desktopControls = false;
         };
     in
     {

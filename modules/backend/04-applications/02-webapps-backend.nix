@@ -10,12 +10,16 @@
       enabled = lib.filterAttrs (_: app: app.enable) apps;
 
       shortcut = inputs.ojuny-console-desktop.packages.${pkgs.stdenv.hostPlatform.system}.ojuny-console-shortcut;
+      gamepadDesktop = import ../../../packages/gamepad-desktop.nix { inherit pkgs; };
 
       wrapper =
         id: app:
         pkgs.writeShellScript "ojuny-webapp-${id}" ''
           unset WAYLAND_DISPLAY
-          exec ${pkgs.chromium}/bin/chromium --ozone-platform=x11 --start-fullscreen --app=${lib.escapeShellArg app.url}
+          ${gamepadDesktop}/bin/ojuny-console-gamepad-desktop &
+          gamepad_pid=$!
+          trap 'kill "$gamepad_pid" 2>/dev/null || true' EXIT
+          ${pkgs.chromium}/bin/chromium --ozone-platform=x11 --start-fullscreen --app=${lib.escapeShellArg app.url} "$@"
         '';
     in
     {

@@ -13,8 +13,8 @@
     { ... }:
     {
       config = {
-        # @option widget = "dropdown"; label = "Touch mode"; group = "Touch"; groupOrder = 10; order = 10; choices = [ "hover" "left" "right" "middle" "passthrough" ]; description = "Gamescope --default-touch-mode. left turns a touch into a left click, passthrough sends touch events to the application, hover moves the pointer without clicking.";
-        desktop.ojuny.console.input.touchMode = "left";
+        # @option widget = "dropdown"; label = "Touch mode"; group = "Touch"; groupOrder = 10; order = 10; choices = [ "hover" "left" "right" "middle" "passthrough" ]; description = "Gamescope --default-touch-mode. passthrough sends touch events to the application and matches the SteamOS session default, left turns a touch into a left click, hover moves the pointer without clicking.";
+        desktop.ojuny.console.input.touchMode = "passthrough";
 
         # @option widget = "text"; label = "Layout"; group = "Keyboard"; groupOrder = 20; order = 10; description = "XKB layout codes, comma separated, for example us,de.";
         desktop.ojuny.console.input.xkb.layout = "us";
