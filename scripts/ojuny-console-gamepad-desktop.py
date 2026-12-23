@@ -12,18 +12,20 @@ VIRTUAL_PREFIX = "Microsoft X-Box 360 pad"
 OWN_NAME = "Ojuny Console Gamepad Desktop"
 DEADZONE = 6000
 POINTER_SPEED = 1100.0
+SCROLL_RATE = 12.0
 
 BUTTON_MAP = {
     ecodes.BTN_SOUTH: (ecodes.EV_KEY, ecodes.KEY_ENTER),
     ecodes.BTN_EAST: (ecodes.EV_KEY, ecodes.KEY_ESC),
-    ecodes.BTN_WEST: (ecodes.EV_KEY, ecodes.KEY_BACKSPACE),
-    ecodes.BTN_NORTH: (ecodes.EV_KEY, ecodes.KEY_SPACE),
-    ecodes.BTN_TL: (ecodes.EV_KEY, ecodes.KEY_LEFTCTRL),
-    ecodes.BTN_TR: (ecodes.EV_KEY, ecodes.KEY_LEFTALT),
-    ecodes.BTN_SELECT: (ecodes.EV_KEY, ecodes.KEY_TAB),
-    ecodes.BTN_START: (ecodes.EV_KEY, ecodes.KEY_ENTER),
-    ecodes.BTN_TL2: (ecodes.EV_KEY, ecodes.BTN_RIGHT),
-    ecodes.BTN_TR2: (ecodes.EV_KEY, ecodes.BTN_LEFT),
+    ecodes.BTN_WEST: (ecodes.EV_KEY, ecodes.KEY_TAB),
+    ecodes.BTN_TL: (ecodes.EV_KEY, ecodes.KEY_PAGEUP),
+    ecodes.BTN_TR: (ecodes.EV_KEY, ecodes.KEY_PAGEDOWN),
+    ecodes.BTN_TL2: (ecodes.EV_KEY, ecodes.BTN_LEFT),
+    ecodes.BTN_TR2: (ecodes.EV_KEY, ecodes.BTN_RIGHT),
+}
+
+CHORDS = {
+    ecodes.BTN_NORTH: (ecodes.KEY_LEFTCTRL, ecodes.KEY_R),
 }
 
 DPAD_KEYS = {
@@ -39,17 +41,18 @@ UI_EVENTS = {
         ecodes.BTN_RIGHT,
         ecodes.KEY_ENTER,
         ecodes.KEY_ESC,
-        ecodes.KEY_BACKSPACE,
         ecodes.KEY_SPACE,
         ecodes.KEY_UP,
         ecodes.KEY_DOWN,
         ecodes.KEY_LEFT,
         ecodes.KEY_RIGHT,
         ecodes.KEY_TAB,
+        ecodes.KEY_PAGEUP,
+        ecodes.KEY_PAGEDOWN,
+        ecodes.KEY_R,
         ecodes.KEY_LEFTCTRL,
-        ecodes.KEY_LEFTALT,
     ],
-    ecodes.EV_REL: [ecodes.REL_X, ecodes.REL_Y],
+    ecodes.EV_REL: [ecodes.REL_X, ecodes.REL_Y, ecodes.REL_WHEEL, ecodes.REL_HWHEEL],
 }
 
 
@@ -114,10 +117,12 @@ class Runner:
         self.ui = ui
         self.pressed: set[tuple[int, int]] = set()
         self.dpad_keys: set[int] = set()
-        self.axes = {ecodes.ABS_RX: 0, ecodes.ABS_RY: 0}
+        self.axes = {ecodes.ABS_X: 0, ecodes.ABS_Y: 0, ecodes.ABS_RX: 0, ecodes.ABS_RY: 0}
         self.hat = [0, 0]
         self.move_x = 0.0
         self.move_y = 0.0
+        self.scroll_x = 0.0
+        self.scroll_y = 0.0
         self.running = True
 
     def stop(self, _signum: int, _frame: object) -> None:
@@ -150,6 +155,14 @@ class Runner:
             elif event.code == ecodes.ABS_HAT0Y:
                 self.hat[1] = event.value
                 self.handle_hat()
+        elif event.type == ecodes.EV_KEY and event.code in CHORDS:
+            if event.value == 1:
+                chord = CHORDS[event.code]
+                for key in chord:
+                    self.ui.write(ecodes.EV_KEY, key, 1)
+                for key in reversed(chord):
+                    self.ui.write(ecodes.EV_KEY, key, 0)
+                self.ui.syn()
         elif event.type == ecodes.EV_KEY and event.code in BUTTON_MAP:
             update_key(self.ui, self.pressed, BUTTON_MAP[event.code], event.value)
 
@@ -169,6 +182,21 @@ class Runner:
         self.move_y -= dy
         self.ui.write(ecodes.EV_REL, ecodes.REL_X, dx)
         self.ui.write(ecodes.EV_REL, ecodes.REL_Y, dy)
+        self.ui.syn()
+
+    def emit_scroll(self, dt: float) -> None:
+        self.scroll_x += self.axis_value(self.axes[ecodes.ABS_X]) * SCROLL_RATE * dt
+        self.scroll_y -= self.axis_value(self.axes[ecodes.ABS_Y]) * SCROLL_RATE * dt
+        steps_x = int(self.scroll_x)
+        steps_y = int(self.scroll_y)
+        if steps_x == 0 and steps_y == 0:
+            return
+        self.scroll_x -= steps_x
+        self.scroll_y -= steps_y
+        if steps_x:
+            self.ui.write(ecodes.EV_REL, ecodes.REL_HWHEEL, steps_x)
+        if steps_y:
+            self.ui.write(ecodes.EV_REL, ecodes.REL_WHEEL, steps_y)
         self.ui.syn()
 
     def run(self) -> None:
@@ -199,6 +227,7 @@ class Runner:
             dt = min(now - last_tick, 0.1)
             last_tick = now
             self.emit_pointer(dt)
+            self.emit_scroll(dt)
 
     def close(self) -> None:
         for event_type, code in list(self.pressed):
