@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import os
 import select
 import signal
+import subprocess
 import time
 
 import evdev
@@ -14,13 +16,14 @@ DEADZONE = 6000
 POINTER_SPEED = 1100.0
 SCROLL_RATE = 12.0
 TRIGGER_THRESHOLD = 128
+STEAM_COMMAND = os.environ.get("OJUNY_STEAM_COMMAND", "steam")
 
 BUTTON_MAP = {
-    ecodes.BTN_SOUTH: (ecodes.EV_KEY, ecodes.KEY_ENTER),
-    ecodes.BTN_EAST: (ecodes.EV_KEY, ecodes.KEY_ESC),
-    ecodes.BTN_WEST: (ecodes.EV_KEY, ecodes.KEY_TAB),
-    ecodes.BTN_TL: (ecodes.EV_KEY, ecodes.KEY_PAGEUP),
-    ecodes.BTN_TR: (ecodes.EV_KEY, ecodes.KEY_PAGEDOWN),
+    ecodes.BTN_SOUTH: (ecodes.EV_KEY, ecodes.KEY_ESC),
+    ecodes.BTN_EAST: (ecodes.EV_KEY, ecodes.KEY_ENTER),
+    ecodes.BTN_NORTH: (ecodes.EV_KEY, ecodes.KEY_TAB),
+    ecodes.BTN_TL: (ecodes.EV_KEY, ecodes.BTN_BACK),
+    ecodes.BTN_TR: (ecodes.EV_KEY, ecodes.BTN_FORWARD),
 }
 
 TRIGGER_MAP = {
@@ -28,8 +31,8 @@ TRIGGER_MAP = {
     ecodes.ABS_RZ: (ecodes.EV_KEY, ecodes.BTN_RIGHT),
 }
 
-CHORDS = {
-    ecodes.BTN_NORTH: (ecodes.KEY_LEFTCTRL, ecodes.KEY_R),
+STEAM_URLS = {
+    ecodes.BTN_WEST: "steam://open/keyboard",
 }
 
 DPAD_KEYS = {
@@ -51,10 +54,8 @@ UI_EVENTS = {
         ecodes.KEY_LEFT,
         ecodes.KEY_RIGHT,
         ecodes.KEY_TAB,
-        ecodes.KEY_PAGEUP,
-        ecodes.KEY_PAGEDOWN,
-        ecodes.KEY_R,
-        ecodes.KEY_LEFTCTRL,
+        ecodes.BTN_BACK,
+        ecodes.BTN_FORWARD,
     ],
     ecodes.EV_REL: [ecodes.REL_X, ecodes.REL_Y, ecodes.REL_WHEEL, ecodes.REL_HWHEEL],
 }
@@ -167,14 +168,14 @@ class Runner:
             elif event.code == ecodes.ABS_HAT0Y:
                 self.hat[1] = event.value
                 self.handle_hat()
-        elif event.type == ecodes.EV_KEY and event.code in CHORDS:
+        elif event.type == ecodes.EV_KEY and event.code in STEAM_URLS:
             if event.value == 1:
-                chord = CHORDS[event.code]
-                for key in chord:
-                    self.ui.write(ecodes.EV_KEY, key, 1)
-                for key in reversed(chord):
-                    self.ui.write(ecodes.EV_KEY, key, 0)
-                self.ui.syn()
+                subprocess.Popen(
+                    [STEAM_COMMAND, STEAM_URLS[event.code]],
+                    stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                )
         elif event.type == ecodes.EV_KEY and event.code in BUTTON_MAP:
             update_key(self.ui, self.pressed, BUTTON_MAP[event.code], event.value)
 

@@ -74,8 +74,8 @@ enabled by default for LAN device discovery and management.
   controller input to mouse and keyboard; RetroArch and Moonlight keep direct
   gamepad input. Desktop controller binds: right stick moves the pointer, left
   stick scrolls, left trigger clicks left, right trigger clicks right, left and
-  right bumper send PageUp and PageDown, d-pad sends arrow keys, X sends Tab,
-  A sends Enter, B sends Escape and Y sends Ctrl+R.
+  right bumper send browser back and forward, d-pad sends arrow keys, X sends
+  Tab, A sends Enter, B sends Escape and Y opens the Steam on-screen keyboard.
 
 ## Limits
 
