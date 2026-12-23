@@ -69,7 +69,10 @@ enabled by default for LAN device discovery and management.
 - The Non-Steam apps page installs Vesktop, RetroArch and Moonlight and adds
   them to Big Picture.
 - Web apps and non-Steam applications run fullscreen inside the gamescope
-  session; Chromium web apps also start with `--start-fullscreen`.
+  session; Chromium web apps also start with `--start-fullscreen`. Chromium web
+  apps and Vesktop run `ojuny-console-gamepad-desktop` while open, translating
+  controller input to mouse and keyboard; RetroArch and Moonlight keep direct
+  gamepad input.
 
 ## Limits
 
