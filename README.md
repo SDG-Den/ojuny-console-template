@@ -72,7 +72,10 @@ enabled by default for LAN device discovery and management.
   session; Chromium web apps also start with `--start-fullscreen`. Chromium web
   apps and Vesktop run `ojuny-console-gamepad-desktop` while open, translating
   controller input to mouse and keyboard; RetroArch and Moonlight keep direct
-  gamepad input.
+  gamepad input. Desktop controller binds: right stick moves the pointer, left
+  stick scrolls, left trigger clicks left, right trigger clicks right, left and
+  right bumper send PageUp and PageDown, d-pad sends arrow keys, X sends Tab,
+  A sends Enter, B sends Escape and Y sends Ctrl+R.
 
 ## Limits
 
