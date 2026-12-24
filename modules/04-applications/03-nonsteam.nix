@@ -3,7 +3,7 @@
   displayname = "Non-Steam apps";
   icon = "application-x-executable-symbolic";
   order = 30;
-  description = "Vesktop, emulation and streaming, launchable from Big Picture";
+  description = "Vesktop, emulation, streaming, external apps and Flatpak, launchable from Big Picture";
   category = "04-Applications";
 */
 
@@ -21,6 +21,15 @@
 
       # @option widget = "switch"; label = "Moonlight"; group = "Applications"; groupOrder = 10; order = 30; description = "Install the Moonlight game streaming client and add it to Steam as a non-Steam game.";
       ojuny.console.nonSteam.streaming = false;
+
+      # @option widget = "switch"; label = "osu!lazer"; group = "Applications"; groupOrder = 10; order = 40; description = "Install osu!lazer and add it to Steam as a non-Steam game.";
+      ojuny.console.nonSteam.osuLazer = false;
+
+      # @option widget = "switch"; label = "PrismLauncher"; group = "Applications"; groupOrder = 10; order = 50; description = "Install PrismLauncher for Minecraft and add it to Steam as a non-Steam game.";
+      ojuny.console.nonSteam.prismLauncher = false;
+
+      # @option widget = "switch"; label = "Flatpak"; group = "Applications"; groupOrder = 10; order = 60; description = "Enable Flatpak, install Bazaar and make Bazaar and installed Flatpaks immediately available in Steam.";
+      ojuny.console.nonSteam.flatpak = false;
     };
   };
 }
