@@ -110,6 +110,9 @@
 
       config = lib.mkIf config.desktop.ojuny.console.enable {
         services.flatpak.enable = lib.mkIf cfg.flatpak true;
+        xdg.portal.enable = lib.mkIf cfg.flatpak true;
+        xdg.portal.extraPortals = lib.mkIf cfg.flatpak [ pkgs.xdg-desktop-portal-gtk ];
+        xdg.portal.config.common.default = lib.mkIf cfg.flatpak "gtk";
 
         environment.systemPackages =
           lib.optional cfg.vesktop pkgs.vesktop
