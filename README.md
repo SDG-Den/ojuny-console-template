@@ -66,16 +66,20 @@ enabled by default for LAN device discovery and management.
 - The Compatibility page owns Proton GE, Proton-CachyOS, DXVK-Sarek and GameMode.
 - The Capture page runs a gpu-screen-recorder replay buffer. Bind
   `ojuny-console-save-replay` to a controller button in Steam Input.
-- The Non-Steam apps page installs Vesktop, RetroArch and Moonlight and adds
-  them to Big Picture.
-- Web apps and non-Steam applications run fullscreen inside the gamescope
+- The Non-Steam apps page installs Vesktop, RetroArch, Moonlight, osu!lazer and
+  PrismLauncher, and adds them to Big Picture. Its Flatpak switch enables
+  Flatpak, installs Bazaar, and adds Bazaar and installed Flatpaks to Steam,
+  updating live while Steam is running and copying app icons into the Steam
+  grid.
+- Web apps and external applications run fullscreen inside the gamescope
   session; Chromium web apps also start with `--start-fullscreen`. Chromium web
-  apps and Vesktop run `ojuny-console-gamepad-desktop` while open, translating
-  controller input to mouse and keyboard; RetroArch and Moonlight keep direct
-  gamepad input. Desktop controller binds: right stick moves the pointer, left
-  stick scrolls, left trigger clicks left, right trigger clicks right, left and
-  right bumper send browser back and forward, d-pad sends arrow keys, X sends
-  Tab, A sends Enter, B sends Escape and Y opens the Steam on-screen keyboard.
+  apps, Vesktop, osu!lazer, PrismLauncher and Bazaar run
+  `ojuny-console-gamepad-desktop` while open, translating controller input to
+  mouse and keyboard; RetroArch and Moonlight keep direct gamepad input.
+  Desktop controller binds: right stick moves the pointer, left stick scrolls,
+  left trigger clicks left, right trigger clicks right, left and right bumper
+  send browser back and forward, d-pad sends arrow keys, X sends Tab, A sends
+  Enter, B sends Escape and Y opens the Steam on-screen keyboard.
 
 ## Limits
 

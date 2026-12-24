@@ -9,6 +9,11 @@
         inherit pkgs;
         steam = config.programs.steam.package;
       };
+      flatpakShortcuts = import ../../../packages/flatpak-shortcuts.nix {
+        inherit pkgs shortcut;
+        flatpak = pkgs.flatpak;
+        steam = config.programs.steam.package;
+      };
 
       wrapper =
         app:
@@ -44,6 +49,24 @@
           name = "Moonlight";
           exe = "${pkgs.moonlight-qt}/bin/moonlight";
           desktopControls = false;
+        }
+        ++ lib.optional cfg.osuLazer {
+          id = "osu-lazer";
+          name = "osu!lazer";
+          exe = "${pkgs.osu-lazer-bin}/bin/osu!";
+          desktopControls = true;
+        }
+        ++ lib.optional cfg.prismLauncher {
+          id = "prismlauncher";
+          name = "PrismLauncher";
+          exe = "${pkgs.prismlauncher}/bin/prismlauncher";
+          desktopControls = true;
+        }
+        ++ lib.optional cfg.flatpak {
+          id = "bazaar";
+          name = "Bazaar";
+          exe = "${pkgs.bazaar}/bin/bazaar";
+          desktopControls = true;
         };
     in
     {
@@ -65,29 +88,68 @@
           default = false;
           description = "Install Moonlight and add a Steam shortcut.";
         };
+
+        osuLazer = lib.mkOption {
+          type = lib.types.bool;
+          default = false;
+          description = "Install osu!lazer and add a Steam shortcut.";
+        };
+
+        prismLauncher = lib.mkOption {
+          type = lib.types.bool;
+          default = false;
+          description = "Install PrismLauncher and add a Steam shortcut.";
+        };
+
+        flatpak = lib.mkOption {
+          type = lib.types.bool;
+          default = false;
+          description = "Enable Flatpak, install Bazaar and add Bazaar and installed Flatpaks to Steam.";
+        };
       };
 
       config = lib.mkIf config.desktop.ojuny.console.enable {
+        services.flatpak.enable = lib.mkIf cfg.flatpak true;
+
         environment.systemPackages =
           lib.optional cfg.vesktop pkgs.vesktop
           ++ lib.optional cfg.emulation pkgs.retroarch
-          ++ lib.optional cfg.streaming pkgs.moonlight-qt;
+          ++ lib.optional cfg.streaming pkgs.moonlight-qt
+          ++ lib.optional cfg.osuLazer pkgs.osu-lazer-bin
+          ++ lib.optional cfg.prismLauncher pkgs.prismlauncher
+          ++ lib.optionals cfg.flatpak [
+            pkgs.bazaar
+            pkgs.flatpak
+          ];
 
-        systemd.user.services = lib.listToAttrs (
-          map (app: {
-            name = "ojuny-console-shortcut-${app.id}";
-            value = {
-              description = "Add ${app.name} to Steam";
+        systemd.user.services =
+          lib.listToAttrs (
+            map (app: {
+              name = "ojuny-console-shortcut-${app.id}";
+              value = {
+                description = "Add ${app.name} to Steam";
+                wantedBy = [ "default.target" ];
+                before = [ "graphical-session.target" ];
+                serviceConfig = {
+                  Type = "oneshot";
+                  RemainAfterExit = true;
+                  ExecStart = "${shortcut}/bin/ojuny-console-shortcut --name ${lib.escapeShellArg app.name} --exe ${lib.escapeShellArg (wrapper app)}";
+                };
+              };
+            }) apps
+          )
+          // lib.optionalAttrs cfg.flatpak {
+            ojuny-console-flatpak-shortcuts = {
+              description = "Add installed Flatpaks to Steam";
               wantedBy = [ "default.target" ];
-              before = [ "graphical-session.target" ];
               serviceConfig = {
-                Type = "oneshot";
-                RemainAfterExit = true;
-                ExecStart = "${shortcut}/bin/ojuny-console-shortcut --name ${lib.escapeShellArg app.name} --exe ${lib.escapeShellArg (wrapper app)}";
+                Type = "simple";
+                ExecStart = "${flatpakShortcuts}/bin/ojuny-console-flatpak-shortcuts";
+                Restart = "on-failure";
+                RestartSec = 2;
               };
             };
-          }) apps
-        );
+          };
       };
     };
 }
