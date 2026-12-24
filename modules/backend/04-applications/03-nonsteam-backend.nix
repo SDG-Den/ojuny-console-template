@@ -9,8 +9,9 @@
         inherit pkgs;
         steam = config.programs.steam.package;
       };
+      coverArt = import ../../../packages/cover-art.nix { inherit pkgs; };
       flatpakShortcuts = import ../../../packages/flatpak-shortcuts.nix {
-        inherit pkgs shortcut;
+        inherit pkgs shortcut coverArt;
         flatpak = pkgs.flatpak;
         steam = config.programs.steam.package;
       };
@@ -31,42 +32,93 @@
             exec ${lib.escapeShellArg app.exe} "$@"
           '';
 
+      iconArgs = app: lib.concatMapStringsSep " " (name: "--icon-name ${lib.escapeShellArg name}") app.iconNames;
+
+      shortcutService =
+        app:
+        let
+          exe = wrapper app;
+          iconOut = "$HOME/.local/share/ojuny-console/icons/app-${app.id}.png";
+        in
+        pkgs.writeShellApplication {
+          name = "ojuny-console-app-shortcut-${app.id}";
+          runtimeInputs = [ pkgs.coreutils ];
+          text = ''
+            icon_out="${iconOut}"
+            ${coverArt}/bin/ojuny-console-cover-art \
+              --name ${lib.escapeShellArg app.name} \
+              --exe ${lib.escapeShellArg exe} \
+              --icon-out "$icon_out" \
+              ${iconArgs app} || true
+            if [ -f "$icon_out" ]; then
+              exec ${shortcut}/bin/ojuny-console-shortcut \
+                --name ${lib.escapeShellArg app.name} \
+                --exe ${lib.escapeShellArg exe} \
+                --icon "$icon_out"
+            fi
+            exec ${shortcut}/bin/ojuny-console-shortcut \
+              --name ${lib.escapeShellArg app.name} \
+              --exe ${lib.escapeShellArg exe}
+          '';
+        };
+
       apps =
         lib.optional cfg.vesktop {
           id = "vesktop";
           name = "Vesktop";
           exe = "${pkgs.vesktop}/bin/vesktop";
           desktopControls = true;
+          iconNames = [ "vesktop" ];
         }
         ++ lib.optional cfg.emulation {
           id = "retroarch";
           name = "RetroArch";
           exe = "${pkgs.retroarch}/bin/retroarch";
           desktopControls = false;
+          iconNames = [
+            "retroarch"
+            "com.libretro.RetroArch"
+          ];
         }
         ++ lib.optional cfg.streaming {
           id = "moonlight";
           name = "Moonlight";
           exe = "${pkgs.moonlight-qt}/bin/moonlight";
           desktopControls = false;
+          iconNames = [
+            "moonlight"
+            "com.moonlight_stream.Moonlight"
+          ];
         }
         ++ lib.optional cfg.osuLazer {
           id = "osu-lazer";
           name = "osu!lazer";
           exe = "${pkgs.osu-lazer-bin}/bin/osu!";
           desktopControls = true;
+          iconNames = [
+            "osu"
+            "osu-lazer"
+          ];
         }
         ++ lib.optional cfg.prismLauncher {
           id = "prismlauncher";
           name = "PrismLauncher";
           exe = "${pkgs.prismlauncher}/bin/prismlauncher";
           desktopControls = true;
+          iconNames = [
+            "org.prismlauncher.PrismLauncher"
+            "prismlauncher"
+          ];
         }
         ++ lib.optional cfg.flatpak {
           id = "bazaar";
           name = "Bazaar";
           exe = "${pkgs.bazaar}/bin/bazaar";
           desktopControls = true;
+          iconNames = [
+            "io.github.kolunmi.Bazaar"
+            "bazaar"
+          ];
         };
     in
     {
@@ -136,7 +188,7 @@
                 serviceConfig = {
                   Type = "oneshot";
                   RemainAfterExit = true;
-                  ExecStart = "${shortcut}/bin/ojuny-console-shortcut --name ${lib.escapeShellArg app.name} --exe ${lib.escapeShellArg (wrapper app)}";
+                  ExecStart = "${shortcutService app}/bin/ojuny-console-app-shortcut-${app.id}";
                 };
               };
             }) apps
