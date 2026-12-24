@@ -14,6 +14,7 @@
         inherit pkgs;
         steam = config.programs.steam.package;
       };
+      coverArt = import ../../../packages/cover-art.nix { inherit pkgs; };
 
       wrapper =
         id: app:
@@ -24,6 +25,35 @@
           trap 'kill "$gamepad_pid" 2>/dev/null || true' EXIT
           ${pkgs.chromium}/bin/chromium --ozone-platform=x11 --start-fullscreen --app=${lib.escapeShellArg app.url} "$@"
         '';
+
+      shortcutService =
+        id: app:
+        let
+          exe = wrapper id app;
+          iconOut = "$HOME/.local/share/ojuny-console/icons/webapp-${id}.png";
+          iconArgs = lib.optionalString (app.icon != null) "--icon ${lib.escapeShellArg (toString app.icon)}";
+        in
+        pkgs.writeShellApplication {
+          name = "ojuny-console-webapp-shortcut-${id}";
+          runtimeInputs = [ pkgs.coreutils ];
+          text = ''
+            icon_out="${iconOut}"
+            ${coverArt}/bin/ojuny-console-cover-art \
+              --name ${lib.escapeShellArg app.name} \
+              --exe ${lib.escapeShellArg exe} \
+              --icon-out "$icon_out" \
+              ${iconArgs} || true
+            if [ -f "$icon_out" ]; then
+              exec ${shortcut}/bin/ojuny-console-shortcut \
+                --name ${lib.escapeShellArg app.name} \
+                --exe ${lib.escapeShellArg exe} \
+                --icon "$icon_out"
+            fi
+            exec ${shortcut}/bin/ojuny-console-shortcut \
+              --name ${lib.escapeShellArg app.name} \
+              --exe ${lib.escapeShellArg exe}
+          '';
+        };
     in
     {
       config = lib.mkIf config.desktop.ojuny.console.enable {
@@ -36,7 +66,7 @@
             serviceConfig = {
               Type = "oneshot";
               RemainAfterExit = true;
-              ExecStart = "${shortcut}/bin/ojuny-console-shortcut --name ${lib.escapeShellArg app.name} --exe ${lib.escapeShellArg (wrapper id app)}";
+              ExecStart = "${shortcutService id app}/bin/ojuny-console-webapp-shortcut-${id}";
             };
           }
         ) enabled;

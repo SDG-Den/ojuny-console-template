@@ -69,8 +69,9 @@ enabled by default for LAN device discovery and management.
 - The Non-Steam apps page installs Vesktop, RetroArch, Moonlight, osu!lazer and
   PrismLauncher, and adds them to Big Picture. Its Flatpak switch enables
   Flatpak, installs Bazaar, and adds Bazaar and installed Flatpaks to Steam,
-  updating live while Steam is running and copying app icons into the Steam
-  grid.
+  updating live while Steam is running. Non-Steam apps, web apps and Flatpaks
+  get portrait and wide Steam grid cover art generated from their icons when
+  available, with a monogram fallback for apps without an icon.
 - Web apps and external applications run fullscreen inside the gamescope
   session; Chromium web apps also start with `--start-fullscreen`. Chromium web
   apps, Vesktop, osu!lazer, PrismLauncher and Bazaar run

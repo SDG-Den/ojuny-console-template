@@ -6,7 +6,6 @@ import json
 import os
 import re
 import shlex
-import shutil
 import subprocess
 import tempfile
 import time
@@ -17,6 +16,7 @@ from urllib.parse import quote
 FLATPAK = os.environ.get("OJUNY_FLATPAK_COMMAND", "flatpak")
 SHORTCUT = os.environ.get("OJUNY_SHORTCUT_COMMAND", "ojuny-console-shortcut")
 STEAM = os.environ.get("OJUNY_STEAM_COMMAND", "steam")
+COVER_ART = os.environ.get("OJUNY_COVER_ART_COMMAND", "ojuny-console-cover-art")
 POLL_INTERVAL = 2
 
 HOME = Path.home()
@@ -24,6 +24,7 @@ DATA_HOME = Path(os.environ.get("XDG_DATA_HOME") or (HOME / ".local/share"))
 STATE_HOME = Path(os.environ.get("XDG_STATE_HOME") or (HOME / ".local/state"))
 STATE_FILE = STATE_HOME / "ojuny-console" / "flatpak-shortcuts.json"
 WRAPPER_DIR = DATA_HOME / "ojuny-console" / "flatpak"
+ICON_DIR = DATA_HOME / "ojuny-console" / "icons"
 LAUNCHER_DIR = DATA_HOME / "applications" / "steam-add-nonsteam-game"
 FLATPAK_ROOTS = [DATA_HOME / "flatpak", Path("/var/lib/flatpak")]
 STEAM_ROOTS = [
@@ -140,7 +141,8 @@ def find_icon(app_id: str, desktop_path: Path | None) -> Path | None:
         if icon.is_file():
             return icon
 
-    candidates: list[Path] = []
+    pngs: list[Path] = []
+    svgs: list[Path] = []
     for root in FLATPAK_ROOTS:
         icons = root / "exports/share/icons/hicolor"
         if not icons.is_dir():
@@ -148,18 +150,26 @@ def find_icon(app_id: str, desktop_path: Path | None) -> Path | None:
         for size_dir in icons.iterdir():
             if not size_dir.is_dir():
                 continue
+            apps = size_dir / "apps"
+            if not apps.is_dir():
+                continue
             for name in (icon_name, app_id):
-                path = size_dir / "apps" / f"{name}.png"
-                if path.is_file():
-                    candidates.append(path)
-    if not candidates:
-        return None
+                candidate = apps / f"{name}.png"
+                if candidate.is_file():
+                    pngs.append(candidate)
+                for extension in (".svg", ".svgz"):
+                    candidate = apps / f"{name}{extension}"
+                    if candidate.is_file():
+                        svgs.append(candidate)
+    if pngs:
+        def size_value(path: Path) -> int:
+            match = re.match(r"(\d+)x(\d+)", path.parent.parent.name)
+            return int(match.group(1)) if match else 0
 
-    def size_value(path: Path) -> int:
-        match = re.match(r"(\d+)x(\d+)", path.parent.parent.name)
-        return int(match.group(1)) if match else 0
-
-    return max(candidates, key=size_value)
+        return max(pngs, key=size_value)
+    if svgs:
+        return sorted(svgs, key=str)[0]
+    return None
 
 
 def app_id_variants(exe: str, name: str) -> set[int]:
@@ -189,25 +199,37 @@ def steam_config_dirs():
             yield config
 
 
-def copy_icon(icon: Path | None, name: str, exe_candidates: list[str]) -> None:
-    if icon is None or icon.suffix.lower() != ".png":
-        return
+def update_art(
+    app_id: str,
+    name: str,
+    wrapper: Path,
+    desktop: Path,
+    icon: Path | None,
+    icon_out: Path,
+) -> None:
+    appids: set[int] = set()
+    for exe in (str(wrapper), str(desktop), FLATPAK):
+        appids.update(app_id_variants(exe, name))
+    command = [
+        COVER_ART,
+        "--name",
+        name,
+        "--icon-out",
+        str(icon_out),
+    ]
+    if icon is not None:
+        command += ["--icon", str(icon)]
+    for value in sorted(appids):
+        command += ["--appid", str(value)]
     try:
-        icon_bytes = icon.read_bytes()
+        subprocess.run(
+            command,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        )
     except OSError:
-        return
-    for config in steam_config_dirs():
-        grid = config / "grid"
-        for exe in exe_candidates:
-            for app_id in app_id_variants(exe, name):
-                destination = grid / f"{app_id}_icon.png"
-                try:
-                    if destination.is_file() and destination.read_bytes() == icon_bytes:
-                        continue
-                    grid.mkdir(parents=True, exist_ok=True)
-                    shutil.copyfile(icon, destination)
-                except OSError:
-                    pass
+        pass
 
 
 def shortcut_contains(wrapper: Path) -> bool:
@@ -245,10 +267,20 @@ def save_state(session: str | None, apps: dict[str, str]) -> None:
     os.replace(temporary, STATE_FILE)
 
 
+def sentinel_paths() -> list[Path]:
+    paths = [Path(tempfile.gettempdir()) / "addnonsteamgamefile"]
+    for pid in steam_pids():
+        paths.append(Path(f"/proc/{pid}/root/tmp/addnonsteamgamefile"))
+    return paths
+
+
 def add_live(desktop: Path) -> bool:
-    sentinel = Path(tempfile.gettempdir()) / "addnonsteamgamefile"
     try:
-        sentinel.touch(mode=0o600, exist_ok=True)
+        for sentinel in sentinel_paths():
+            try:
+                sentinel.touch(mode=0o600, exist_ok=True)
+            except OSError:
+                pass
         url = "steam://addnonsteamgame/" + quote(str(desktop), safe="")
         result = subprocess.run(
             [STEAM, url],
@@ -279,6 +311,9 @@ def sync_pending(
         desktop = LAUNCHER_DIR / f"{app_id}.desktop"
         desktop_entry = find_desktop_entry(app_id)
         icon = find_icon(app_id, desktop_entry)
+        icon_out = ICON_DIR / f"flatpak-{app_id}.png"
+
+        update_art(app_id, name, wrapper, desktop, icon, icon_out)
 
         wrapper_text = (
             "#!/bin/sh\n"
@@ -287,17 +322,16 @@ def sync_pending(
         )
         write_if_changed(wrapper, wrapper_text, 0o755)
 
+        desktop_icon = str(icon_out) if icon_out.is_file() else (str(icon) if icon is not None else app_id)
         desktop_text = (
             "[Desktop Entry]\n"
             "Type=Application\n"
             f"Name={desktop_value(name)}\n"
             f"Exec={desktop_exec_arg(str(wrapper))}\n"
-            f"Icon={desktop_value(str(icon) if icon is not None else app_id)}\n"
+            f"Icon={desktop_value(desktop_icon)}\n"
             "Terminal=false\n"
         )
         write_if_changed(desktop, desktop_text, 0o644)
-
-        copy_icon(icon, name, [str(wrapper), str(desktop), FLATPAK])
 
         if shortcut_contains(wrapper):
             live_added.pop(app_id, None)
@@ -311,7 +345,9 @@ def sync_pending(
                 remaining.add(app_id)
         else:
             command = [SHORTCUT, "--name", name, "--exe", str(wrapper)]
-            if icon is not None:
+            if icon_out.is_file():
+                command += ["--icon", str(icon_out)]
+            elif icon is not None:
                 command += ["--icon", str(icon)]
             result = subprocess.run(
                 command,
