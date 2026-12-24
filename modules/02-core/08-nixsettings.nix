@@ -37,6 +37,9 @@
     # @option widget = "switch"; label = "Use only the LAN cache"; group = "LAN cache"; groupOrder = 35; order = 20; description = "Make the LAN cache the only substituter. It fetches missing paths from upstream caches for you, so the substituter list below is hidden and unused.";
     services.nix-cache-discovery.exclusive = false;
 
+    # @option widget = "switch"; label = "Receive only"; group = "LAN cache"; groupOrder = 35; order = 22; visibleWhen.path = "services.nix-cache-discovery.enable"; visibleWhen.equals = true; description = "Advertise no-cache so other devices do not use this device as a cache, while this device still uses LAN peers and fallback substituters.";
+    services.nix-cache-discovery.receive-only = false;
+
     # @option widget = "switch"; label = "Detect LAN automatically"; group = "LAN cache"; groupOrder = 35; order = 25; visibleWhen.path = "services.nix-cache-discovery.enable"; visibleWhen.equals = true; description = "Use the subnet this device is connected to. Fixed ranges below are ignored while enabled.";
     services.nix-cache-discovery.discovery.auto = true;
 
