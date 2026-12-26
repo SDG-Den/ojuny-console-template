@@ -23,13 +23,13 @@
       ojuny.console.nonSteam.streaming = false;
 
       # @option widget = "switch"; label = "osu!lazer"; group = "Applications"; groupOrder = 10; order = 40; description = "Install osu!lazer and add it to Steam as a non-Steam game.";
-      ojuny.console.nonSteam.osuLazer = false;
+      ojuny.console.nonSteam.osuLazer = true;
 
       # @option widget = "switch"; label = "PrismLauncher"; group = "Applications"; groupOrder = 10; order = 50; description = "Install PrismLauncher for Minecraft and add it to Steam as a non-Steam game.";
-      ojuny.console.nonSteam.prismLauncher = false;
+      ojuny.console.nonSteam.prismLauncher = true;
 
       # @option widget = "switch"; label = "Flatpak"; group = "Applications"; groupOrder = 10; order = 60; description = "Enable Flatpak, install Bazaar and make Bazaar and installed Flatpaks immediately available in Steam.";
-      ojuny.console.nonSteam.flatpak = false;
+      ojuny.console.nonSteam.flatpak = true;
 
       # @option widget = "switch"; label = "Bluetooth manager"; group = "Applications"; groupOrder = 10; order = 70; description = "Add the Blueman Bluetooth manager to Steam as a non-Steam game for pairing controllers and devices.";
       ojuny.console.nonSteam.bluetooth = true;
