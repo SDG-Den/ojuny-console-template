@@ -151,9 +151,7 @@
           lib.optionalAttrs (cfg.airplay || cfg.youtubeDial || cfg.miracast) {
             ojuny-console-cast-manager = {
               description = "Ojuny console cast receiver manager";
-              partOf = [ "graphical-session.target" ];
-              after = [ "graphical-session.target" ];
-              wantedBy = [ "graphical-session.target" ];
+              wantedBy = [ "default.target" ];
               serviceConfig = {
                 ExecStart = "${castManager}/bin/ojuny-console-cast-manager";
                 Restart = "on-failure";
@@ -164,9 +162,7 @@
           // lib.optionalAttrs cfg.airplay {
             ojuny-console-uxplay = {
               description = "Ojuny console AirPlay receiver";
-              partOf = [ "graphical-session.target" ];
-              after = [ "graphical-session.target" ];
-              wantedBy = [ "graphical-session.target" ];
+              wantedBy = [ "default.target" ];
               serviceConfig = {
                 ExecStart = "${uxplayReceiver}/bin/ojuny-console-uxplay";
                 Restart = "on-failure";
@@ -177,9 +173,7 @@
           // lib.optionalAttrs cfg.airplayAudio {
             ojuny-console-shairport-sync = {
               description = "Ojuny console AirPlay audio receiver";
-              partOf = [ "graphical-session.target" ];
-              after = [ "graphical-session.target" ];
-              wantedBy = [ "graphical-session.target" ];
+              wantedBy = [ "default.target" ];
               serviceConfig = {
                 ExecStart = "${lib.getExe pkgs.shairport-sync} -c ${shairportConfig}";
                 Restart = "on-failure";
@@ -190,9 +184,7 @@
           // lib.optionalAttrs cfg.spotify {
             ojuny-console-librespot = {
               description = "Ojuny console Spotify Connect receiver";
-              partOf = [ "graphical-session.target" ];
-              after = [ "graphical-session.target" ];
-              wantedBy = [ "graphical-session.target" ];
+              wantedBy = [ "default.target" ];
               serviceConfig = {
                 ExecStart = "${lib.getExe pkgs.librespot} --name ${lib.escapeShellArg friendlyName} --backend pulseaudio";
                 Restart = "on-failure";
@@ -213,9 +205,7 @@
             };
             ojuny-console-yt-cast = {
               description = "Ojuny console YouTube DIAL receiver";
-              partOf = [ "graphical-session.target" ];
-              after = [ "graphical-session.target" ];
-              wantedBy = [ "graphical-session.target" ];
+              wantedBy = [ "default.target" ];
               serviceConfig = {
                 ExecStart = "${ytCast}/bin/ojuny-console-yt-cast";
                 Restart = "on-failure";
