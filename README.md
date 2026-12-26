@@ -67,15 +67,22 @@ enabled by default for LAN device discovery and management.
 - The Capture page runs a gpu-screen-recorder replay buffer. Bind
   `ojuny-console-save-replay` to a controller button in Steam Input.
 - The Non-Steam apps page installs Vesktop, RetroArch, Moonlight, osu!lazer and
-  PrismLauncher, adds the Blueman Bluetooth manager and KDE Connect pairing app
-  by default, and adds them to Big Picture. Its Flatpak switch enables
+  PrismLauncher, adds the Blueman Bluetooth manager by default, and adds them
+  to Big Picture. The KDE Connect pairing app is added to Big Picture while
+  the Phone connect page has KDE Connect enabled. Its Flatpak switch enables
   Flatpak, installs Bazaar, and adds Bazaar and installed Flatpaks to Steam,
   updating live while Steam is running. Non-Steam apps, web apps and Flatpaks
   get portrait and wide Steam grid cover art generated from their icons when
   available, with a monogram fallback for apps without an icon.
-- The Phone connect page installs the KDE Connect daemon, opens the KDE
-  Connect ports and runs the daemon on gamescope's Xwayland display so phone
-  Remote input controls Big Picture and games.
+- The Phone connect page installs the KDE Connect daemon and pairing app, opens
+  the KDE Connect ports and runs the daemon on gamescope's Xwayland display so
+  phone Remote input controls Big Picture and games.
+- The Casting receiver page runs always-on receivers while the console account
+  session is running: AirPlay video and audio through UxPlay with `-hls` for the
+  YouTube iOS app, Android YouTube through a DIAL server and the YouTube Lounge
+  API, Spotify Connect through librespot, AirPlay audio through shairport-sync
+  and Miracast through miraclecast. A cast opens playback in the gamescope
+  session and returns to Big Picture when it stops.
 - Web apps and external applications run fullscreen inside the gamescope
   session; Chromium web apps also start with `--start-fullscreen`. Chromium web
   apps, Vesktop and Bazaar run `ojuny-console-gamepad-desktop` while open,
@@ -97,6 +104,9 @@ enabled by default for LAN device discovery and management.
   another device.
 - KDE Connect remote input uses gamescope's Xwayland display; native Wayland
   applications outside it are not covered.
+- Cast receivers cover AirPlay, Android YouTube DIAL and Lounge, Spotify
+  Connect, AirPlay audio and Miracast. Certified Google Cast receivers and DRM
+  content are not supported.
 - Millennium theming depends on Steam internals. Keep the theme switch off as a
   recovery path if a Steam update breaks it.
 - No desktop session and no multi-user console mode.

@@ -21,10 +21,10 @@ Bluetooth adapter.
 
 ## Pair a phone
 
-1. Enable KDE Connect on the Phone connect page. It installs the daemon, opens
-   the KDE Connect ports and starts the daemon on gamescope's Xwayland display.
-2. Keep the KDE Connect pairing app enabled on the Non-Steam apps page and
-   launch it from the Big Picture library.
+1. Enable KDE Connect on the Phone connect page. It installs the daemon and
+   pairing app, opens the KDE Connect ports and starts the daemon on
+   gamescope's Xwayland display.
+2. Launch the KDE Connect pairing app from the Big Picture library.
 3. Pair the phone in the app or in the phone's KDE Connect app. Use the phone's
    Remote input touchpad and keyboard to control Steam and games.
 
@@ -55,6 +55,28 @@ Sign in with a wheel account over PAM. It edits the same `@menu` / `@option`
 annotations as the rest of the template. Set the listen address to `127.0.0.1`
 or close the firewall port to restrict it to the console. `nix-connect` is also
 enabled by default for LAN device discovery and management.
+
+## Cast to the console
+
+The Casting receiver page enables the always-on receivers while the console
+account session is running, which auto-login provides by default. The friendly
+name defaults to the hostname. A sender that starts a cast opens playback in the
+console session; when the cast stops, the console returns to Steam Big Picture.
+
+- AirPlay uses UxPlay with `-hls` for the YouTube iOS app and screen mirroring.
+- Android YouTube uses a DIAL server and the YouTube Lounge API, so the stock
+  YouTube app lists the console like a smart TV.
+- Spotify Connect uses librespot and AirPlay audio uses shairport-sync; both
+  play through the user PipeWire instance and need no window.
+- Miracast uses miraclecast and needs a Wi-Fi Direct capable adapter and the
+  `miracastInterface` setting. Enabling it marks that interface unmanaged by
+  NetworkManager, checks the adapter for P2P support and starts miracle-wifid
+  and miracle-sinkctl.
+
+The Android YouTube DIAL receiver depends on YouTube's Lounge API and is not a
+certified Google Cast receiver. Certified Cast apps that require device
+certificates, such as Netflix, and DRM-protected content are not supported.
+With auto-login off, casting starts only after the console account logs in.
 
 ## Auto-login, password and disk encryption
 
