@@ -19,6 +19,21 @@ controllers work without xpadneo. Bluetooth powers the adapter on at boot by
 default; an Xbox controller paired over Bluetooth needs xpadneo and a working
 Bluetooth adapter.
 
+## Pair a phone
+
+1. Enable KDE Connect on the Phone connect page. It installs the daemon, opens
+   the KDE Connect ports and starts the daemon on gamescope's Xwayland display.
+2. Keep the KDE Connect pairing app enabled on the Non-Steam apps page and
+   launch it from the Big Picture library.
+3. Pair the phone in the app or in the phone's KDE Connect app. Use the phone's
+   Remote input touchpad and keyboard to control Steam and games.
+
+The daemon runs with `QT_QPA_PLATFORM=xcb` on the display exported by the
+running `steam` process, so remote input is injected through XTest. Native
+Wayland applications that do not use gamescope's Xwayland display are not
+covered. Turn KDE Connect off on the Phone connect page to disable the daemon
+and its firewall ports.
+
 ## Sign in to Steam
 
 Steam asks for an account on first launch. The repository does not store a Steam

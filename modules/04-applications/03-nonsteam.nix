@@ -3,7 +3,7 @@
   displayname = "Non-Steam apps";
   icon = "application-x-executable-symbolic";
   order = 30;
-  description = "Vesktop, emulation, streaming, external apps, Bluetooth and Flatpak, launchable from Big Picture";
+  description = "Vesktop, emulation, streaming, external apps, Bluetooth, KDE Connect and Flatpak, launchable from Big Picture";
   category = "04-Applications";
 */
 
@@ -33,6 +33,9 @@
 
       # @option widget = "switch"; label = "Bluetooth manager"; group = "Applications"; groupOrder = 10; order = 70; description = "Add the Blueman Bluetooth manager to Steam as a non-Steam game for pairing controllers and devices.";
       ojuny.console.nonSteam.bluetooth = true;
+
+      # @option widget = "switch"; label = "KDE Connect"; group = "Applications"; groupOrder = 10; order = 80; description = "Add the KDE Connect pairing app to Steam as a non-Steam game.";
+      ojuny.console.nonSteam.kdeconnect = true;
     };
   };
 }

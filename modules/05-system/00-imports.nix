@@ -43,6 +43,7 @@
       self.modules.nixos.applications-applist
       self.modules.nixos.applications-webapps-backend
       self.modules.nixos.applications-nonsteam
+      self.modules.nixos.console-kdeconnect
     ];
 
     home-manager.sharedModules = [

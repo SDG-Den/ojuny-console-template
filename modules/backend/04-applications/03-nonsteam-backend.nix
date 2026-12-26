@@ -135,6 +135,20 @@
             "preferences-system-bluetooth"
             "bluetooth"
           ];
+        }
+        ++ lib.optional (
+          cfg.kdeconnect
+          && config.programs.kdeconnect.enable
+          && config.programs.kdeconnect.package != null
+        ) {
+          id = "kdeconnect";
+          name = "KDE Connect";
+          exe = "${config.programs.kdeconnect.package}/bin/kdeconnect-app";
+          desktopControls = true;
+          iconNames = [
+            "kdeconnect"
+            "org.kde.kdeconnect"
+          ];
         };
     in
     {
@@ -179,6 +193,12 @@
           type = lib.types.bool;
           default = true;
           description = "Add the Blueman Bluetooth manager to Steam as a non-Steam game.";
+        };
+
+        kdeconnect = lib.mkOption {
+          type = lib.types.bool;
+          default = true;
+          description = "Add the KDE Connect pairing app to Steam as a non-Steam game.";
         };
       };
 
