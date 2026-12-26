@@ -37,6 +37,8 @@ differs from the generator output.
 - `modules/04-applications/01-applist.nix`
 - `modules/04-applications/02-webapps.nix`
 - `modules/04-applications/03-nonsteam.nix`
+- `modules/04-applications/04-casting.nix`
+- `modules/04-applications/05-kdeconnect.nix`
 
 ## `05-system`
 
@@ -76,6 +78,8 @@ differs from the generator output.
 - `modules/backend/03-steam/anticheat-backend.nix`
 - `modules/backend/04-applications/02-webapps-backend.nix`
 - `modules/backend/04-applications/03-nonsteam-backend.nix`
+- `modules/backend/04-applications/04-casting-backend.nix`
+- `modules/backend/04-applications/05-kdeconnect-backend.nix`
 - `modules/backend/04-applications/12-mount-image.nix`
 - `modules/backend/05-system/01-configuration-backend.nix`
 - `modules/backend/05-system/02-networking-backend.nix`

@@ -23,7 +23,6 @@ TRIGGER_THRESHOLD = 128
 STEAM_COMMAND = os.environ.get("OJUNY_STEAM_COMMAND", "steam")
 FOCUS_POLL_INTERVAL = 0.1
 X_CONNECT_RETRY = 1.0
-TOUCH_GRACE = 0.5
 
 TOUCH_AXES = (
     ecodes.ABS_MT_POSITION_X,
@@ -106,13 +105,11 @@ def is_touchscreen(device: InputDevice) -> bool:
 
 
 def is_gamepad(device: InputDevice) -> bool:
+    if is_touchscreen(device):
+        return False
     caps = capabilities(device)
     keys = set(caps.get(ecodes.EV_KEY, []))
     axes = capability_axes(caps)
-    if ecodes.BTN_TOUCH in keys:
-        return False
-    if any(axis in axes for axis in TOUCH_AXES):
-        return False
     return ecodes.BTN_SOUTH in keys and ecodes.ABS_X in axes
 
 
@@ -135,20 +132,6 @@ def find_devices() -> list[InputDevice]:
                 device.close()
         return virtual
     return candidates
-
-
-def find_touch_devices() -> list[InputDevice]:
-    devices: list[InputDevice] = []
-    for path in evdev.list_devices():
-        try:
-            device = InputDevice(path)
-        except OSError:
-            continue
-        if device.name == OWN_NAME or not is_touchscreen(device):
-            device.close()
-            continue
-        devices.append(device)
-    return devices
 
 
 def wait_for_devices(timeout: float = 5.0) -> list[InputDevice]:
@@ -355,15 +338,14 @@ class Runner:
     def __init__(
         self,
         devices: list[InputDevice],
-        touch_devices: list[InputDevice],
         focus: FocusMonitor,
         app_pid: int,
+        ui: UInput,
     ) -> None:
         self.devices = devices
-        self.touch_devices = touch_devices
         self.focus = focus
         self.app_pid = app_pid
-        self.ui: UInput | None = None
+        self.ui = ui
         self.pressed: set[tuple[int, int]] = set()
         self.dpad_keys: set[int] = set()
         self.axes = {ecodes.ABS_X: 0, ecodes.ABS_Y: 0, ecodes.ABS_RX: 0, ecodes.ABS_RY: 0}
@@ -375,8 +357,6 @@ class Runner:
         self.running = True
         self.foreground = False
         self.active_state = False
-        self.touch_down = False
-        self.touch_until = 0.0
         self.next_focus_check = 0.0
 
     def stop(self, _signum: int, _frame: object) -> None:
@@ -391,10 +371,6 @@ class Runner:
         self.scroll_y = 0.0
 
     def release_pressed(self) -> None:
-        if self.ui is None:
-            self.pressed.clear()
-            self.dpad_keys.clear()
-            return
         changed = False
         for event_type, code in list(self.pressed):
             self.ui.write(event_type, code, 0)
@@ -407,31 +383,7 @@ class Runner:
         self.pressed.clear()
         self.dpad_keys.clear()
 
-    def open_ui(self) -> bool:
-        if self.ui is not None:
-            return True
-        try:
-            self.ui = create_uinput()
-            return True
-        except OSError:
-            self.ui = None
-            return False
-
-    def close_ui(self) -> None:
-        if self.ui is None:
-            self.pressed.clear()
-            self.dpad_keys.clear()
-            return
-        self.release_pressed()
-        try:
-            self.ui.close()
-        except OSError:
-            pass
-        self.ui = None
-
     def handle_hat(self) -> None:
-        if self.ui is None:
-            return
         desired = set()
         for (x, y), key in DPAD_KEYS.items():
             if self.hat[0] == x and self.hat[1] == y:
@@ -449,8 +401,6 @@ class Runner:
             self.ui.syn()
 
     def handle_event(self, event: evdev.InputEvent) -> None:
-        if self.ui is None:
-            return
         if event.type == ecodes.EV_ABS:
             if event.code in TRIGGER_MAP:
                 target = TRIGGER_MAP[event.code]
@@ -479,50 +429,11 @@ class Runner:
         elif event.type == ecodes.EV_KEY and event.code in BUTTON_MAP:
             update_key(self.ui, self.pressed, BUTTON_MAP[event.code], event.value)
 
-    def touch_event(self, event: evdev.InputEvent, now: float) -> None:
-        if event.type == ecodes.EV_KEY and event.code == ecodes.BTN_TOUCH:
-            if event.value == 1:
-                self.touch_down = True
-            elif event.value == 0:
-                self.touch_down = False
-                self.touch_until = max(self.touch_until, now + TOUCH_GRACE)
-            return
-        if event.type in (ecodes.EV_ABS, ecodes.EV_KEY):
-            self.touch_until = max(self.touch_until, now + TOUCH_GRACE)
-
     def update_focus(self, now: float) -> None:
         if now < self.next_focus_check:
             return
         self.next_focus_check = now + FOCUS_POLL_INTERVAL
         self.foreground = self.focus.app_active()
-        if self.foreground:
-            self.open_ui()
-        else:
-            self.close_ui()
-            self.reset_state()
-
-    def drain_touch(self, readable: list[int], now: float) -> None:
-        for device in list(self.touch_devices):
-            if device.fd not in readable:
-                continue
-            try:
-                events = list(device.read())
-            except OSError:
-                self.touch_devices.remove(device)
-                device.close()
-                self.touch_down = False
-                self.touch_until = 0.0
-                continue
-            for event in events:
-                self.touch_event(event, now)
-
-    def is_active(self, now: float) -> bool:
-        return (
-            self.foreground
-            and self.ui is not None
-            and not self.touch_down
-            and now >= self.touch_until
-        )
 
     def axis_value(self, value: int) -> float:
         if abs(value) < DEADZONE:
@@ -530,8 +441,6 @@ class Runner:
         return value / 32768.0
 
     def emit_pointer(self, dt: float) -> None:
-        if self.ui is None:
-            return
         self.move_x += self.axis_value(self.axes[ecodes.ABS_RX]) * POINTER_SPEED * dt
         self.move_y += self.axis_value(self.axes[ecodes.ABS_RY]) * POINTER_SPEED * dt
         dx = int(self.move_x)
@@ -545,8 +454,6 @@ class Runner:
         self.ui.syn()
 
     def emit_scroll(self, dt: float) -> None:
-        if self.ui is None:
-            return
         self.scroll_x += self.axis_value(self.axes[ecodes.ABS_X]) * SCROLL_RATE * dt
         self.scroll_y -= self.axis_value(self.axes[ecodes.ABS_Y]) * SCROLL_RATE * dt
         steps_x = int(self.scroll_x)
@@ -572,13 +479,12 @@ class Runner:
                 time.sleep(0.2)
                 self.devices = find_devices()
                 continue
-            fds = [device.fd for device in self.devices] + [device.fd for device in self.touch_devices]
+            fds = [device.fd for device in self.devices]
             try:
                 readable, _, _ = select.select(fds, [], [], 0.02)
             except OSError:
                 readable = []
-            self.drain_touch(readable, now)
-            active = self.is_active(now)
+            active = self.foreground
             if active != self.active_state:
                 self.active_state = active
                 self.release_pressed()
@@ -592,25 +498,28 @@ class Runner:
                     self.devices.remove(device)
                     device.close()
                     continue
-                if active and self.ui is not None:
+                if active:
                     for event in events:
                         self.handle_event(event)
             now = time.monotonic()
             dt = min(now - last_tick, 0.1)
             last_tick = now
-            if active and self.ui is not None:
+            if active:
                 self.emit_pointer(dt)
                 self.emit_scroll(dt)
 
     def close(self) -> None:
-        self.close_ui()
-        for device in self.devices + self.touch_devices:
+        self.release_pressed()
+        try:
+            self.ui.close()
+        except OSError:
+            pass
+        for device in self.devices:
             try:
                 device.close()
             except OSError:
                 pass
         self.devices = []
-        self.touch_devices = []
         self.focus.close()
 
 
@@ -636,9 +545,14 @@ def main() -> int:
     devices = wait_for_devices()
     if not devices:
         return 0
-    touch_devices = find_touch_devices()
+    try:
+        ui = create_uinput()
+    except OSError:
+        for device in devices:
+            device.close()
+        return 0
     focus = FocusMonitor(app_pid, app_id)
-    runner = Runner(devices, touch_devices, focus, app_pid)
+    runner = Runner(devices, focus, app_pid, ui)
     try:
         runner.run()
     finally:

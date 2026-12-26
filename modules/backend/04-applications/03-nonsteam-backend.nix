@@ -135,6 +135,19 @@
             "preferences-system-bluetooth"
             "bluetooth"
           ];
+        }
+        ++ lib.optional (
+          config.programs.kdeconnect.enable
+          && config.programs.kdeconnect.package != null
+        ) {
+          id = "kdeconnect";
+          name = "KDE Connect";
+          exe = "${config.programs.kdeconnect.package}/bin/kdeconnect-app";
+          desktopControls = true;
+          iconNames = [
+            "kdeconnect"
+            "org.kde.kdeconnect"
+          ];
         };
     in
     {
