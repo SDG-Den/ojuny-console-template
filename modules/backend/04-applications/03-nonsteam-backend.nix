@@ -21,10 +21,14 @@
         if app.desktopControls then
           pkgs.writeShellScript "ojuny-console-app-${app.id}" ''
             unset WAYLAND_DISPLAY
-            ${gamepadDesktop}/bin/ojuny-console-gamepad-desktop &
+            ${lib.escapeShellArg app.exe} "$@" &
+            app_pid=$!
+            ${gamepadDesktop}/bin/ojuny-console-gamepad-desktop --pid "$app_pid" --name ${lib.escapeShellArg app.name} --exe "$0" &
             gamepad_pid=$!
-            trap 'kill "$gamepad_pid" 2>/dev/null || true' EXIT
-            ${lib.escapeShellArg app.exe} "$@"
+            trap 'kill "$gamepad_pid" "$app_pid" 2>/dev/null || true' EXIT
+            wait "$app_pid"
+            status=$?
+            exit "$status"
           ''
         else
           pkgs.writeShellScript "ojuny-console-app-${app.id}" ''
@@ -94,7 +98,7 @@
           id = "osu-lazer";
           name = "osu!lazer";
           exe = "${pkgs.osu-lazer-bin}/bin/osu!";
-          desktopControls = true;
+          desktopControls = false;
           iconNames = [
             "osu"
             "osu-lazer"
@@ -104,7 +108,7 @@
           id = "prismlauncher";
           name = "PrismLauncher";
           exe = "${pkgs.prismlauncher}/bin/prismlauncher";
-          desktopControls = true;
+          desktopControls = false;
           iconNames = [
             "org.prismlauncher.PrismLauncher"
             "prismlauncher"
@@ -118,6 +122,18 @@
           iconNames = [
             "io.github.kolunmi.Bazaar"
             "bazaar"
+          ];
+        }
+        ++ lib.optional (cfg.bluetooth && config.services.blueman.enable) {
+          id = "bluetooth";
+          name = "Bluetooth";
+          exe = "${pkgs.blueman}/bin/blueman-manager";
+          desktopControls = true;
+          iconNames = [
+            "blueman"
+            "blueman-manager"
+            "preferences-system-bluetooth"
+            "bluetooth"
           ];
         };
     in
@@ -157,6 +173,12 @@
           type = lib.types.bool;
           default = false;
           description = "Enable Flatpak, install Bazaar and add Bazaar and installed Flatpaks to Steam.";
+        };
+
+        bluetooth = lib.mkOption {
+          type = lib.types.bool;
+          default = true;
+          description = "Add the Blueman Bluetooth manager to Steam as a non-Steam game.";
         };
       };
 

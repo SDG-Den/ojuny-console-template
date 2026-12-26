@@ -67,20 +67,24 @@ enabled by default for LAN device discovery and management.
 - The Capture page runs a gpu-screen-recorder replay buffer. Bind
   `ojuny-console-save-replay` to a controller button in Steam Input.
 - The Non-Steam apps page installs Vesktop, RetroArch, Moonlight, osu!lazer and
-  PrismLauncher, and adds them to Big Picture. Its Flatpak switch enables
+  PrismLauncher, adds the Blueman Bluetooth manager by default, and adds them to
+  Big Picture. Its Flatpak switch enables
   Flatpak, installs Bazaar, and adds Bazaar and installed Flatpaks to Steam,
   updating live while Steam is running. Non-Steam apps, web apps and Flatpaks
   get portrait and wide Steam grid cover art generated from their icons when
   available, with a monogram fallback for apps without an icon.
 - Web apps and external applications run fullscreen inside the gamescope
   session; Chromium web apps also start with `--start-fullscreen`. Chromium web
-  apps, Vesktop, osu!lazer, PrismLauncher and Bazaar run
-  `ojuny-console-gamepad-desktop` while open, translating controller input to
-  mouse and keyboard; RetroArch and Moonlight keep direct gamepad input.
-  Desktop controller binds: right stick moves the pointer, left stick scrolls,
-  left trigger clicks left, right trigger clicks right, left and right bumper
-  send browser back and forward, d-pad sends arrow keys, X sends Tab, A sends
-  Enter, B sends Escape and Y opens the Steam on-screen keyboard.
+  apps, Vesktop and Bazaar run `ojuny-console-gamepad-desktop` while open,
+  translating controller input to mouse and keyboard. The daemon only injects
+  input while its application window is focused, using gamescope's focused
+  window atom and `_NET_WM_PID`, pauses while the touchscreen is in use, and
+  ignores touchscreen devices. RetroArch, Moonlight, osu!lazer and
+  PrismLauncher keep direct gamepad input. Desktop controller binds: right
+  stick moves the pointer, left stick scrolls, left trigger clicks left, right
+  trigger clicks right, left and right bumper send browser back and forward,
+  d-pad sends arrow keys, X sends Tab, A sends Enter, B sends Escape and Y
+  opens the Steam on-screen keyboard.
 
 ## Limits
 
