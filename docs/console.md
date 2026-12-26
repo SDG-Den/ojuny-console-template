@@ -9,7 +9,8 @@ Big Picture Mode full screen.
 ## Pair a controller
 
 1. Enable Bluetooth on the Bluetooth page, or connect the controller over USB.
-2. Pair it in the Steam Big Picture settings or with `bluetoothctl`.
+2. Pair it in the Steam Big Picture settings, with the Bluetooth manager app in
+   the Big Picture library, or with `bluetoothctl`.
 3. Steam Input maps the controller for Big Picture and for games.
 
 The Controllers page installs the Steam hardware rules and can install xpadneo

@@ -3,7 +3,7 @@
   displayname = "Non-Steam apps";
   icon = "application-x-executable-symbolic";
   order = 30;
-  description = "Vesktop, emulation, streaming, external apps and Flatpak, launchable from Big Picture";
+  description = "Vesktop, emulation, streaming, external apps, Bluetooth and Flatpak, launchable from Big Picture";
   category = "04-Applications";
 */
 
@@ -30,6 +30,9 @@
 
       # @option widget = "switch"; label = "Flatpak"; group = "Applications"; groupOrder = 10; order = 60; description = "Enable Flatpak, install Bazaar and make Bazaar and installed Flatpaks immediately available in Steam.";
       ojuny.console.nonSteam.flatpak = false;
+
+      # @option widget = "switch"; label = "Bluetooth manager"; group = "Applications"; groupOrder = 10; order = 70; description = "Add the Blueman Bluetooth manager to Steam as a non-Steam game for pairing controllers and devices.";
+      ojuny.console.nonSteam.bluetooth = true;
     };
   };
 }

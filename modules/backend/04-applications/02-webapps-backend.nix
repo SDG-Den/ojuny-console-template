@@ -20,10 +20,14 @@
         id: app:
         pkgs.writeShellScript "ojuny-webapp-${id}" ''
           unset WAYLAND_DISPLAY
-          ${gamepadDesktop}/bin/ojuny-console-gamepad-desktop &
+          ${pkgs.chromium}/bin/chromium --ozone-platform=x11 --start-fullscreen --app=${lib.escapeShellArg app.url} "$@" &
+          app_pid=$!
+          ${gamepadDesktop}/bin/ojuny-console-gamepad-desktop --pid "$app_pid" --name ${lib.escapeShellArg app.name} --exe "$0" &
           gamepad_pid=$!
-          trap 'kill "$gamepad_pid" 2>/dev/null || true' EXIT
-          ${pkgs.chromium}/bin/chromium --ozone-platform=x11 --start-fullscreen --app=${lib.escapeShellArg app.url} "$@"
+          trap 'kill "$gamepad_pid" "$app_pid" 2>/dev/null || true' EXIT
+          wait "$app_pid"
+          status=$?
+          exit "$status"
         '';
 
       shortcutService =
