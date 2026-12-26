@@ -74,9 +74,9 @@ enabled by default for LAN device discovery and management.
   available, with a monogram fallback for apps without an icon.
 - Web apps and external applications run fullscreen inside the gamescope
   session; Chromium web apps also start with `--start-fullscreen`. Chromium web
-  apps, Vesktop, osu!lazer, PrismLauncher and Bazaar run
-  `ojuny-console-gamepad-desktop` while open, translating controller input to
-  mouse and keyboard; RetroArch and Moonlight keep direct gamepad input.
+  apps, Vesktop and Bazaar run `ojuny-console-gamepad-desktop` while open,
+  translating controller input to mouse and keyboard; RetroArch, Moonlight,
+  osu!lazer and PrismLauncher keep direct gamepad input.
   Desktop controller binds: right stick moves the pointer, left stick scrolls,
   left trigger clicks left, right trigger clicks right, left and right bumper
   send browser back and forward, d-pad sends arrow keys, X sends Tab, A sends

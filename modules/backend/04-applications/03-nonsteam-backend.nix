@@ -94,7 +94,7 @@
           id = "osu-lazer";
           name = "osu!lazer";
           exe = "${pkgs.osu-lazer-bin}/bin/osu!";
-          desktopControls = true;
+          desktopControls = false;
           iconNames = [
             "osu"
             "osu-lazer"
@@ -104,7 +104,7 @@
           id = "prismlauncher";
           name = "PrismLauncher";
           exe = "${pkgs.prismlauncher}/bin/prismlauncher";
-          desktopControls = true;
+          desktopControls = false;
           iconNames = [
             "org.prismlauncher.PrismLauncher"
             "prismlauncher"
