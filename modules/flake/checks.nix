@@ -161,6 +161,16 @@
           "miracast"
           "miracastInterface"
         ];
+        missingDefaultTarget = builtins.filter (
+          name:
+          !(builtins.elem "default.target" (host.systemd.user.services.${name}.wantedBy or [ ]))
+        ) requiredServices;
+        graphicalTargetUnits = builtins.filter (
+          name:
+          builtins.elem "graphical-session.target" (
+            host.systemd.user.services.${name}.wantedBy or [ ]
+          )
+        ) requiredServices;
       in
       if missingServices != [ ] then
         throw "casting services missing: ${builtins.concatStringsSep ", " missingServices}"
@@ -168,6 +178,10 @@
         throw "casting firewall ports missing: ${builtins.concatStringsSep ", " (map toString missingPorts)}"
       else if missingOptions != [ ] then
         throw "casting options missing: ${builtins.concatStringsSep ", " missingOptions}"
+      else if missingDefaultTarget != [ ] then
+        throw "casting services not wanted by default.target: ${builtins.concatStringsSep ", " missingDefaultTarget}"
+      else if graphicalTargetUnits != [ ] then
+        throw "casting services must not be wanted by graphical-session.target: ${builtins.concatStringsSep ", " graphicalTargetUnits}"
       else
         pkgs.runCommand "check-casting-config" { } ''
           touch $out
