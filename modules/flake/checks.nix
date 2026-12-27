@@ -189,6 +189,13 @@
 
     checks.casting-vm =
       let
+        fakeProc = pkgs.writeText "ojuny-fake-proc.py" ''
+          import ctypes
+          import sys
+          import time
+          ctypes.CDLL(None).prctl(15, sys.argv[1].encode("utf-8"), 0, 0, 0)
+          time.sleep(float(sys.argv[2]))
+        '';
         overlay =
           _final: prev:
           let
@@ -202,7 +209,11 @@
               });
           in
           {
-            uxplay = mkStub "uxplay";
+            uxplay = prev.writeShellScriptBin "uxplay" ''
+              touch /tmp/uxplay.started
+              trap 'exit 0' TERM INT
+              while true; do sleep 1; done
+            '';
             librespot = mkMainStub "librespot";
             shairport-sync = mkMainStub "shairport-sync";
             mpv = prev.writeShellScriptBin "mpv" ''
@@ -265,6 +276,7 @@
               environment.systemPackages = with pkgs; [
                 curl
                 procps
+                python3
                 socat
                 util-linux
               ];
@@ -283,6 +295,9 @@
           machine.wait_until_succeeds("runuser -u player -- env XDG_RUNTIME_DIR=/run/user/1000 systemctl --user is-active ojuny-console-yt-cast", timeout=30)
           machine.wait_until_succeeds("runuser -u player -- env XDG_RUNTIME_DIR=/run/user/1000 systemctl --user is-active ojuny-console-uxplay", timeout=30)
           machine.succeed("runuser -u player -- env XDG_RUNTIME_DIR=/run/user/1000 systemctl --user cat ojuny-console-librespot ojuny-console-shairport-sync ojuny-console-cast-shortcut-youtube >/dev/null")
+          machine.succeed("runuser -u player -- env XDG_RUNTIME_DIR=/run/user/1000 systemd-run --user --unit=fake-steam --setenv=DISPLAY=:0 ${pkgs.python3}/bin/python3 ${fakeProc} steam 600")
+          machine.succeed("runuser -u player -- env XDG_RUNTIME_DIR=/run/user/1000 systemd-run --user --unit=fake-gamescope --setenv=DISPLAY=:0 ${pkgs.python3}/bin/python3 ${fakeProc} gamescope-wl 600")
+          machine.wait_until_succeeds("test -f /tmp/uxplay.started", timeout=20)
           machine.wait_until_succeeds("curl -fs http://127.0.0.1:8099/ssdp/device-desc.xml | grep -q 'urn:dial-multiscreen-org:device:dial:1'", timeout=30)
           machine.wait_for_file("/run/user/1000/ojuny-console-cast/control.sock")
           machine.succeed("printf 'activate youtube\\n' | socat - UNIX-CONNECT:/run/user/1000/ojuny-console-cast/control.sock")

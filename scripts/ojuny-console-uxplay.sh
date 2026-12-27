@@ -8,6 +8,9 @@ while true; do
   if ! pgrep -x uxplay >/dev/null; then
     steam_pid=$(pgrep -x steam | head -n 1 || true)
     gamescope_pid=$(pgrep -x gamescope | head -n 1 || true)
+    if [ -z "$gamescope_pid" ]; then
+      gamescope_pid=$(pgrep -x gamescope-wl | head -n 1 || true)
+    fi
     if [ -n "$steam_pid" ] && [ -n "$gamescope_pid" ]; then
       environ=$(tr '\0' '\n' < "/proc/$steam_pid/environ" 2>/dev/null || true)
       display=$(printf '%s\n' "$environ" | sed -n 's/^DISPLAY=//p')
