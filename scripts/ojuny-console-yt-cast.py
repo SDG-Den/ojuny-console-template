@@ -633,9 +633,7 @@ class Receiver:
                 )
                 receive.setsockopt(socket.IPPROTO_IP, socket.IP_ADD_MEMBERSHIP, membership)
             receive.settimeout(1.0)
-            send = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-            send.bind((ip, 0))
-            send.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, 2)
+            receive.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, 2)
         except OSError as error:
             log(f"SSDP unavailable: {error}")
             return
@@ -653,7 +651,7 @@ class Receiver:
                 "\r\n"
             )
             try:
-                send.sendto(message.encode("utf-8"), SSDP_ADDR)
+                receive.sendto(message.encode("utf-8"), SSDP_ADDR)
             except OSError:
                 pass
 
@@ -695,11 +693,10 @@ class Receiver:
                 "\r\n"
             )
             try:
-                send.sendto(response.encode("utf-8"), address)
+                receive.sendto(response.encode("utf-8"), address)
             except OSError:
                 pass
         receive.close()
-        send.close()
 
 
 def make_handler(receiver: Receiver):
