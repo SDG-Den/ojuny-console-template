@@ -2,7 +2,7 @@
 
 The living-room console edition of the Ojuny template. It boots into a gamescope
 Steam Big Picture session, logs in automatically, and uses the ojuny-console
-desktop layer for the session, greeter and Millennium theme. It has no desktop
+desktop layer for the session and greeter. It has no desktop
 session. It targets a TV, a controller and one local account.
 
 ## Requirements
@@ -107,8 +107,6 @@ enabled by default for LAN device discovery and management.
 - Cast receivers cover AirPlay, Android YouTube DIAL and Lounge, Spotify
   Connect, AirPlay audio and Miracast. Certified Google Cast receivers and DRM
   content are not supported.
-- Millennium theming depends on Steam internals. Keep the theme switch off as a
-  recovery path if a Steam update breaks it.
 - No desktop session and no multi-user console mode.
 - The flake is not hardware-tested. No version is tagged; pin a commit.
 
