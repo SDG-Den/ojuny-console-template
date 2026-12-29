@@ -24,7 +24,10 @@ $ nix run .#setup
 
 The script asks for the git URL of your fork and a clone location, then runs
 `generate-hw`, `generate-user` and `create-new-system`, which find the
-`system-hardware`, `users` and host modules by name. It offers a rebuild.
+`system-hardware`, `users` and host modules by name. It then runs the template's
+`seed-home` app, which writes `<home>/.config/nix-settings-gui/config.json` with
+only `flake_path` and `rebuild_command` (no desktop terminal or reload fields),
+and offers a rebuild.
 
 To check a fork before installing it:
 

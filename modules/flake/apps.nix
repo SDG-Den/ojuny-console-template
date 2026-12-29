@@ -47,6 +47,11 @@
           program = "${config.packages.prepare-repo}/bin/prepare-repo";
         };
 
+        seed-home = {
+          type = "app";
+          program = "${config.packages.seed-home}/bin/seed-home";
+        };
+
         regenerate-hardware = {
           type = "app";
           program = "${config.packages.regenerate-hardware}/bin/regenerate-hardware";
@@ -95,6 +100,7 @@
                 config.packages.generate-hw
                 config.packages.generate-user
                 config.packages.create-new-system
+                config.packages.seed-home
               ];
               text = builtins.readFile ../../scripts/setup.sh;
             }
