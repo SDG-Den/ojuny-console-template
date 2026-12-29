@@ -48,7 +48,7 @@ ojuny-console-template/
 
 ### Settings pages
 
-- Console: auto-login, recovery command and Millennium theme.
+- Console: auto-login and recovery command.
 - Display: resolution, refresh rate, HDR and VRR.
 - Audio: output device, channel layout and volume.
 - Controllers: pairing, layout and per-controller profiles.

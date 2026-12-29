@@ -45,6 +45,17 @@
         '';
       };
 
+      seed-home = pkgs.writeShellApplication {
+        name = "seed-home";
+        runtimeInputs = [
+          pkgs.python3
+          pkgs.coreutils
+        ];
+        text = ''
+          exec python3 ${../../scripts/seed-home.py} "$@"
+        '';
+      };
+
       regenerate-hardware = pkgs.writeShellApplication {
         name = "regenerate-hardware";
         runtimeInputs = [

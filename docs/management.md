@@ -9,6 +9,11 @@ The Nix settings page owns the management services. `nix-connect` and
 template's `@menu` / `@option` annotations and writes the configuration files
 through its settings backend.
 
+The template owns an optional `seed-home` app that setup and installers run to
+create `<home>/.config/nix-settings-gui/config.json`. The console payload has
+only `flake_path` and `rebuild_command = "sudo ojuny rebuild"`; it has no
+desktop terminal, reload or DMS fields.
+
 Defaults:
 
 - `listenAddress = "0.0.0.0"` and `port = 8787`.

@@ -2,7 +2,7 @@
 
 The living-room console edition of the Ojuny template. It boots into a gamescope
 Steam Big Picture session, logs in automatically, and uses the ojuny-console
-desktop layer for the session, greeter and Millennium theme. It has no desktop
+desktop layer for the session and greeter. It has no desktop
 session. It targets a TV, a controller and one local account.
 
 ## Requirements
@@ -24,7 +24,10 @@ $ nix run .#setup
 
 The script asks for the git URL of your fork and a clone location, then runs
 `generate-hw`, `generate-user` and `create-new-system`, which find the
-`system-hardware`, `users` and host modules by name. It offers a rebuild.
+`system-hardware`, `users` and host modules by name. It then runs the template's
+`seed-home` app, which writes `<home>/.config/nix-settings-gui/config.json` with
+only `flake_path` and `rebuild_command` (no desktop terminal or reload fields),
+and offers a rebuild.
 
 To check a fork before installing it:
 
@@ -107,8 +110,6 @@ enabled by default for LAN device discovery and management.
 - Cast receivers cover AirPlay, Android YouTube DIAL and Lounge, Spotify
   Connect, AirPlay audio and Miracast. Certified Google Cast receivers and DRM
   content are not supported.
-- Millennium theming depends on Steam internals. Keep the theme switch off as a
-  recovery path if a Steam update breaks it.
 - No desktop session and no multi-user console mode.
 - The flake is not hardware-tested. No version is tagged; pin a commit.
 

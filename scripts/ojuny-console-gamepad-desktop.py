@@ -31,9 +31,9 @@ TOUCH_AXES = (
 )
 
 BUTTON_MAP = {
-    ecodes.BTN_SOUTH: (ecodes.EV_KEY, ecodes.KEY_ESC),
-    ecodes.BTN_EAST: (ecodes.EV_KEY, ecodes.KEY_ENTER),
-    ecodes.BTN_NORTH: (ecodes.EV_KEY, ecodes.KEY_TAB),
+    ecodes.BTN_SOUTH: (ecodes.EV_KEY, ecodes.KEY_ENTER),
+    ecodes.BTN_EAST: (ecodes.EV_KEY, ecodes.KEY_ESC),
+    ecodes.BTN_WEST: (ecodes.EV_KEY, ecodes.KEY_TAB),
     ecodes.BTN_TL: (ecodes.EV_KEY, ecodes.BTN_BACK),
     ecodes.BTN_TR: (ecodes.EV_KEY, ecodes.BTN_FORWARD),
 }
@@ -44,7 +44,7 @@ TRIGGER_MAP = {
 }
 
 STEAM_URLS = {
-    ecodes.BTN_WEST: "steam://open/keyboard",
+    ecodes.BTN_NORTH: "steam://open/keyboard",
 }
 
 DPAD_KEYS = {
