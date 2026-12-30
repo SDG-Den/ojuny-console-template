@@ -60,8 +60,9 @@ enabled by default for LAN device discovery and management.
 
 - The Controllers page owns `hardware.steam-hardware`, xpadneo, Steam Input on
   Wayland and extra udev rules.
-- The Display page owns the gamescope resolution, refresh rate, HDR, VRR,
-  framerate limit, orientation and fullscreen behavior.
+- The Display page owns the gamescope nested game resolution, refresh rate, HDR,
+  VRR, framerate limit, orientation and fullscreen behavior. Output resolution
+  follows the display mode.
 - The Upscaling page owns the gamescope scaler, filter, FSR, NIS, SGSR and
   sharpness.
 - The Input page owns the gamescope touch mode, XKB keyboard layout and mouse

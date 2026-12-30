@@ -18,7 +18,9 @@ gamescope --steam -f <display flags> -- steam -steamos -pipewire-dmabuf -gamepad
 
 The display flags come from `desktop.ojuny.console.display.*`, set on the Display
 page, and the input flags from `desktop.ojuny.console.input.*`, set on the Input
-page. `display.forceWindowsFullscreen` defaults to true, and Chromium web apps
+page. Width and height use gamescope's nested resolution flags `-w` and `-h`;
+output resolution follows the selected display mode.
+`display.forceWindowsFullscreen` defaults to true, and Chromium web apps
 also start with `--start-fullscreen`. The console session is always enabled in
 this template.
 
