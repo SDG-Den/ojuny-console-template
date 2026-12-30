@@ -35,13 +35,13 @@
         desktop.ojuny.console.display.hdrItmTargetNits = 1000;
 
         # @option widget = "spin"; label = "Width"; group = "Resolution"; groupOrder = 20; order = 10; min = 0; max = 16384; unit = "px"; description = "Add -W to gamescope. Zero uses the display mode.";
-        desktop.ojuny.console.display.width = 0;
+        desktop.ojuny.console.display.width = 3840;
 
         # @option widget = "spin"; label = "Height"; group = "Resolution"; groupOrder = 20; order = 20; min = 0; max = 16384; unit = "px"; description = "Add -H to gamescope. Zero uses the display mode.";
-        desktop.ojuny.console.display.height = 0;
+        desktop.ojuny.console.display.height = 2160;
 
         # @option widget = "spin"; label = "Refresh rate"; group = "Resolution"; groupOrder = 20; order = 30; min = 0; max = 1000; unit = "Hz"; description = "Add -r to gamescope. Zero uses the display mode.";
-        desktop.ojuny.console.display.refresh = 0;
+        desktop.ojuny.console.display.refresh = 60;
 
         # @option widget = "spin"; label = "Framerate limit"; group = "Rendering"; groupOrder = 30; order = 30; min = 0; max = 1000; unit = "fps"; description = "Add --framerate-limit to gamescope. Zero disables the limit.";
         desktop.ojuny.console.display.framerateLimit = 0;
