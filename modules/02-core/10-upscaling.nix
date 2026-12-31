@@ -17,10 +17,10 @@
         desktop.ojuny.console.display.scaler = "auto";
 
         # @option widget = "dropdown"; label = "Filter"; group = "Upscaler"; groupOrder = 20; order = 10; choices = [ "linear" "nearest" "fsr" "nis" "pixel" "sgsr" ]; description = "Gamescope upscaler filter passed as -F. fsr enables AMD FidelityFX Super Resolution 1.0, nis enables NVIDIA Image Scaling and sgsr enables Snapdragon Game Super Resolution. linear keeps the gamescope default.";
-        desktop.ojuny.console.display.filter = "linear";
+        desktop.ojuny.console.display.filter = "fsr";
 
         # @option widget = "slider"; label = "Sharpness"; group = "Upscaler"; groupOrder = 20; order = 20; min = 0; max = 20; step = 1; description = "Gamescope upscaler sharpness passed as --sharpness. 0 is maximum sharpness, 20 is minimum and 2 is the gamescope default. Used by FSR, NIS and SGSR.";
-        desktop.ojuny.console.display.sharpness = 2;
+        desktop.ojuny.console.display.sharpness = 7;
       };
     };
 }

@@ -35,10 +35,10 @@
         desktop.ojuny.console.display.hdrItmTargetNits = 1000;
 
         # @option widget = "spin"; label = "Width"; group = "Resolution"; groupOrder = 20; order = 10; min = 0; max = 16384; unit = "px"; description = "Add -w to gamescope for the nested game resolution. Zero uses the output width.";
-        desktop.ojuny.console.display.width = 3840;
+        desktop.ojuny.console.display.width = 1920;
 
         # @option widget = "spin"; label = "Height"; group = "Resolution"; groupOrder = 20; order = 20; min = 0; max = 16384; unit = "px"; description = "Add -h to gamescope for the nested game resolution. Zero uses the output height.";
-        desktop.ojuny.console.display.height = 2160;
+        desktop.ojuny.console.display.height = 1080;
 
         # @option widget = "spin"; label = "Refresh rate"; group = "Resolution"; groupOrder = 20; order = 30; min = 0; max = 1000; unit = "Hz"; description = "Add -r to gamescope for the nested refresh rate and preferred output refresh. Zero uses the display mode.";
         desktop.ojuny.console.display.refresh = 50;
