@@ -41,7 +41,7 @@
         desktop.ojuny.console.display.height = 2160;
 
         # @option widget = "spin"; label = "Refresh rate"; group = "Resolution"; groupOrder = 20; order = 30; min = 0; max = 1000; unit = "Hz"; description = "Add -r to gamescope for the nested refresh rate and preferred output refresh. Zero uses the display mode.";
-        desktop.ojuny.console.display.refresh = 60;
+        desktop.ojuny.console.display.refresh = 50;
 
         # @option widget = "spin"; label = "Framerate limit"; group = "Rendering"; groupOrder = 30; order = 30; min = 0; max = 1000; unit = "fps"; description = "Add --framerate-limit to gamescope. Zero disables the limit.";
         desktop.ojuny.console.display.framerateLimit = 0;
