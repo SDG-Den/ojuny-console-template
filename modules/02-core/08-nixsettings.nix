@@ -81,7 +81,7 @@
     # @option widget = "spin"; label = "Discovery interval"; group = "Device management"; groupOrder = 37; order = 70; min = 10; max = 3600; unit = "s"; visibleWhen.path = "services.nix-connect.enable"; visibleWhen.equals = true; description = "Seconds between discovery scans.";
     services.nix-connect.discovery.interval = 600;
 
-    # @option widget = "switch"; label = "Remote sessions"; group = "Device management"; groupOrder = 37; order = 80; visibleWhen.path = "services.nix-connect.enable"; visibleWhen.equals = true; description = "Enable remote in and screen casting with Sunshine and Moonlight. Sunshine starts only during a session.";
+    # @option widget = "switch"; label = "Remote sessions"; group = "Device management"; groupOrder = 37; order = 80; visibleWhen.path = "services.nix-connect.enable"; visibleWhen.equals = true; description = "Allow other systems to remote into or cast to this device. Outbound remote-in and cast are always available.";
     services.nix-connect.remote.enable = true;
 
     # @option widget = "switch"; label = "Remote clipboard"; group = "Device management"; groupOrder = 37; order = 90; visibleWhen.path = "services.nix-connect.remote.enable"; visibleWhen.equals = true; description = "Sync UTF-8 text between this device and the other end of a remote-in session.";
