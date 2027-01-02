@@ -89,6 +89,12 @@
         description = "Path to the installed system flake, relative to the primary user's home or absolute. This is the single source of truth for the flake location; runtime tools read the generated /etc/ojuny/flake-path projection.";
       };
 
+      options.ojuny.flakeUpstream = lib.mkOption {
+        type = lib.types.str;
+        default = "";
+        description = "Upstream repository URL declared by this template. Projected to /etc/ojuny/flake-upstream when non-empty; every template sets its own value in its generated configuration module.";
+      };
+
       options.ojuny.i18n.extraLocaleSettings = lib.mkOption {
         type = lib.types.attrsOf (
           lib.types.submodule {
@@ -242,6 +248,11 @@
 
         environment.etc."ojuny/flake-path" = {
           text = repoPathAbsolute + "\n";
+          mode = "0644";
+        };
+
+        environment.etc."ojuny/flake-upstream" = lib.mkIf (config.ojuny.flakeUpstream != "") {
+          text = config.ojuny.flakeUpstream + "\n";
           mode = "0644";
         };
 
