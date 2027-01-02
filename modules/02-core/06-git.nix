@@ -12,11 +12,17 @@
   flake.modules.nixos.applications-git =
     { pkgs, ... }:
     {
-      imports = [ self.modules.nixos.applications-git-backend ];
+      imports = [
+        self.modules.nixos.applications-git-backend
+        inputs.vgit.nixosModules.default
+      ];
 
       config = {
 
         programs.git.enable = true;
+
+        # @option widget = "switch"; label = "vgit"; group = "Git manager"; groupOrder = 15; order = 10; description = "Install vgit, the visual Git manager for the ojuny flake and other repositories.";
+        services.vgit.enable = true;
 
         # @option widget = "switch"; label = "Git LFS"; group = "Large files"; groupOrder = 60; order = 10; description = "Track large binaries with Git LFS.";
         programs.git.lfs.enable = false;
