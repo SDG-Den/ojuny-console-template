@@ -57,6 +57,8 @@
         # @option widget = "text"; label = "Repository path"; group = "Paths"; groupOrder = 50; order = 10; description = "Absolute path, or a path relative to the primary user's home.";
         ojuny.repoPath = "repos/nix-flake";
 
+        ojuny.flakeUpstream = "https://github.com/ojuny-project/ojuny-console-template";
+
         # @option widget = "dropdown"; label = "Package source"; group = "Binaries"; groupOrder = 60; order = 10; choices = [ "source" "latest" "tag" ]; description = "Build release tools from the flake, install the newest release recorded in binary-url.json, or install a named release from that file.";
         ojuny.binaries.mode = "source";
 
